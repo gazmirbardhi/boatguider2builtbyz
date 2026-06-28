@@ -1962,3 +1962,136 @@ Task: User frustration audit and article page layout restructure
 - VLM Reading Fatigue: **8/10** (no change, already good)
 - All 5 tested routes return 200
 - Lint: 0 errors, 0 warnings
+
+---
+Task ID: TOOLS-BUILD
+Agent: subagent
+Task: Built 3 new interactive tools
+
+Work Log:
+- Created directory structure: src/app/tools/{anchor-scope,fuel-cost,tow-capacity}/
+- Tool 1 — Anchoring Scope Calculator:
+  - Route: src/app/tools/anchor-scope/page.tsx (static, NO edge runtime)
+  - Client: src/components/site/anchor-scope-client.tsx
+  - Inputs: water depth (ft), bow height (ft), scope ratio (Select dropdown: 3:1/5:1/7:1/10:1)
+  - Outputs: total rode length, chain recommendation, rope rode portion, explanation
+  - Formula: rode = (depth + bow height) × scope ratio
+  - Includes scope-ratio reference grid + educational card on anchoring scope
+  - BreadcrumbList JSON-LD + PrintToolButton wired in
+- Tool 2 — Fuel Cost Estimator:
+  - Route: src/app/tools/fuel-cost/page.tsx
+  - Client: src/components/site/fuel-cost-client.tsx
+  - Inputs: burn rate (GPH), cruise speed (kn), trip distance (nm), fuel price ($/gal)
+  - Outputs: total trip cost, fuel needed, trip time, cost per nm, NMPG efficiency
+  - Formulas: fuel = (distance/speed)×burn; cost = fuel×price; NMPG = speed/burn
+  - 3 preset buttons (small bowrider ~8 GPH, center console ~6 GPH, cruiser ~12 GPH)
+  - Educational card on the thirds rule and best-economy cruise
+- Tool 3 — Tow Capacity Calculator:
+  - Route: src/app/tools/tow-capacity/page.tsx
+  - Client: src/components/site/tow-capacity-client.tsx
+  - Inputs: tow vehicle capacity (lb), boat weight, trailer weight, fuel gallons (×6 lb/gal), gear weight
+  - Outputs: total towed weight, remaining capacity, safety margin %, pass/warn/fail verdict
+  - Color-coded: green (≤80%), amber (80–100%), red (>100%) per the 80% safe-towing rule
+  - Safety guidelines card + educational note on tow capacity vs. payload
+- All 3 tools follow existing calculator-page pattern: heading-underline h1, marine teal+amber theme, shadcn Card components, "use client" interactive logic, Metadata export with title/description/canonical, BreadcrumbList JSON-LD via buildBreadcrumbLd + JsonLd, PrintToolButton in header.
+- Verified: npx tsc --noEmit reports zero errors in the 6 new files; npx eslint reports 0 errors/warnings on all 6 new files.
+
+Stage Summary:
+- 3 new interactive tool pages live at /tools/anchor-scope, /tools/fuel-cost, /tools/tow-capacity
+- Each page is statically rendered (no edge runtime) with client-side calculation logic
+- All pages use marine-themed styling, BreadcrumbList JSON-LD, and PrintToolButton, matching existing site patterns
+- Type-safe and lint-clean; ready for production build
+- Next action: consider linking these tools from the homepage, footer, or related blog articles (e.g. anchoring guide → anchor scope, boat-buying guide → tow capacity)
+
+---
+Task ID: TABLES-ADD
+Agent: subagent
+Task: Added markdown tables to 5 articles
+
+Work Log:
+- Audited all 5 target articles to confirm they had SpecTable components but no markdown tables, then identified natural insertion points where each comparison/data table reinforces the surrounding prose.
+- content/blog/boat-fuel-efficiency-guide.mdx: Added a 7-row fuel-burn table (RPM | Speed (kn) | GPH | NMPG) right after the "Find Your Efficient Cruise Speed" methodology list and before the existing SpecTable. Numbers illustrate a typical 25ft cruiser with a single 300 HP outboard, showing NMPG peaking around 2500-3000 RPM and falling off near wide-open throttle.
+- content/blog/boat-trailer-maintenance-guide.mdx: Added a 12-row inspection checklist table (# | Item | What to Check | Frequency) between the section intro and "### 1. Wheel Bearings". Each row maps 1:1 to the 12 numbered subsections that follow, with frequency split between annual and pre-trip.
+- content/blog/docking-in-wind-techniques.mdx: Added a 5-row technique summary table (Technique | When to Use | Key Principle) after the "Why Docking Scares Everyone" callout and before "## Technique 1", giving readers a quick overview before the detailed walkthroughs.
+- content/blog/sail-trim-basics-guide.mdx: Added a 4-row trim-settings comparison table (Point of Sail | Jib Trim | Main Trim | Backstay | Outhaul) after the "Running (Downwind)" subsection and before "## The 5 Most Common Trim Mistakes". Covers Close-Hauled, Reaching, Running, and a Heavy-Air depower row (drawn from the existing SpecTable's heavy-air backstay spec).
+- content/blog/understanding-boat-hull-design.mdx: Added a 4-row deadrise comparison table (Deadrise Range | Ride Quality | Planing Efficiency | Typical Use) right after the existing deadrise bullet list and before the "deadrise tradeoff" callout — complementing the bullets with a tabular view.
+- Each table is preceded by a brief intro sentence, uses standard markdown pipe syntax with a header row and alignment separator, and stays within the 4-8 row guideline.
+- Ran `node scripts/prebuild-content.mjs`: all 15 posts compiled cleanly (no errors, no new warnings). Word counts increased as expected on the 5 edited articles (e.g., boat-trailer-maintenance-guide 1970 → 2037 words, docking-in-wind-techniques 1740 → 1812 words).
+
+Stage Summary:
+- 5 markdown tables added across 5 articles, each placed at a natural discussion point with a brief intro sentence.
+- No existing content was modified or removed — only the table + intro sentence were inserted at each location.
+- Prebuild script reports 0 errors and 0 new warnings across all 15 posts; src/lib/posts-data.json regenerated successfully.
+- Tables will render via the existing remark-gfm pipeline (already wired in src/lib/mdx.ts) with no additional configuration needed.
+- Next action: visually verify table rendering on a dev server (optional) and consider adding scoped CSS for responsive table scrolling on mobile if the global stylesheet doesn't already handle it.
+
+---
+Task ID: 31 (Tools menu + 3 new tools + article tables)
+Agent: main + 2 subagents
+Task: Create Tools hub page, 3 new interactive tools, add tables to articles
+
+## Goals
+1. Create /tools hub page listing all 7 tools
+2. Build 3 new interactive tools (anchor scope, fuel cost, tow capacity)
+3. Add "Tools" to navbar
+4. Add markdown tables to 5 articles that were missing them
+5. Wire everything into sitemap, command palette, footer
+
+## Completed Modifications
+
+### 1. /tools Hub Page
+- Created src/app/tools/page.tsx (static, NO edge runtime)
+- Lists all 7 tools in a responsive grid with:
+  - Icon (Ship, Search, Calculator, Anchor, Fuel, Weight, Brain)
+  - Category badge (Decision, Calculator, Safety, Learn)
+  - Title + description
+  - Hover effect with "Open tool" CTA
+  - "Suggest a tool" CTA at bottom
+
+### 2. Three New Interactive Tools (built by subagent)
+- **Anchoring Scope Calculator** (/tools/anchor-scope): water depth + bow height + scope ratio → rode length, chain recommendation
+- **Fuel Cost Estimator** (/tools/fuel-cost): burn rate + speed + distance + price → fuel needed, cost, trip time, NMPG; includes preset buttons for common boat types
+- **Tow Capacity Checker** (/tools/tow-capacity): vehicle capacity + boat/trailer/fuel/gear weights → total weight, safety margin, color-coded pass/warn/fail
+
+### 3. Navbar + Footer Updates
+- Added "Tools" link to navbar (between Guides and About)
+- Added "Tools" column to footer with all 7 tool links + "All Tools" hub link
+- Restructured footer: Content | Tools | Company (was Content | Company)
+
+### 4. Article Tables (built by subagent)
+Added markdown tables to 5 articles that were missing them:
+- boat-fuel-efficiency-guide: RPM/Speed/GPH/NMPG comparison table (7 rows)
+- boat-trailer-maintenance-guide: 12-point inspection checklist table (12 rows)
+- docking-in-wind-techniques: 5-technique summary table (5 rows)
+- sail-trim-basics-guide: Trim settings by point of sail table (4 rows)
+- understanding-boat-hull-design: Deadrise ranges comparison table (4 rows)
+- All tables render with the improved table CSS (horizontal scroll on mobile, sticky headers on desktop, hover highlight)
+
+### 5. Integration
+- Sitemap: added /tools (priority 0.8), /tools/anchor-scope, /tools/fuel-cost, /tools/tow-capacity (all priority 0.6)
+- Command palette: added "All Boating Tools" + 3 new tool entries
+- Footer: new "Tools" column with all 7 tools
+
+## Verification
+- All 8 tested routes return 200 (/, /tools, 3 new tool pages, 3 articles with tables)
+- Lint: 0 errors, 0 warnings
+- Prebuild: 0 warnings (all 15 articles pass SEO validation)
+- Agent-browser QA: tools hub page shows all 7 tools, navbar shows "Tools" link, article tables render correctly
+- 15 posts with 50 FAQ pairs, 7 interactive tools total
+
+## Tool Inventory (7 tools)
+1. /compare — Boat Comparison (side-by-side specs)
+2. /finder — Boat Finder Quiz (5-question recommendation)
+3. /calculator — Performance Calculator (hull speed, planing, HP)
+4. /tools/anchor-scope — Anchoring Scope Calculator (rode length)
+5. /tools/fuel-cost — Fuel Cost Estimator (trip costs + NMPG)
+6. /tools/tow-capacity — Tow Capacity Checker (safety verification)
+7. /quiz — Nautical Vocabulary Quiz (10-question test)
+
+Stage Summary:
+- 4 new routes: /tools, /tools/anchor-scope, /tools/fuel-cost, /tools/tow-capacity
+- 3 new interactive tools + 1 hub page
+- 5 articles enhanced with markdown tables
+- Navbar now has 7 items (Home, Blog, Reviews, Guides, Tools, About, Contact)
+- Footer restructured with dedicated Tools column
+- Site ready for next round

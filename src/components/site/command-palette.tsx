@@ -159,6 +159,30 @@ export function CommandPalette() {
       },
       {
         type: "page",
+        title: "All Boating Tools",
+        description: "Calculators, quizzes, and decision tools",
+        href: "/tools",
+      },
+      {
+        type: "page",
+        title: "Anchoring Scope Calculator",
+        description: "Calculate anchor rode length for any depth",
+        href: "/tools/anchor-scope",
+      },
+      {
+        type: "page",
+        title: "Fuel Cost Estimator",
+        description: "Estimate trip fuel costs and efficiency",
+        href: "/tools/fuel-cost",
+      },
+      {
+        type: "page",
+        title: "Tow Capacity Checker",
+        description: "Verify your tow vehicle can handle the load",
+        href: "/tools/tow-capacity",
+      },
+      {
+        type: "page",
         title: "About BoatGuider",
         description: "Our mission and editorial standards",
         href: "/about",

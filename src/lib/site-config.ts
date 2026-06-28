@@ -26,6 +26,7 @@ export const siteConfig = {
     { title: "Blog", href: "/blog" },
     { title: "Reviews", href: "/blog?category=Reviews" },
     { title: "Guides", href: "/blog?category=Guides" },
+    { title: "Tools", href: "/tools" },
     { title: "About", href: "/about" },
     { title: "Contact", href: "/contact" },
   ],
@@ -38,10 +39,19 @@ export const siteConfig = {
           { title: "Reviews", href: "/blog?category=Reviews" },
           { title: "Guides", href: "/blog?category=Guides" },
           { title: "Glossary", href: "/glossary" },
+        ],
+      },
+      {
+        title: "Tools",
+        links: [
+          { title: "All Tools", href: "/tools" },
           { title: "Compare Boats", href: "/compare" },
           { title: "Boat Finder", href: "/finder" },
+          { title: "Performance Calculator", href: "/calculator" },
+          { title: "Anchoring Scope", href: "/tools/anchor-scope" },
+          { title: "Fuel Cost Estimator", href: "/tools/fuel-cost" },
+          { title: "Tow Capacity", href: "/tools/tow-capacity" },
           { title: "Vocabulary Quiz", href: "/quiz" },
-          { title: "Calculator", href: "/calculator" },
         ],
       },
       {
