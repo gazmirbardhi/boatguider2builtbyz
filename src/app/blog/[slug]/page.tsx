@@ -233,48 +233,48 @@ export default async function ArticlePage({ params }: PageProps) {
         </Breadcrumb>
 
         {/* Header */}
-        <header className="mx-auto max-w-3xl text-center">
-          <div className="flex flex-wrap items-center justify-center gap-2">
+        <header className="mx-auto max-w-3xl">
+          <div className="flex flex-wrap items-center gap-2">
             <Badge variant="secondary" className="gap-1 bg-primary/10 text-primary border-primary/20">
               <Tag className="h-3 w-3" />
               {post.category}
             </Badge>
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground">
-              <Clock className="h-3 w-3" />
+            <span className="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground">
+              <Clock className="h-3.5 w-3.5" />
               {post.readingTime} min read
             </span>
             {updated && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-400">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-400">
                 Updated {format(updated, "MMM yyyy")}
               </span>
             )}
           </div>
-          <h1 className="mt-4 font-serif text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mt-4 font-serif text-3xl font-bold leading-[1.15] tracking-tight text-foreground sm:text-4xl md:text-5xl md:leading-[1.1]">
             {post.title}
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-foreground/70">
+          <p className="mt-4 text-lg leading-relaxed text-foreground/70 md:text-xl">
             {post.description}
           </p>
 
           {/* Byline */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground">
+          <div className="mt-6 flex flex-wrap items-center gap-4 border-y border-border py-4 text-sm text-muted-foreground">
             {author && (
               <Link
                 href={`/authors/${author.id}`}
-                className="group flex items-center gap-2 rounded-full p-1 pr-3 transition-colors hover:bg-muted/60"
+                className="group flex items-center gap-2.5 rounded-full p-1 pr-3 transition-colors hover:bg-muted/60"
               >
-                <Avatar className="h-8 w-8 border border-border">
-                  <AvatarFallback className="bg-primary/10 font-serif text-xs font-semibold text-primary">
+                <Avatar className="h-10 w-10 border border-border md:h-9 md:w-9">
+                  <AvatarFallback className="bg-primary/10 font-serif text-sm font-semibold text-primary">
                     {author.name.split(" ").map((p) => p[0]).join("").slice(0, 2)}
                   </AvatarFallback>
                 </Avatar>
                 <span className="text-left">
                   <span className="block font-semibold text-foreground group-hover:text-primary">{author.name}</span>
-                  <span className="block text-xs">{author.title}</span>
+                  <span className="block text-xs text-muted-foreground">{author.title}</span>
                 </span>
               </Link>
             )}
-            <Separator orientation="vertical" className="hidden h-8 sm:block" />
+            <Separator orientation="vertical" className="hidden h-10 sm:block" />
             <div className="flex items-center gap-1.5">
               <Calendar className="h-4 w-4" />
               <time dateTime={post.date} className="text-foreground/80">{format(published, "MMM d, yyyy")}</time>

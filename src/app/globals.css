@@ -140,57 +140,169 @@
 }
 
 /* ====== Prose / article typography (BoatGuider MDX) ====== */
+/* Optimized for readability — larger text, generous spacing, high contrast.
+   Designed for older readers (60+) who need comfortable type sizes. */
 .prose {
-  @apply text-[1.0625rem] leading-[1.75] text-foreground/90;
+  @apply text-[1.125rem] leading-[1.8] text-foreground;
+  /* 18px base on mobile, 19px on desktop */
+  font-size: clamp(1.125rem, 2.5vw + 0.5rem, 1.1875rem);
+  letter-spacing: -0.003em;
+  word-spacing: 0.05em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+@media (min-width: 768px) {
+  .prose {
+    line-height: 1.75;
+  }
 }
 .prose p {
-  @apply my-5;
+  @apply my-6;
+  font-size: inherit;
+  line-height: inherit;
+}
+@media (min-width: 768px) {
+  .prose p {
+    @apply my-5;
+  }
 }
 .prose h1,
 .prose h2,
 .prose h3,
 .prose h4 {
-  @apply font-serif font-semibold tracking-tight text-foreground scroll-mt-24;
+  @apply font-serif font-bold tracking-tight text-foreground scroll-mt-24;
 }
 .prose h1 {
-  @apply text-3xl md:text-4xl mt-10 mb-5;
+  @apply text-3xl md:text-4xl mt-12 mb-5;
 }
 .prose h2 {
-  @apply text-2xl md:text-3xl mt-12 mb-4 pb-2 border-b border-border;
+  @apply text-2xl md:text-3xl mt-14 mb-5 pb-3 border-b-2 border-border;
+  line-height: 1.25;
 }
 .prose h3 {
-  @apply text-xl md:text-2xl mt-8 mb-3;
+  @apply text-xl md:text-2xl mt-10 mb-3;
+  line-height: 1.3;
 }
 .prose h4 {
-  @apply text-lg mt-6 mb-2;
+  @apply text-lg md:text-xl mt-8 mb-2;
+  line-height: 1.35;
+}
+/* Add anchor links to headings (hover-visible) */
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor {
+  opacity: 1;
+}
+.heading-anchor {
+  @apply ml-2 text-primary/60 transition-opacity;
+  opacity: 0;
+}
+.heading-anchor:hover {
+  @apply text-primary;
 }
 .prose a {
   @apply text-primary underline underline-offset-4 decoration-primary/40 hover:decoration-primary transition-colors font-medium;
 }
+/* Lists — generous spacing for scannability */
 .prose ul,
 .prose ol {
-  @apply my-5 pl-6;
+  @apply my-6 pl-1;
+  /* Custom padding for better marker alignment */
+}
+@media (min-width: 768px) {
+  .prose ul,
+  .prose ol {
+    @apply pl-6 my-5;
+  }
 }
 .prose ul {
-  @apply list-disc;
+  list-style: none;
+  padding-left: 0;
+}
+.prose ul li {
+  position: relative;
+  padding-left: 1.75rem;
+  @apply my-3;
+}
+.prose ul li::before {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  top: 0.75rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.7;
+}
+@media (min-width: 768px) {
+  .prose ul li {
+    padding-left: 1.5rem;
+    @apply my-2;
+  }
+  .prose ul li::before {
+    left: 0;
+    top: 0.7rem;
+  }
 }
 .prose ol {
-  @apply list-decimal;
+  counter-reset: prose-counter;
+  list-style: none;
+  padding-left: 0;
 }
-.prose li {
-  @apply my-2 pl-1;
+.prose ol li {
+  counter-increment: prose-counter;
+  position: relative;
+  padding-left: 2.5rem;
+  @apply my-3;
+}
+.prose ol li::before {
+  content: counter(prose-counter);
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--primary) 12%, transparent);
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-family: var(--font-geist-sans, sans-serif);
+}
+@media (min-width: 768px) {
+  .prose ol li {
+    padding-left: 2.25rem;
+    @apply my-2;
+  }
 }
 .prose li::marker {
   @apply text-primary;
 }
+/* Nested lists — tighter spacing */
+.prose li ul,
+.prose li ol {
+  @apply my-2;
+}
+.prose li > ul,
+.prose li > ol {
+  margin-top: 0.5rem;
+}
 .prose blockquote {
-  @apply my-6 pl-5 border-l-4 border-primary/40 bg-muted/40 py-3 pr-4 rounded-r-md italic text-foreground/80;
+  @apply my-6 pl-5 border-l-4 border-primary/50 bg-muted/40 py-4 pr-4 rounded-r-md italic text-foreground/80;
+}
+.prose blockquote p {
+  @apply my-1;
 }
 .prose code:not(pre code) {
   @apply px-1.5 py-0.5 rounded-md bg-muted text-primary font-mono text-[0.875em] font-medium border border-border;
 }
 .prose pre {
   @apply my-6 rounded-xl border border-border bg-[#0b1120] text-[#e2e8f0] overflow-x-auto text-sm leading-relaxed;
+  /* Add scroll indicator shadow */
+  position: relative;
 }
 .prose pre code {
   @apply bg-transparent p-0 font-mono;
@@ -199,23 +311,66 @@
 .prose img {
   @apply my-6 rounded-xl border border-border shadow-sm w-full;
 }
+/* Tables — scrollable on mobile with indicator, larger cells for readability */
 .prose table {
   @apply my-6 w-full border-collapse text-sm;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .prose table {
+    display: table;
+    white-space: normal;
+  }
+}
+.prose thead {
+  @apply bg-muted/60;
+}
+@media (min-width: 768px) {
+  .prose thead {
+    position: sticky;
+    top: 0;
+  }
 }
 .prose th {
-  @apply bg-muted/60 border border-border px-3 py-2 text-left font-semibold;
+  @apply border border-border px-4 py-3 text-left font-bold text-foreground;
+  font-size: 0.9375rem;
 }
 .prose td {
-  @apply border border-border px-3 py-2 align-top;
+  @apply border border-border px-4 py-3 align-top text-foreground/90;
+  font-size: 0.9375rem;
 }
 .prose tr:nth-child(even) td {
-  @apply bg-muted/30;
+  @apply bg-muted/20;
+}
+.prose tr:hover td {
+  @apply bg-primary/5;
 }
 .prose hr {
-  @apply my-10 border-border;
+  @apply my-12 border-border;
 }
 .prose strong {
-  @apply font-semibold text-foreground;
+  @apply font-bold text-foreground;
+}
+/* Emphasis — slightly different from strong */
+.prose em {
+  @apply text-foreground/80;
+}
+/* Make links in lists more visible */
+.prose li a {
+  font-weight: 600;
+}
+/* Definition lists (used in some MDX) */
+.prose dl {
+  @apply my-6;
+}
+.prose dt {
+  @apply font-bold text-foreground mt-3;
+}
+.prose dd {
+  @apply ml-4 text-foreground/80;
 }
 
 /* ====== Code block data-theme attribute drives Shiki light/dark ====== */

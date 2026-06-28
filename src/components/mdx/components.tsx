@@ -6,6 +6,8 @@ import {
   Lightbulb,
   Anchor as AnchorIcon,
   Sailboat,
+  CheckCircle2,
+  ListChecks,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { relForExternalLink } from "@/lib/mdx";
@@ -13,22 +15,25 @@ import { relForExternalLink } from "@/lib/mdx";
 /**
  * MDX component kit used by next-mdx-remote/rsc when rendering article bodies.
  * Each component is fully typed, accessible, and Tailwind-styled.
+ * Optimized for mobile readability — generous spacing, large text, clear hierarchy.
  */
 
 /* ---------- Tldr (Too Long; Didn't Read) summary box ---------- */
 export function Tldr({ children }: { children: React.ReactNode }) {
   return (
     <aside
-      className="my-8 rounded-xl border border-primary/30 bg-primary/5 p-5 shadow-sm"
+      className="my-8 rounded-2xl border-2 border-primary/30 bg-gradient-to-br from-primary/5 to-primary/10 p-5 shadow-sm md:p-6"
       aria-label="TL;DR summary"
     >
-      <div className="mb-2 flex items-center gap-2">
-        <Sailboat className="h-5 w-5 text-primary" aria-hidden="true" />
-        <h2 className="m-0 font-serif text-sm font-bold uppercase tracking-wider text-primary">
+      <div className="mb-3 flex items-center gap-2">
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+          <Sailboat className="h-4 w-4" aria-hidden="true" />
+        </span>
+        <h2 className="m-0 font-serif text-base font-bold uppercase tracking-wider text-primary md:text-sm">
           TL;DR
         </h2>
       </div>
-      <div className="text-[0.95rem] leading-relaxed text-foreground/90 [&>p]:my-0 [&>ul]:my-0">
+      <div className="text-base leading-relaxed text-foreground/90 md:text-[0.95rem] md:leading-relaxed [&>p]:my-2 [&>ul]:my-2 [&>ul>li]:my-1.5">
         {children}
       </div>
     </aside>
@@ -40,31 +45,35 @@ type CalloutVariant = "info" | "warning" | "tip" | "danger";
 
 const calloutConfig: Record<
   CalloutVariant,
-  { icon: React.ElementType; label: string; className: string; iconClass: string }
+  { icon: React.ElementType; label: string; className: string; iconClass: string; iconBg: string }
 > = {
   info: {
     icon: Info,
     label: "Note",
     className: "border-sky-500/30 bg-sky-500/5",
     iconClass: "text-sky-600 dark:text-sky-400",
+    iconBg: "bg-sky-500/15",
   },
   warning: {
     icon: AlertTriangle,
     label: "Warning",
     className: "border-amber-500/30 bg-amber-500/5",
     iconClass: "text-amber-600 dark:text-amber-400",
+    iconBg: "bg-amber-500/15",
   },
   tip: {
     icon: Lightbulb,
     label: "Tip",
     className: "border-emerald-500/30 bg-emerald-500/5",
     iconClass: "text-emerald-600 dark:text-emerald-400",
+    iconBg: "bg-emerald-500/15",
   },
   danger: {
     icon: AlertTriangle,
     label: "Danger",
     className: "border-red-500/30 bg-red-500/5",
     iconClass: "text-red-600 dark:text-red-400",
+    iconBg: "bg-red-500/15",
   },
 };
 
@@ -82,18 +91,20 @@ export function Callout({
   return (
     <aside
       className={cn(
-        "my-6 rounded-xl border p-5 shadow-sm",
+        "my-6 rounded-2xl border-2 p-5 shadow-sm md:p-6",
         cfg.className,
       )}
       aria-label={`${cfg.label} callout`}
     >
-      <div className="mb-2 flex items-center gap-2">
-        <Icon className={cn("h-5 w-5", cfg.iconClass)} aria-hidden="true" />
-        <span className={cn("font-serif text-sm font-bold uppercase tracking-wider", cfg.iconClass)}>
+      <div className="mb-3 flex items-center gap-2.5">
+        <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg", cfg.iconBg)}>
+          <Icon className={cn("h-4 w-4", cfg.iconClass)} aria-hidden="true" />
+        </span>
+        <span className={cn("font-serif text-base font-bold uppercase tracking-wider md:text-sm", cfg.iconClass)}>
           {title ?? cfg.label}
         </span>
       </div>
-      <div className="text-[0.95rem] leading-relaxed text-foreground/90 [&>p]:my-0 [&>ul]:my-0">
+      <div className="text-base leading-relaxed text-foreground/90 md:text-[0.95rem] md:leading-relaxed [&>p]:my-2 [&>ul]:my-2 [&>ul>li]:my-1.5">
         {children}
       </div>
     </aside>
@@ -225,21 +236,25 @@ export function SpecTable({
 }) {
   const safeRows = Array.isArray(rows) ? rows : [];
   return (
-    <div className="my-6 overflow-hidden rounded-xl border border-border">
-      <table className="w-full border-collapse text-sm">
+    <div className="my-6 overflow-hidden rounded-2xl border border-border shadow-sm">
+      <table className="w-full border-collapse">
         <tbody>
           {safeRows.map((row, i) => (
             <tr
               key={row.label}
-              className={i % 2 === 0 ? "bg-muted/30" : "bg-background"}
+              className={cn(
+                "transition-colors",
+                i % 2 === 0 ? "bg-muted/30" : "bg-background",
+                "hover:bg-primary/5",
+              )}
             >
               <th
                 scope="row"
-                className="w-1/3 border-b border-border px-4 py-2.5 text-left font-semibold text-foreground"
+                className="w-2/5 border-b border-border px-4 py-3 text-left text-sm font-bold text-foreground md:py-2.5"
               >
                 {row.label}
               </th>
-              <td className="border-b border-border px-4 py-2.5 text-foreground/90">
+              <td className="border-b border-border px-4 py-3 text-sm text-foreground/90 md:py-2.5">
                 {row.value}
               </td>
             </tr>
@@ -247,6 +262,36 @@ export function SpecTable({
         </tbody>
       </table>
     </div>
+  );
+}
+
+/* ---------- KeyTakeaways — scannable summary with checkmark bullets ---------- */
+export function KeyTakeaways({ items }: { items: string[] }) {
+  const safeItems = Array.isArray(items) ? items : [];
+  return (
+    <aside
+      className="my-8 rounded-2xl border-2 border-accent/30 bg-gradient-to-br from-accent/5 to-accent/10 p-5 shadow-sm md:p-6"
+      aria-label="Key takeaways"
+    >
+      <div className="mb-3 flex items-center gap-2">
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-accent-foreground">
+          <ListChecks className="h-4 w-4" aria-hidden="true" />
+        </span>
+        <h2 className="m-0 font-serif text-base font-bold uppercase tracking-wider text-accent-foreground md:text-sm">
+          Key Takeaways
+        </h2>
+      </div>
+      <ul className="m-0 list-none space-y-3 p-0">
+        {safeItems.map((item, i) => (
+          <li key={i} className="flex items-start gap-2.5">
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+            <span className="text-base leading-relaxed text-foreground/90 md:text-[0.95rem]">
+              {item}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </aside>
   );
 }
 
@@ -268,6 +313,7 @@ export const mdxComponents = {
   Tldr,
   Callout,
   Anchor,
+  KeyTakeaways,
   a: MdxLink,
   img: MdxImage,
   pre: PreBlock,

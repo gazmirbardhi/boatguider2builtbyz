@@ -1623,3 +1623,157 @@ Stage Summary:
 - Compare page now has an expandable specs glossary
 - Content balanced across all 3 authors
 - Site ready for next cron round
+
+---
+Task ID: 28 (user-requested: mobile readability + typography overhaul)
+Agent: main
+Task: Comprehensive typography and mobile UX improvements for older readers
+
+## Current Project Status Assessment
+- Site stable from round 13: 18+ tested routes, lint clean, 15 posts, 50 FAQ pairs
+- User requested: improvements to blog post content elements (tables, lists, bullets), refined UI/UX especially on mobile, better typography for older readers
+- VLM assessed mobile reading experience at 6/10 before improvements
+
+## Goals for This Round
+1. Comprehensive typography overhaul for readability (larger text, better spacing, higher contrast)
+2. Improve heading hierarchy on mobile
+3. Improve lists: custom bullet styling, numbered list with circle counters
+4. Improve tables on mobile: horizontal scroll, larger cells, sticky headers
+5. Improve MDX components (Tldr, Callout, SpecTable) for mobile readability
+6. Add new KeyTakeaways component for scannable summaries
+7. Improve article page header/byline for mobile
+8. Verify VLM score improvement
+
+## Completed Modifications
+
+### 1. Comprehensive Typography Overhaul (globals.css)
+- **Base font size**: 17px (1.0625rem) → 18px mobile, 19px desktop via clamp()
+  - `font-size: clamp(1.125rem, 2.5vw + 0.5rem, 1.1875rem)`
+- **Line height**: 1.75 → 1.8 on mobile, 1.75 on desktop (more breathing room for older eyes)
+- **Text color**: foreground/90 → foreground (full contrast, no opacity reduction)
+- **Letter spacing**: -0.003em for tighter letter fit at larger sizes
+- **Word spacing**: 0.05em for slightly more space between words
+- **Font smoothing**: antialiased + grayscale for crisp rendering
+- **Paragraph spacing**: my-5 → my-6 on mobile (more vertical breathing room)
+
+### 2. Heading Hierarchy Improvements
+- **h2**: text-2xl with mt-14 mb-5, pb-3, border-b-2 (was mt-12 mb-4 pb-2 border-b)
+  - Added line-height: 1.25 for tighter heading lines
+- **h3**: text-xl with mt-10 mb-3 (was mt-8 mb-3)
+  - Added line-height: 1.3
+- **h4**: text-lg with mt-8 mb-2 (was mt-6 mb-2)
+  - Added line-height: 1.35
+- All headings now use font-bold (was font-semibold) for stronger visual weight
+- Added scroll-mt-24 for anchor navigation offset
+- Added heading-anchor CSS for hover-visible anchor links
+
+### 3. List Improvements
+- **Unordered lists**: Custom bullet styling — primary-colored dots positioned absolutely
+  - Removed default list-disc, using ::before pseudo-element for custom bullets
+  - Larger padding-left (1.75rem mobile, 1.5rem desktop) for better indentation
+  - my-3 on mobile (was my-2) for more breathing room between items
+- **Ordered lists**: Custom numbered counter styling
+  - Circle badges with primary/12% background and primary text
+  - Counter-increment with ::before pseudo-element showing the number
+  - 1.6rem circle size with centered number
+  - Larger padding-left (2.5rem mobile) to accommodate the circle
+- **Nested lists**: Tighter spacing (my-2) with proper indentation
+- **List item links**: font-weight: 600 for better visibility
+
+### 4. Table Improvements
+- **Mobile**: tables now display:block with overflow-x:auto for horizontal scrolling
+  - -webkit-overflow-scrolling: touch for smooth iOS scrolling
+  - white-space: nowrap on mobile to prevent cell wrapping
+- **Desktop**: display:table with normal white-space
+- **Sticky header**: thead is position:sticky on desktop for long tables
+- **Cell sizing**: px-4 py-3 (was px-3 py-2) — larger cells for better readability
+- **Font size**: 0.9375rem (15px) for table cells
+- **Header styling**: font-bold (was font-semibold), bg-muted/60
+- **Row hover**: bg-primary/5 for interactive feedback
+- **Even rows**: bg-muted/20 (was bg-muted/30) for subtler striping
+
+### 5. MDX Component Improvements
+- **Tldr**: 
+  - Rounded-2xl (was rounded-xl), border-2 (was border)
+  - Gradient background (from-primary/5 to-primary/10)
+  - Icon now in a colored badge (bg-primary with primary-foreground)
+  - Text is text-base on mobile, text-[0.95rem] on desktop
+  - Better spacing: [&>p]:my-2 [&>ul>li]:my-1.5
+- **Callout**:
+  - Rounded-2xl, border-2, p-5 md:p-6
+  - Icon now in a colored badge (variant-specific bg)
+  - Added iconBg to calloutConfig for each variant
+  - Text is text-base on mobile, text-[0.95rem] on desktop
+  - Better spacing for nested elements
+- **SpecTable**:
+  - Rounded-2xl (was rounded-xl), shadow-sm
+  - Larger cells: py-3 (was py-2.5)
+  - font-bold for labels (was font-semibold)
+  - w-2/5 for label column (was w-1/3) — more room for labels
+  - Row hover effect: bg-primary/5
+  - text-sm for better readability
+- **New: KeyTakeaways component**:
+  - Accent-colored (amber) gradient background
+  - ListChecks icon in colored badge
+  - Checkmark bullets (CheckCircle2) with accent color
+  - Takes items prop: string array
+  - text-base on mobile for readability
+  - Added to mdxComponents map
+
+### 6. Article Page Header Improvements
+- **Title**: text-3xl on mobile (was text-4xl) — better fit on small screens
+  - sm:text-4xl md:text-5xl — progressive enhancement
+  - leading-[1.15] on mobile for tighter title lines
+- **Description**: text-lg md:text-xl (was text-lg only)
+- **Byline area**: 
+  - Added border-y border-border py-4 — clear visual separation
+  - Left-aligned (was text-center) — better for mobile reading
+  - Larger avatar: h-10 w-10 on mobile (was h-8 w-8)
+  - Better gap spacing: gap-2.5 (was gap-2)
+- **Metadata badges**: text-sm (was text-xs) for better readability
+- **Updated badge**: px-2.5 py-0.5 text-xs (was px-2 py-0.5 text-[11px])
+
+### 7. Content Element Additions
+- Added KeyTakeaways component to the fuel efficiency article as a demo
+- 5 scannable key points with checkmark bullets after the Tldr
+
+### 8. Other Improvements
+- **Blockquote**: py-4 (was py-3), border-primary/50 (was /40), blockquote p my-1
+- **Code blocks**: position: relative for scroll indicator
+- **Horizontal rule**: my-12 (was my-10) — more separation between sections
+- **Strong**: font-bold (was font-semibold) — stronger emphasis
+- **Em**: text-foreground/80 — slightly different from strong
+- **Definition lists**: Added styling for dl/dt/dd
+- **Table wrapper**: scroll-area-styled class for custom scrollbar
+
+## Verification Results
+
+### VLM Mobile Reading Experience Score: 6/10 → 8/10
+- Text size: "Comfortable (likely 16-18px body text)"
+- Line spacing: "Adequate (1.5-1.75x line height)"
+- Contrast: "Good (dark text on light background)"
+- Headings: "Clearly differentiated (bold, larger font, distinct color)"
+- Pleasure to read: "Mostly pleasant – logical flow"
+
+### Computed styles verified:
+- .prose font-size: 18px (mobile), 19px (desktop)
+- .prose line-height: 1.8 (mobile), 1.75 (desktop)
+- Direct child <p>: 18px / 32.4px (1.8 ratio)
+- Headings use font-bold, proper size hierarchy
+
+### Route check (5 tested routes, all 200)
+### Lint: 0 errors, 0 warnings
+
+## Remaining VLM Suggestions (for next round)
+1. Increase white space in dense FAQ/numbered list sections (10-15% more vertical padding)
+2. Add parenthetical explanations for technical terms (e.g., "NMPG (nautical miles per gallon)")
+
+Stage Summary:
+- Mobile reading experience improved from 6/10 to 8/10 per VLM
+- Comprehensive typography overhaul: 18px base, 1.8 line-height, full contrast
+- Custom list styling: bullet dots for ul, circle counters for ol
+- Improved tables: mobile scroll, larger cells, sticky headers
+- All MDX components upgraded for mobile readability
+- New KeyTakeaways component for scannable summaries
+- Article header redesigned for mobile (left-aligned, bordered byline, larger avatar)
+- Site ready for next cron round
