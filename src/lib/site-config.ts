@@ -37,6 +37,7 @@ export const siteConfig = {
           { title: "Blog", href: "/blog" },
           { title: "Reviews", href: "/blog?category=Reviews" },
           { title: "Guides", href: "/blog?category=Guides" },
+          { title: "Glossary", href: "/glossary" },
         ],
       },
       {

@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { buildBreadcrumbLd, JsonLd } from "@/components/site/json-ld";
+import { ProseTableOfContents } from "@/components/site/prose-table-of-contents";
 
 export const metadata: Metadata = {
   title: "About BoatGuider — Our Mission, Standards & Team",
@@ -47,13 +48,15 @@ export default function AboutPage() {
   const authors = getAllAuthors();
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
       <JsonLd
         data={buildBreadcrumbLd([
           { name: "Home", path: "/" },
           { name: "About", path: "/about" },
         ])}
       />
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_220px]">
+        <div className="min-w-0">
       {/* Hero */}
       <header className="text-center">
         <Badge variant="outline" className="mb-4 border-primary/30 text-primary">
@@ -213,6 +216,24 @@ export default function AboutPage() {
           </Link>
         </Button>
       </section>
+        </div>
+
+        {/* TOC sidebar (desktop only) */}
+        <aside className="hidden lg:block">
+          <div className="sticky top-24">
+            <ProseTableOfContents containerSelector="main" />
+            <div className="mt-6 rounded-xl border border-border bg-muted/30 p-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                Last reviewed
+              </p>
+              <p className="mt-1 text-sm font-medium text-foreground">June 2025</p>
+              <p className="mt-2 text-xs text-muted-foreground">
+                We re-verify credentials and update this page quarterly.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }

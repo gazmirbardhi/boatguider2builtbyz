@@ -1,5 +1,101 @@
 [
   {
+    "slug": "installing-through-hull-transducer",
+    "title": "Installing a Through-Hull Transducer: A Step-by-Step Guide",
+    "description": "A properly installed transducer is the difference between clear sonar and useless noise. Learn the 8 steps to a professional through-hull installation — from location selection to fairing block bedding.",
+    "date": "2025-06-15T00:00:00.000Z",
+    "updated": "2025-06-22T00:00:00.000Z",
+    "category": "Guides",
+    "tags": [
+      "marine-electronics",
+      "transducer",
+      "installation",
+      "diy",
+      "sonar"
+    ],
+    "author": "captain-sarah-okonkwo",
+    "featured": false,
+    "coverImage": "/images/posts/transducer-install.svg",
+    "coverAlt": "A through-hull transducer being installed in a boat hull with fairing block",
+    "readingTime": 7,
+    "wordCount": 1312,
+    "toc": [
+      {
+        "id": "why-location-matters-more-than-the-transducer",
+        "text": "Why Location Matters More Than the Transducer",
+        "level": 2
+      },
+      {
+        "id": "step-1-find-the-right-location",
+        "text": "Step 1: Find the Right Location",
+        "level": 2
+      },
+      {
+        "id": "step-2-mark-and-drill-the-hole",
+        "text": "Step 2: Mark and Drill the Hole",
+        "level": 2
+      },
+      {
+        "id": "step-3-shape-the-fairing-block",
+        "text": "Step 3: Shape the Fairing Block",
+        "level": 2
+      },
+      {
+        "id": "step-4-bed-and-install-the-through-hull",
+        "text": "Step 4: Bed and Install the Through-Hull",
+        "level": 2
+      },
+      {
+        "id": "step-5-wire-the-transducer-to-the-display",
+        "text": "Step 5: Wire the Transducer to the Display",
+        "level": 2
+      },
+      {
+        "id": "step-6-test-before-launching",
+        "text": "Step 6: Test Before Launching",
+        "level": 2
+      },
+      {
+        "id": "step-7-on-water-calibration",
+        "text": "Step 7: On-Water Calibration",
+        "level": 2
+      },
+      {
+        "id": "step-8-annual-maintenance",
+        "text": "Step 8: Annual Maintenance",
+        "level": 2
+      },
+      {
+        "id": "faq",
+        "text": "FAQ",
+        "level": 2
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can I install a through-hull transducer myself, or do I need a pro?",
+        "answer": "If you're comfortable drilling a hole in your hull and have basic marine sealant experience, you can do it. The skills required are patience and attention to detail, not specialized tools. Budget 4-6 hours for your first install. If your hull is cored (balsa/foam core between fiberglass skins), hire a pro — coring complications can sink a boat if done wrong."
+      },
+      {
+        "question": "What's the difference between a through-hull and a transom-mount transducer?",
+        "answer": "Through-hull transducers mount through the hull bottom and see clean water forward of the keel — they work at all speeds. Transom-mount transducers bolt to the transom and see aerated water from the prop — they typically only work below 20 knots. Through-hull is more work but dramatically better performance."
+      },
+      {
+        "question": "Do I need to haul the boat to install a through-hull?",
+        "answer": "Yes. You cannot drill a hole in the bottom of a floating boat safely. Plan the install for your next haulout, or budget $300-800 for a short haul at a boatyard."
+      },
+      {
+        "question": "Can I use the same transducer for traditional sonar and LiveScope?",
+        "answer": "No. LiveScope uses a dedicated transducer (LVS32, LVS34) that's separate from your traditional/ClearVü/SideVü transducer. They can share a display but not a transducer."
+      },
+      {
+        "question": "What sealant should I use — 3M 5200 or 4200?",
+        "answer": "Use 3M 4200 (or BoatLife Life-Calk) for through-hulls. 3M 5200 is permanent — if you ever need to remove the transducer, you'll destroy the fairing block getting it out. 4200 is plenty strong and allows future removal with heat and patience. --- For more marine electronics content, read our [Garmin Echomap UHD2 review](/blog/garmin-echomap-uhd2-9sv-review) or browse our [marine electronics guides](/blog?category=Guides)."
+      }
+    ],
+    "content": "\n<Tldr>\n\nA transducer install is 80% planning and 20% execution. The single most common mistake is poor location selection — mounting where turbulence or aerated water ruins the sonar return. Follow these 8 steps for a professional-grade through-hull installation that produces clean sonar at all speeds.\n\n</Tldr>\n\n## Why Location Matters More Than the Transducer\n\nI've seen $2,000 transducer installations produce worse sonar than a $200 unit mounted in the right spot. The transducer is only as good as the water flowing past it. Turbulence, air bubbles, and vibration all corrupt the sonar signal before it ever reaches the display.\n\n<Callout variant=\"info\" title=\"The golden rule\">\nThe transducer face must be in clean, laminar water flow — always. Not sometimes. Not at low speed. Always. Every other consideration is secondary.\n</Callout>\n\n## Step 1: Find the Right Location\n\nThis is where most installs go wrong. The ideal location is:\n\n1. **Forward of the keel** — so the keel doesn't create turbulence ahead of the transducer\n2. **Away from strakes and lifting pads** — any hull irregularity creates turbulence\n3. **Off-centerline** — 12-18 inches to port or starboard avoids the keel's wake\n4. **In smooth water flow** — test by running the boat and looking for clean water at the candidate spot\n5. **Accessible from inside** — you'll need to reach the through-hull for maintenance\n\n<SpecTable\n  rows={[\n    { label: \"Distance from keel\", value: \"12-18 inches off centerline\" },\n    { label: \"Distance from transom\", value: \"25-40% of waterline length forward\" },\n    { label: \"Hull condition\", value: \"Smooth, no strakes or pads\" },\n    { label: \"Interior access\", value: \"Minimum 18-inch clearance\" },\n    { label: \"Depth below waterline\", value: \"Transducer face flush with hull bottom\" },\n  ]}\n/>\n\n## Step 2: Mark and Drill the Hole\n\n1. **Inspect the interior** at your chosen location. Make sure there are no tanks, stringers, or wiring in the way.\n2. **Mark the center** of the hole on the inside of the hull using the fairing block as a template.\n3. **Drill a 1/4-inch pilot hole** from inside to outside. This ensures the hole is exactly where you want it.\n4. **Inspect the pilot hole** from outside. If the location looks wrong (turbulence, strake, etc.), now is the time to move — fill the pilot hole with epoxy and start over.\n5. **Drill the final hole** using the hole saw size specified by the transducer manufacturer (typically 2-inch for through-hull transducers).\n\n<Callout variant=\"warning\" title=\"Measure twice, drill once\">\nA transducer hole that's in the wrong place is a permanent mistake. You can fill it, but the hull is forever compromised at that spot. Spend an hour verifying location before drilling.\n</Callout>\n\n## Step 3: Shape the Fairing Block\n\nThe fairing block is a piece of wood or plastic that angles the transducer so its face is horizontal (pointing straight down) even when mounted on a V-shaped hull. Without it, the sonar beam points sideways.\n\n1. **Cut the fairing block** from marine plywood, starboard, or the manufacturer's included block.\n2. **Shape the exterior surface** to match the hull's contour. The block must sit flush against the hull with no gaps.\n3. **Shape the interior surface** so the transducer sits vertical when installed. Use a level to verify.\n4. **Bed the fairing block** in marine sealant (3M 4200 or BoatLife Life-Calk) before final installation.\n\n```text\nFairing block angles by deadrise:\n  0-8 degrees deadrise:   Block may not be needed (flat hull)\n  8-16 degrees deadrise:  Standard angled block\n  16-24 degrees deadrise: Tall block, careful shaping required\n  24+ degrees deadrise:   Consider a tilted-element transducer instead\n```\n\n## Step 4: Bed and Install the Through-Hull\n\n1. **Apply marine sealant** generously around the hole and the through-hull flange.\n2. **Insert the through-hull** from outside. The flange should sit flush against the fairing block.\n3. **Thread the nut** on the inside. Hand-tighten first, then 1/4 to 1/2 turn with a wrench. Do NOT overtighten — you'll squeeze out all the sealant.\n4. **Clean up excess sealant** with mineral spirits while it's still wet.\n5. **Let cure** for 24-48 hours before launching.\n\n## Step 5: Wire the Transducer to the Display\n\n1. **Route the cable** from the transducer to the display, avoiding:\n   - Engine wiring harnesses (interference)\n   - High-amperage cables (battery, inverter)\n   - Bilge areas where the cable could chafe\n2. **Use a drip loop** where the cable enters the display — any water running down the cable drips off instead of entering the unit.\n3. **Secure the cable** every 12 inches with zip ties or cable clamps.\n4. **Leave service slack** — 2-3 feet of coiled cable near the transducer so it can be pulled for maintenance without re-wiring.\n\n## Step 6: Test Before Launching\n\nBefore the boat goes in the water:\n\n1. **Verify continuity** with a multimeter across the transducer pins. An open circuit means a broken element.\n2. **Power up the display** in test mode (most units have a built-in self-test).\n3. **Check for interference** by running the engine — if the sonar display shows noise when the engine runs, you have a grounding or routing problem.\n\n## Step 7: On-Water Calibration\n\nOnce launched:\n\n1. **Run at idle** in known depth (use a chart) and verify the depth reading matches.\n2. **Run at cruise speed** — if the sonar drops out, you have turbulence or aerated water at the transducer. This is the #1 symptom of poor location.\n3. **Adjust the sensitivity** per the manufacturer's instructions. Start at 50% and increase until you see noise, then back off 10%.\n\n<Callout variant=\"tip\" title=\"The dropout test\">\nIf your sonar works at idle but drops out above 15 knots, the transducer is in turbulent water. The fix is almost always relocation — no amount of adjustment will fix bad location. Budget for a second install if this happens.\n</Callout>\n\n## Step 8: Annual Maintenance\n\n1. **Clean the transducer face** with a plastic scraper (never metal) to remove barnacles and growth.\n2. **Inspect the fairing block** for loosening or water intrusion.\n3. **Check the cable** for chafe, especially where it passes through bulkheads.\n4. **Paint with antifouling** if the transducer is in the water year-round. Use water-based antifouling only — solvent-based paints damage the plastic face.\n\n## FAQ\n\n**Q: Can I install a through-hull transducer myself, or do I need a pro?**\n\nIf you're comfortable drilling a hole in your hull and have basic marine sealant experience, you can do it. The skills required are patience and attention to detail, not specialized tools. Budget 4-6 hours for your first install. If your hull is cored (balsa/foam core between fiberglass skins), hire a pro — coring complications can sink a boat if done wrong.\n\n**Q: What's the difference between a through-hull and a transom-mount transducer?**\n\nThrough-hull transducers mount through the hull bottom and see clean water forward of the keel — they work at all speeds. Transom-mount transducers bolt to the transom and see aerated water from the prop — they typically only work below 20 knots. Through-hull is more work but dramatically better performance.\n\n**Q: Do I need to haul the boat to install a through-hull?**\n\nYes. You cannot drill a hole in the bottom of a floating boat safely. Plan the install for your next haulout, or budget $300-800 for a short haul at a boatyard.\n\n**Q: Can I use the same transducer for traditional sonar and LiveScope?**\n\nNo. LiveScope uses a dedicated transducer (LVS32, LVS34) that's separate from your traditional/ClearVü/SideVü transducer. They can share a display but not a transducer.\n\n**Q: What sealant should I use — 3M 5200 or 4200?**\n\nUse 3M 4200 (or BoatLife Life-Calk) for through-hulls. 3M 5200 is permanent — if you ever need to remove the transducer, you'll destroy the fairing block getting it out. 4200 is plenty strong and allows future removal with heat and patience.\n\n---\n\n*For more marine electronics content, read our [Garmin Echomap UHD2 review](/blog/garmin-echomap-uhd2-9sv-review) or browse our [marine electronics guides](/blog?category=Guides).*\n"
+  },
+  {
     "slug": "docking-in-wind-techniques",
     "title": "Docking a Boat in Wind: 5 Techniques Every Boater Should Master",
     "description": "Docking is the #1 source of boating anxiety. Learn the five techniques — spring lines, warping, pivoting, ferry angle, and the kamikaze — that will make you look like a pro on any dock.",

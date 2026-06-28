@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import Fuse from "fuse.js";
-import { Search, FileText, Compass, Tag, Home, Info, Mail, User } from "lucide-react";
+import { Search, FileText, Compass, Tag, Home, Info, Mail, User, BookOpen } from "lucide-react";
 // (Mail is intentionally used for the contact page icon below)
 import {
   Dialog,
@@ -18,9 +18,10 @@ import { getAllPosts, getCategories, getAllTags } from "@/lib/mdx";
 import { useCommandPalette } from "@/components/site/command-palette-provider";
 import type { PostMeta } from "@/lib/mdx";
 import { getAllAuthors, getAuthor } from "@/lib/authors";
+import { glossaryTerms } from "@/lib/glossary";
 
 interface SearchableItem {
-  type: "post" | "page" | "category" | "tag" | "author";
+  type: "post" | "page" | "category" | "tag" | "author" | "glossary";
   title: string;
   description: string;
   href: string;
@@ -89,6 +90,17 @@ export function CommandPalette() {
       }),
     );
 
+    // Glossary terms
+    glossaryTerms.forEach((t) =>
+      items.push({
+        type: "glossary",
+        title: t.term,
+        description: t.definition.length > 100 ? t.definition.slice(0, 97) + "…" : t.definition,
+        href: `/glossary#letter-${t.letter}`,
+        keywords: t.category + " " + (t.seeAlso?.join(" ") ?? ""),
+      }),
+    );
+
     // Static pages
     const staticPages: SearchableItem[] = [
       {
@@ -114,6 +126,12 @@ export function CommandPalette() {
         title: "Search Articles",
         description: "Full-page search across all content",
         href: "/search",
+      },
+      {
+        type: "page",
+        title: "Marine Glossary",
+        description: "Nautical terms explained — abaft to working channel",
+        href: "/glossary",
       },
       {
         type: "page",
@@ -178,6 +196,7 @@ export function CommandPalette() {
     if (item.type === "category") return <Compass className="h-4 w-4" />;
     if (item.type === "tag") return <Tag className="h-4 w-4" />;
     if (item.type === "author") return <User className="h-4 w-4" />;
+    if (item.type === "glossary") return <BookOpen className="h-4 w-4" />;
     // page icons by href
     if (item.href === "/") return <Home className="h-4 w-4" />;
     if (item.href === "/contact") return <Mail className="h-4 w-4" />;

@@ -736,3 +736,117 @@ Stage Summary:
 - localStorage persistence for view mode preference
 - Cross-author related content enriches author profile pages
 - Site ready for next cron round
+
+---
+Task ID: 20 (cron round 6)
+Agent: main (webDevReview)
+Task: Marine glossary, 3rd author, about page TOC, new article
+
+## Current Project Status Assessment
+- Site stable from round 5: 27 routes, lint clean, 9 posts, 7 edge routes
+- No bugs found; proceeded with priority recommendations from round 5
+
+## Goals for This Round
+1. Build a marine glossary page (new content type — high-value reference)
+2. Add a 3rd author to expand the team page
+3. Add TOC + "last reviewed" date to about page
+4. Write a new article by the 3rd author so their profile page has content
+5. Wire glossary into command palette, sitemap, and footer
+
+## Completed Modifications
+
+### 1. Marine Glossary (new content type)
+- Created src/lib/glossary.ts with 53 nautical terms across 5 categories:
+  - Navigation (12): abeam, bearing, COG, chart datum, etc.
+  - Seamanship (4): catenary, ferry angle, scope, spring line
+  - Equipment (13): anchor rode, ClearVü, LiveScope, NMEA 2000, etc.
+  - Safety (10): DSC, EPIRB, Mayday, MMSI, Pan-Pan, Sécurité, VHF, etc.
+  - Construction (14): beam, deadrise, draft, hull speed, transom, etc.
+- Each term has: term, letter, definition, category, optional seeAlso refs
+- Helper functions: getGlossaryLetters(), getGlossaryByLetter(), getGlossaryCategories()
+- Created /glossary page (static, NO edge runtime) with GlossaryClient component:
+  - Live search across term + definition
+  - Category filter pills with counts (All 53, Construction 14, etc.)
+  - Sticky A-Z jump nav (disabled letters for empty sections)
+  - Terms grouped by letter with large letter badges
+  - Color-coded category badges (navigation=blue, safety=red, equipment=amber, etc.)
+  - See-also cross-references as pills
+  - No-results state with clear-filters button
+- VLM rated glossary page 9/10
+
+### 2. Third Author: Captain Sarah Okonkwo
+- Added "captain-sarah-okonkwo" to src/lib/authors.ts:
+  - Name: Captain Sarah Okonkwo
+  - Title: USCG 50-Ton Master, Marine Electronics Specialist
+  - Bio: 12 years installing/troubleshooting marine electronics, 18-65 ft vessels
+  - sameAs: Wikipedia USCG, Wikidata USCG
+- Created avatar SVG (SO initials, USCG · ELECTRONICS badge)
+- Verified: /authors/captain-sarah-okonkwo returns 200 with full profile
+
+### 3. New Article: Through-Hull Transducer Installation
+- Created content/blog/installing-through-hull-transducer.mdx (1312 words, 7 min, 5 FAQ)
+- Author: captain-sarah-okonkwo (her first article)
+- Covers: 8-step process — location, drilling, fairing block, bedding, wiring, testing, calibration, maintenance
+- Includes: SpecTable, Callouts (info/warning/tip), code block, FAQ
+- Created SVG cover image (hull cross-section + sonar cone + 8-step list)
+- Blog now has 10 posts (was 9), 25 FAQ pairs (was 20)
+
+### 4. About Page TOC + Last Reviewed
+- Expanded about page from max-w-4xl to max-w-6xl with two-column layout
+- Added ProseTableOfContents sidebar (reads H2 headings from main)
+- Added "Last reviewed: June 2025" card with note about quarterly re-verification
+- Verified: TOC shows "On this page" nav, "Last reviewed" date visible
+
+### 5. Glossary Integration
+- Command palette: added "glossary" item type with BookOpen icon
+  - All 53 glossary terms indexed for fuzzy search
+  - Searching "scope" returns Scope, LiveScope, Anchor Rode, Catenary, Hull Speed
+  - Added "Marine Glossary" to static pages list
+- Sitemap: added /glossary (priority 0.7, monthly)
+- Footer: added "Glossary" link to Content column
+- Verified: command palette glossary search works end-to-end
+
+## Verification Results
+
+### Route check (29 valid routes, all 200)
+- New routes: /glossary, /blog/installing-through-hull-transducer, /authors/captain-sarah-okonkwo
+- All other routes stable
+
+### Lint: 0 errors, 0 warnings
+
+### Content stats
+- 10 posts (was 9)
+- 25 FAQ pairs (was 20)
+- 53 glossary terms across 5 categories
+- 3 authors (was 2)
+
+### Edge runtime: 7 routes (unchanged)
+
+### Agent-browser QA
+- Glossary page: 53 terms, 5 categories with counts, A-Z nav, search returns relevant results
+- Author page: Sarah Okonkwo renders with title, bio, credentials, 1 article
+- About page: TOC sidebar + "Last reviewed June 2025" visible
+- Command palette: glossary terms appear in search results with GLOSSARY badge
+
+### VLM: glossary page rated 9/10
+
+## Unresolved Issues / Risks
+1. New content requires touching page.tsx to force generateStaticParams re-evaluation in dev mode (production builds run prebuild before build, so no issue)
+2. Newsletter + contact endpoints still log to console; production needs email service integration
+
+## Priority Recommendations for Next Round
+1. Add more glossary terms (aim for 100+)
+2. Add glossary term detail pages (e.g., /glossary/[term] with full definition + related articles)
+3. Add a "reading streak" gamification element
+4. Add dark-mode OG image variant
+5. Add print-friendly stylesheet for glossary
+6. Consider adding a boat comparison tool (interactive feature)
+7. Add more articles by Sarah to build out her author page
+
+Stage Summary:
+- 3 new features: marine glossary (53 terms), 3rd author, about page TOC
+- 3 new routes: /glossary, /blog/installing-through-hull-transducer, /authors/captain-sarah-okonkwo
+- 10 posts, 25 FAQ pairs, 3 authors, 53 glossary terms
+- All 29 routes return 200, lint clean, 7 edge routes
+- Command palette now searches posts + pages + categories + tags + authors + glossary terms
+- Site ready for next cron round

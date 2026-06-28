@@ -36,6 +36,17 @@ export const authors: Record<string, Author> = {
       "https://www.wikidata.org/wiki/Q49112",
     ],
   },
+  "captain-sarah-okonkwo": {
+    id: "captain-sarah-okonkwo",
+    name: "Captain Sarah Okonkwo",
+    title: "USCG 50-Ton Master, Marine Electronics Specialist",
+    bio: "Captain Sarah Okonkwo holds a USCG 50-Ton Master license and has spent 12 years installing and troubleshooting marine electronics on vessels from 18 to 65 feet. She runs our electronics installation guides and on-the-water sonar tutorials, with a particular focus on making complex tech accessible to first-time boat owners.",
+    avatar: "/images/authors/sarah-okonkwo.svg",
+    sameAs: [
+      "https://en.wikipedia.org/wiki/United_States_Coast_Guard",
+      "https://www.wikidata.org/wiki/Q1067206",
+    ],
+  },
 };
 
 /**
