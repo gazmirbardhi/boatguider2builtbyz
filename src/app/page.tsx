@@ -114,27 +114,31 @@ export default function HomePage() {
               </Button>
             </div>
 
-            {/* Stats row — bordered cards */}
-            <dl className="mx-auto mt-14 grid max-w-2xl grid-cols-3 gap-3 sm:gap-4">
-              {[
-                { label: "Articles", value: `${totalPosts}+`, icon: FileText },
-                { label: "Experts", value: String(authors.length), icon: Award },
-                { label: "Topics", value: String(categories.length), icon: Compass },
-              ].map(({ label, value, icon: Icon }) => (
-                <div
-                  key={label}
-                  className="rounded-2xl border border-border/60 bg-background/50 px-3 py-4 backdrop-blur-sm"
-                >
-                  <Icon className="mx-auto h-5 w-5 text-primary" aria-hidden="true" />
-                  <dd className="mt-1.5 font-serif text-2xl font-bold text-foreground sm:text-3xl">
-                    {value}
-                  </dd>
-                  <dt className="mt-0.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground sm:text-xs">
-                    {label}
-                  </dt>
+            {/* Boat comparison tool widget */}
+            <div className="mx-auto mt-10 max-w-2xl">
+              <Link
+                href="/tools"
+                className="group block rounded-2xl border-2 border-primary/20 bg-background/70 p-5 shadow-sm backdrop-blur-sm transition-all hover:border-primary/40 hover:shadow-md md:p-6"
+              >
+                <div className="flex items-center gap-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-transform group-hover:scale-110">
+                    <Ship className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+                      Free interactive tools
+                    </p>
+                    <p className="font-serif text-lg font-bold text-foreground">
+                      Compare boats, estimate costs & find your perfect match
+                    </p>
+                    <p className="mt-0.5 text-sm text-muted-foreground">
+                      7 free calculators and decision tools for boaters
+                    </p>
+                  </div>
+                  <ArrowRight className="h-5 w-5 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
                 </div>
-              ))}
-            </dl>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
