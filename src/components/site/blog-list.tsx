@@ -2,12 +2,15 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { format } from "date-fns";
 import { useRouter, useSearchParams } from "next/navigation";
-import { X, SlidersHorizontal, ChevronLeft, ChevronRight } from "lucide-react";
+import { X, SlidersHorizontal, ChevronLeft, ChevronRight, LayoutGrid, List, Clock, ArrowRight } from "lucide-react";
 import { PostCard } from "@/components/site/post-card";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { PostMeta } from "@/lib/mdx";
+import { getAuthor } from "@/lib/authors";
 
 interface BlogListProps {
   posts: PostMeta[];
@@ -35,6 +38,22 @@ export function BlogList({
   const router = useRouter();
   const searchParams = useSearchParams();
   const [filterOpen, setFilterOpen] = React.useState(false);
+  const [viewMode, setViewMode] = React.useState<"grid" | "list">("grid");
+
+  // Load persisted view mode on mount
+  React.useEffect(() => {
+    try {
+      const saved = localStorage.getItem("boatguider:blog-view");
+      if (saved === "list" || saved === "grid") setViewMode(saved);
+    } catch { /* ignore */ }
+  }, []);
+
+  // Persist view mode on change
+  React.useEffect(() => {
+    try {
+      localStorage.setItem("boatguider:blog-view", viewMode);
+    } catch { /* ignore */ }
+  }, [viewMode]);
 
   const activeCategory = searchParams.get("category") ?? "";
   const activeTag = searchParams.get("tag") ?? "";
@@ -92,6 +111,37 @@ export function BlogList({
         <span className="ml-auto text-sm text-muted-foreground">
           {posts.length} article{posts.length === 1 ? "" : "s"}
         </span>
+        {/* View mode toggle */}
+        <div className="flex items-center gap-0.5 rounded-full border border-border bg-background p-0.5">
+          <button
+            type="button"
+            onClick={() => setViewMode("grid")}
+            className={cn(
+              "flex h-7 w-7 items-center justify-center rounded-full transition-colors",
+              viewMode === "grid"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+            aria-label="Grid view"
+            aria-pressed={viewMode === "grid"}
+          >
+            <LayoutGrid className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("list")}
+            className={cn(
+              "flex h-7 w-7 items-center justify-center rounded-full transition-colors",
+              viewMode === "list"
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+            aria-label="List view"
+            aria-pressed={viewMode === "list"}
+          >
+            <List className="h-3.5 w-3.5" />
+          </button>
+        </div>
       </div>
 
       {/* Collapsible filter panel */}
@@ -155,11 +205,74 @@ export function BlogList({
             </Button>
           )}
         </div>
-      ) : (
+      ) : viewMode === "grid" ? (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post, i) => (
             <PostCard key={post.slug} post={post} priority={i < 3 && currentPage === 1} />
           ))}
+        </div>
+      ) : (
+        /* List view — horizontal cards with thumbnail on the left */
+        <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+          {posts.map((post, i) => {
+            const href = `/blog/${post.slug}`;
+            let authorName = post.author;
+            try {
+              authorName = getAuthor(post.author).name;
+            } catch { /* ignore */ }
+            return (
+              <Link
+                key={post.slug}
+                href={href}
+                className="group flex flex-col gap-4 p-4 transition-colors hover:bg-muted/40 sm:flex-row sm:items-center sm:p-5"
+              >
+                {/* Thumbnail */}
+                <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg sm:h-20 sm:w-32 sm:aspect-auto">
+                  {post.coverImage ? (
+                    <Image
+                      src={post.coverImage}
+                      alt={post.coverAlt ?? post.title}
+                      fill
+                      sizes="128px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      priority={i < 3 && currentPage === 1}
+                    />
+                  ) : (
+                    <div className="absolute inset-0 bg-gradient-to-br from-primary/15 via-secondary to-accent/20" />
+                  )}
+                </div>
+                {/* Body */}
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">
+                      {post.category}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                      <Clock className="h-3 w-3" />
+                      {post.readingTime} min
+                    </span>
+                    {post.updated && (
+                      <span className="rounded-full bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700 dark:text-amber-400">
+                        UPDATED
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="mt-1.5 font-serif text-base font-bold leading-snug text-foreground transition-colors group-hover:text-primary sm:text-lg">
+                    {post.title}
+                  </h3>
+                  <p className="mt-1 line-clamp-1 text-sm text-foreground/60">
+                    {post.description}
+                  </p>
+                  <div className="mt-1.5 flex items-center gap-2 text-xs text-muted-foreground">
+                    <span className="font-medium text-foreground">{authorName}</span>
+                    <span aria-hidden="true">·</span>
+                    <time dateTime={post.date}>{format(new Date(post.date), "MMM d, yyyy")}</time>
+                  </div>
+                </div>
+                <ArrowRight className="hidden h-5 w-5 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary sm:block" />
+              </Link>
+            );
+          })}
         </div>
       )}
 

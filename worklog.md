@@ -638,3 +638,101 @@ Stage Summary:
 - FAQPage JSON-LD now has real Question/Answer entities (was empty array)
 - Static pages (privacy, disclosures) now have navigable TOC sidebars
 - Site ready for next cron round
+
+---
+Task ID: 19 (cron round 5)
+Agent: main (webDevReview)
+Task: Reading-time filter, view-mode toggle, trending badges, cross-author related
+
+## Current Project Status Assessment
+- Site stable from round 4: 27 routes, lint clean, 9 posts with 20 FAQ pairs
+- No bugs found in QA; proceeded with priority recommendations from round 4
+
+## Goals for This Round
+1. Reading-time filtering on search page (quick reads / standard / deep dives)
+2. Grid/list view-mode toggle on blog listing (with localStorage persistence)
+3. Trending badge on article cards that are in popular posts
+4. Related articles from other experts on author profile pages
+5. Improve styling with list view card design and micro-interactions
+
+## Completed Modifications
+
+### 1. Reading-Time Filter on Search Page
+- Added `readingFilter` state: "all" | "quick" (<5 min) | "standard" (5-7 min) | "deep" (>7 min)
+- Filter logic added to results useMemo: filters by readingTime ranges
+- New filter pill row with accent-colored active state (distinct from category pills which use primary)
+- Results meta line echoes active filter: "2 results · deep dives"
+- Verified: "Deep dives (7+ min)" returns 2 results correctly
+
+### 2. Grid/List View-Mode Toggle on Blog Listing
+- Added `viewMode` state ("grid" | "list") with localStorage persistence (boatguider:blog-view)
+- Loads saved preference on mount, persists on change
+- Toggle UI: two-button pill group (LayoutGrid / List icons) in filter bar
+- Grid view: existing 3-column PostCard layout (unchanged)
+- List view: new horizontal card design with:
+  - 128px thumbnail on left (sm+), full-width on mobile
+  - Category badge + reading time + UPDATED badge row
+  - Title (serif, bold), 1-line description, author + date
+  - Arrow icon on hover (translate-x animation)
+  - Divider between entries, rounded container
+- Verified: clicking "List view" switches layout, localStorage persists choice
+
+### 3. Trending Badge on PostCard
+- Added optional `trendingRank` prop to PostCard component
+- When set, renders amber "Flame #N" badge top-left of cover image
+- Reading-time pill shifts down (top-9) to avoid overlap with trending badge
+- Homepage builds trendingRanks map from getPopularPosts() and passes to recent PostCards
+- Verified: 4 flame icons visible on homepage (popular posts that also appear in recent)
+
+### 4. Related from Other Experts on Author Pages
+- Added cross-author related posts algorithm to /authors/[id] page:
+  - Collects author's tags and categories
+  - Scores other authors' posts: shared tags × 3 + shared category × 5
+  - Returns top 3 posts with score > 0
+- New "Related from other experts" section with "Cross-discipline" eyebrow
+- Description: "Articles from BoatGuider's other contributors that complement [first name]'s work"
+- 3-column PostCard grid
+- Verified: Captain Marcus Reed's page shows related posts from Dr. Elena Voss
+
+### 5. Styling Improvements
+- List view card: polished horizontal layout with thumbnail, metadata row, hover effects
+- Reading-time filter pills use accent color (amber) to distinguish from category pills (primary/teal)
+- Trending badge uses accent background with Flame icon for visual distinction
+- View toggle uses compact pill group with aria-pressed states
+
+## Verification Results
+
+### Route check (27 valid routes, all 200)
+- No new routes; all existing routes stable
+- Lint: 0 errors, 0 warnings
+
+### Agent-browser QA
+- Blog listing: grid/list toggle works, localStorage persists, 9 articles in both views
+- Search page: reading-time filter returns correct counts (deep dives = 2 results)
+- Author page: "Related from other experts" section renders with cross-author posts
+- Homepage: 4 trending flame badges visible on recent post cards
+
+### VLM visual quality: 7/10
+- Confirmed trending badges visible
+- Confirmed view toggle is on /blog (not homepage — correct by design)
+
+## Unresolved Issues / Risks
+1. Newsletter + contact endpoints still log to console; production needs email service integration
+2. VLM score fluctuates with screenshot size; functional improvements are solid
+
+## Priority Recommendations for Next Round
+1. Add TOC to the about page team section
+2. Add a "last reviewed" date to the about page team section
+3. Add more authors to expand the team page
+4. Add a glossary page for marine terms (would be a useful new content type)
+5. Add dark-mode OG image variant
+6. Add a "print article" option to the blog listing cards
+7. Consider adding a "reading streak" gamification element
+
+Stage Summary:
+- 4 features added: reading-time filter, grid/list view toggle, trending badges, cross-author related posts
+- 0 new routes, 3 components updated (search-page-client, blog-list, post-card, author page)
+- All 27 routes return 200, lint clean, 7 edge routes
+- localStorage persistence for view mode preference
+- Cross-author related content enriches author profile pages
+- Site ready for next cron round

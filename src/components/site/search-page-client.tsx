@@ -36,6 +36,7 @@ export function SearchPageClient() {
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
   const [activeCategory, setActiveCategory] = React.useState<string | null>(null);
+  const [readingFilter, setReadingFilter] = React.useState<"all" | "quick" | "standard" | "deep">("all");
   const inputRef = React.useRef<HTMLInputElement | null>(null);
 
   // Fetch the search index once on mount
@@ -104,8 +105,18 @@ export function SearchPageClient() {
       base = base.filter((e) => e.category === activeCategory);
     }
 
+    // Reading-time filter: quick (<5 min), standard (5-7 min), deep (>7 min)
+    if (readingFilter !== "all") {
+      base = base.filter((e) => {
+        if (readingFilter === "quick") return e.readingTime < 5;
+        if (readingFilter === "standard") return e.readingTime >= 5 && e.readingTime <= 7;
+        if (readingFilter === "deep") return e.readingTime > 7;
+        return true;
+      });
+    }
+
     return base;
-  }, [query, fuse, entries, loading, activeCategory]);
+  }, [query, fuse, entries, loading, activeCategory, readingFilter]);
 
   const hasQuery = query.trim().length > 0;
 
@@ -186,6 +197,34 @@ export function SearchPageClient() {
         </div>
       )}
 
+      {/* Reading-time filter */}
+      {entries.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="text-xs font-medium text-muted-foreground">Length:</span>
+          {([
+            { key: "all", label: "All" },
+            { key: "quick", label: "Quick (<5 min)" },
+            { key: "standard", label: "Standard (5-7 min)" },
+            { key: "deep", label: "Deep dives (7+ min)" },
+          ] as const).map(({ key, label }) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setReadingFilter(key)}
+              className={cn(
+                "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                readingFilter === key
+                  ? "border-accent bg-accent text-accent-foreground"
+                  : "border-border bg-background text-muted-foreground hover:border-accent hover:text-accent-foreground",
+              )}
+              aria-pressed={readingFilter === key}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Results meta */}
       <div className="mt-6 flex items-center justify-between">
         <p className="text-sm text-muted-foreground">
@@ -201,6 +240,14 @@ export function SearchPageClient() {
               {results.length} result{results.length === 1 ? "" : "s"}
               {hasQuery && <> for “<span className="font-medium text-foreground">{query}</span>”</>}
               {activeCategory && <> in {activeCategory}</>}
+              {readingFilter !== "all" && (
+                <>
+                  {" · "}
+                  {readingFilter === "quick" && "quick reads"}
+                  {readingFilter === "standard" && "standard length"}
+                  {readingFilter === "deep" && "deep dives"}
+                </>
+              )}
             </>
           )}
         </p>

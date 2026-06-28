@@ -72,6 +72,24 @@ export default async function AuthorPage({ params }: PageProps) {
   const posts = getAllPosts().filter((p) => p.author === author.id);
   const totalWords = posts.reduce((sum, p) => sum + p.wordCount, 0);
 
+  // "Related from other experts" — posts by OTHER authors that share tags
+  // or category with this author's posts. Excludes this author's own work.
+  const authorTagSet = new Set(posts.flatMap((p) => p.tags));
+  const authorCategories = new Set(posts.map((p) => p.category));
+  const otherPosts = getAllPosts()
+    .filter((p) => p.author !== author.id)
+    .map((p) => {
+      let score = 0;
+      const sharedTags = p.tags.filter((t) => authorTagSet.has(t)).length;
+      score += sharedTags * 3;
+      if (authorCategories.has(p.category)) score += 5;
+      return { post: p, score };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((x) => x.post);
+
   // JSON-LD Person schema for E-E-A-T
   const personLd = {
     "@context": "https://schema.org",
@@ -229,6 +247,27 @@ export default async function AuthorPage({ params }: PageProps) {
             <p className="mt-8 text-muted-foreground">No articles published yet.</p>
           )}
         </section>
+
+        {/* Related from other experts */}
+        {otherPosts.length > 0 && (
+          <section aria-labelledby="other-experts-heading" className="mt-16">
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+              <span className="h-px w-8 bg-primary" />
+              Cross-discipline
+            </p>
+            <h2 id="other-experts-heading" className="heading-underline mt-2 font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              Related from other experts
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
+              Articles from {siteConfig.brand.name}'s other contributors that complement {author.name.split(" ").slice(0, 1)[0]}'s work.
+            </p>
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {otherPosts.map((p) => (
+                <PostCard key={p.slug} post={p} />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Footer CTA */}
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-muted/30 p-6">

@@ -33,6 +33,11 @@ export default function HomePage() {
   const authors = getAllAuthors();
   const totalPosts = getAllPosts().length;
 
+  // Build a slug → trending rank map so recent posts that are also popular
+  // get a "Trending #N" flame badge on their card.
+  const trendingRanks = new Map<string, number>();
+  popular.forEach((p, i) => trendingRanks.set(p.slug, i + 1));
+
   // Most popular tags by post count
   const allTags = getAllPosts().flatMap((p) => p.tags);
   const tagCounts = new Map<string, number>();
@@ -270,7 +275,7 @@ export default function HomePage() {
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
               {recent.map((post) => (
-                <PostCard key={post.slug} post={post} />
+                <PostCard key={post.slug} post={post} trendingRank={trendingRanks.get(post.slug)} />
               ))}
             </div>
             <div className="mt-8">

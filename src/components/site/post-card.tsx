@@ -2,7 +2,7 @@ import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { format } from "date-fns";
-import { Clock, ArrowUpRight, ArrowRight } from "lucide-react";
+import { Clock, ArrowUpRight, ArrowRight, Flame } from "lucide-react";
 import type { PostMeta } from "@/lib/mdx";
 import { getAuthor } from "@/lib/authors";
 import { cn } from "@/lib/utils";
@@ -14,6 +14,8 @@ interface PostCardProps {
   className?: string;
   /** Priority loading for above-the-fold featured cards (Lighthouse LCP) */
   priority?: boolean;
+  /** When set, renders a "Trending #N" flame badge on the card. */
+  trendingRank?: number;
 }
 
 /**
@@ -31,6 +33,7 @@ export function PostCard({
   variant = "default",
   className,
   priority = false,
+  trendingRank,
 }: PostCardProps) {
   let authorName = post.author;
   let authorTitle: string | undefined;
@@ -171,8 +174,18 @@ export function PostCard({
         <span className="absolute bottom-3 left-3 inline-flex items-center rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-primary-foreground shadow-md">
           {post.category}
         </span>
+        {/* Top-left trending badge (when applicable) */}
+        {trendingRank && trendingRank > 0 && (
+          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-accent-foreground shadow-md">
+            <Flame className="h-3 w-3" aria-hidden="true" />
+            #{trendingRank}
+          </span>
+        )}
         {/* Top-right reading-time pill */}
-        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-background/85 px-2 py-0.5 text-[10px] font-semibold text-foreground shadow-sm backdrop-blur">
+        <span className={cn(
+          "absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-background/85 px-2 py-0.5 text-[10px] font-semibold text-foreground shadow-sm backdrop-blur",
+          trendingRank && trendingRank > 0 && "top-9",
+        )}>
           <Clock className="h-3 w-3" aria-hidden="true" />
           {post.readingTime}m
         </span>
