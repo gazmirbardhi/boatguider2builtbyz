@@ -135,6 +135,12 @@ export function CommandPalette() {
       },
       {
         type: "page",
+        title: "Compare Boats",
+        description: "Side-by-side specs, pricing, and verdicts",
+        href: "/compare",
+      },
+      {
+        type: "page",
         title: "About BoatGuider",
         description: "Our mission and editorial standards",
         href: "/about",

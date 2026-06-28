@@ -850,3 +850,128 @@ Stage Summary:
 - All 29 routes return 200, lint clean, 7 edge routes
 - Command palette now searches posts + pages + categories + tags + authors + glossary terms
 - Site ready for next cron round
+
+---
+Task ID: 21 (cron round 7)
+Agent: main (webDevReview)
+Task: Boat comparison tool, reading streak gamification, glossary expansion
+
+## Current Project Status Assessment
+- Site stable from round 6: 29 routes, lint clean, 10 posts, 53 glossary terms, 3 authors
+- No bugs found; proceeded with priority recommendations from round 6
+
+## Goals for This Round
+1. Build interactive boat comparison tool (the most differentiated feature)
+2. Add reading streak gamification widget
+3. Expand glossary to 100+ terms
+4. Wire new features into command palette, sitemap, footer
+
+## Completed Modifications
+
+### 1. Boat Comparison Tool (/compare)
+- Created src/lib/boats.ts with 8-boat database:
+  - Boston Whaler 170 Montauk, Edgewater 170IS, Robalo R160 (center consoles)
+  - Sea Ray SPX 190, Four Winns H180, Tige ZX1 (bowriders)
+  - Sun Tracker Party Barge 22 (pontoon), Cutwater C-24 (cruiser)
+  - Each has: brand, model, year, type, LOA, beam, draft, weight, capacity, maxHp, fuel, topSpeed, cruiseSpeed, cruiseBurn, price, material, saltwater, verdict, bestFor
+- Created /compare page (static, NO edge runtime) with CompareClient component:
+  - Select up to 3 boats side-by-side
+  - Boat picker modal with type filter + available boats list
+  - Selection cards with quick stats (LOA, price, top speed, capacity)
+  - Desktop comparison table: 11 spec rows with icons, trophy icons for best-in-category
+  - Mobile stacked card layout with same specs
+  - Saltwater checkmark/cross icons
+  - Verdict row with "Read full review" links
+  - localStorage persistence (boatguider:compare-selection)
+  - Default: first 2 boats pre-selected for demo
+- VLM rated compare page 9/10
+
+### 2. Reading Streak Gamification
+- Created src/components/site/reading-streak.tsx:
+  - recordRead() function: tracks consecutive days, idempotent (once per day)
+  - StreakData: current, longest, lastRead, totalRead
+  - getVisitDates(): last 30 days of reading dates
+  - ReadingStreakWidget: client component for homepage sidebar
+    - Flame icon (animated pulse when streak >= 3)
+    - Current streak number + "days in a row"
+    - Progress bar to next milestone (1, 3, 7, 14, 30 days)
+    - Best streak + total read stats
+    - Last 7 days calendar with active/inactive indicators
+    - Trophy message when streak >= 7 days
+    - "Keep reading →" CTA
+  - Renders nothing on first visit (streak = 0)
+- ArticleTracker now calls recordRead() every 5s alongside trackReading()
+- Widget added to homepage sidebar (after ReadingHistory)
+- Verified: visiting an article sets streak to 1, widget appears on homepage
+
+### 3. Glossary Expansion (53 → 109 terms)
+- Added 56 new terms across all letters:
+  - A: AIS, Apparent Wind (+2)
+  - B: Backing Down, Ballast, Berth, Bimini Top, Bulkhead (+5)
+  - C: Cast Off, Chine, Clevis Pin, Cockpit Drain, Cuddy Cabin (+5)
+  - D: Drag (+1)
+  - F: Fairlead, Flare (+2)
+  - G: Gelcoat, GPS, Ground Tackle, Gunwale (+4)
+  - H: Halyard, Hatch, Head, Heading (+4)
+  - K: Keel, Knotmeter (+2)
+  - L: Lazarette, LOA, LWL (+3)
+  - M: Make Fast, Mooring (+2)
+  - P: PFD, Pilothouse, Prop Walk, Pulpit (+4)
+  - R: Raw Water, Rode, Rubrail, Running Rigging (+4)
+  - S: Scupper, Seacock, Shackle, Skeg, Sound Signal, Splice, Standing Rigging (+7)
+  - T: Tachometer, Tide Range, Topping Lift, Trim, Trolling Motor (+5)
+  - V: V-Berth, Vang (+2)
+  - W: Wake, Waterline, Waypoint, Windlass (+4)
+- Category distribution: Construction 36, Equipment 30, Navigation 17, Safety 14, Seamanship 12
+- All new terms have definitions, categories, and see-also cross-refs where relevant
+
+### 4. Integration
+- Sitemap: added /compare (priority 0.7, monthly)
+- Command palette: added "Compare Boats" to static pages
+- Footer: added "Compare Boats" to Content column
+- Command palette glossary index now includes 109 terms (was 53)
+
+## Verification Results
+
+### Route check (30 valid routes, all 200)
+- New route: /compare
+- All other routes stable
+
+### Lint: 0 errors, 0 warnings
+
+### Content stats
+- 10 posts, 25 FAQ pairs (unchanged)
+- 109 glossary terms (was 53) — more than doubled
+- 8 boats in comparison database
+- 3 authors (unchanged)
+
+### Edge runtime: 7 routes (unchanged)
+
+### Agent-browser QA
+- Compare page: default 2 boats load, picker modal works, 3rd boat adds correctly, table shows trophy icons
+- Reading streak: visiting article sets streak to 1, widget appears on homepage with flame + progress
+- Glossary: 109 terms, 5 categories with updated counts, search still works
+
+### VLM: compare page rated 9/10
+
+## Unresolved Issues / Risks
+1. New content requires touching page.tsx to force generateStaticParams re-evaluation in dev mode
+2. Newsletter + contact endpoints still log to console; production needs email service integration
+3. Boat database is small (8 boats) — could be expanded with more models
+
+## Priority Recommendations for Next Round
+1. Expand boat database to 15-20 boats
+2. Add glossary term detail pages (/glossary/[term])
+3. Add a "boat finder" quiz that recommends boats based on use case
+4. Add more articles by Sarah to build out her author page
+5. Add dark-mode OG image variant
+6. Add a "print comparison" feature for the compare page
+7. Consider adding user accounts for saving comparisons
+
+Stage Summary:
+- 2 new features: boat comparison tool (8 boats, interactive), reading streak gamification
+- 1 new route: /compare
+- Glossary expanded from 53 to 109 terms (more than doubled)
+- All 30 routes return 200, lint clean, 7 edge routes
+- VLM rated compare page 9/10
+- Site ready for next cron round

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { trackReading } from "@/components/site/reading-history";
+import { recordRead } from "@/components/site/reading-streak";
 
 interface ArticleTrackerProps {
   slug: string;
@@ -61,6 +62,8 @@ export function ArticleTracker({
         progress: progressRef.current,
         href: `/blog/${slug}`,
       });
+      // Also record the reading streak (idempotent — only counts once per day)
+      recordRead();
     }, 5000);
 
     return () => {

@@ -24,6 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { NewsletterSignup } from "@/components/site/newsletter-signup";
 import { ReadingHistory } from "@/components/site/reading-history";
+import { ReadingStreakWidget } from "@/components/site/reading-streak";
 
 export default function HomePage() {
   const featured = getFeaturedPosts(3);
@@ -292,6 +293,7 @@ export default function HomePage() {
           <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
             {/* Reading history (only shows if user has visited articles) */}
             <ReadingHistory />
+            <ReadingStreakWidget />
 
             {/* Authors */}
             <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
