@@ -141,6 +141,12 @@ export function CommandPalette() {
       },
       {
         type: "page",
+        title: "Boat Finder Quiz",
+        description: "Answer 5 questions — get your perfect boat match",
+        href: "/finder",
+      },
+      {
+        type: "page",
         title: "About BoatGuider",
         description: "Our mission and editorial standards",
         href: "/about",
