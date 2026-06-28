@@ -463,3 +463,178 @@ Stage Summary:
 - JSON-LD now comprehensive: Article, BreadcrumbList, Person across all page types
 - Sitemap expanded to 17 entries
 - Site ready for next cron round
+
+---
+Task ID: 17 (cron round 3)
+Agent: main (webDevReview)
+Task: Dynamic OG images, reading history, keyboard shortcuts, Last updated badge
+
+## Current Project Status Assessment
+- Site stable from round 2: 24 routes, lint clean, VLM 8/10
+- No bugs found; proceeded with priority recommendations #1, #3, #4, #7 from round 2
+
+## Completed Modifications
+
+### 1. Dynamic OG Image Generation (/api/og/[slug])
+- New edge route: src/app/api/og/[slug]/route.tsx using next/og ImageResponse
+- Generates 1200x630 branded PNG per article: gradient bg (teal), compass rose motif, BG logo mark, category badge, article title (truncated at 90 chars), author avatar initials, reading time
+- 1-hour edge cache, 1-day CDN cache, stale-while-revalidate 7 days
+- Article page generateMetadata now references /api/og/[slug] for og:image + twitter:image
+- Verified: VLM rated OG image 8/10 (all elements readable)
+- Bug fixed: route handler signature needed (_request, { params }) not ({ params })
+
+### 2. Reading History Widget (localStorage-based)
+- Created src/components/site/reading-history.tsx:
+  - trackReading() function stores slug, title, category, readingTime, progress, visitedAt
+  - getReadingHistory() reads + filters to last 30 days, max 6 entries
+  - ReadingHistory client widget shows "Continue reading" with progress bars
+  - Renders nothing on first visit (no history)
+  - Clear button, storage event listener for cross-tab sync
+- Created src/components/site/article-tracker.tsx:
+  - Invisible client component on article pages
+  - Tracks scroll progress via rAF, records to localStorage every 5s + on unmount
+- Article page now includes <ArticleTracker slug title category readingTime />
+- Homepage sidebar now includes <ReadingHistory /> at top
+- Verified: visited VHF article → scrolled → localStorage has 1 entry → homepage shows "Continue reading" with 20% progress
+
+### 3. Keyboard Shortcuts Help Overlay (press ?)
+- Created src/components/site/keyboard-shortcuts.tsx:
+  - Listens for "?" key → opens dialog with all shortcuts grouped by category
+  - Supports "g" prefix sequences: g+h (home), g+b (blog), g+s (search), g+t (tags), g+a (about)
+  - "t" toggles theme, "/" focuses search, "p" prints article, Esc closes
+  - Ignores keypresses when typing in inputs
+- Added to root layout: <KeyboardShortcuts /> next to <CommandPalette />
+- Added "?" button to footer bottom bar (dispatches keydown event to open dialog)
+- Verified: pressing ? opens dialog with 11 shortcuts across Global/Navigation/UI/Article categories
+
+### 4. "Last updated" Badge on PostCards
+- Default PostCard variant now shows amber "upd" pill when post.updated exists
+- Pill has tooltip with full updated date
+- Verified: cards with updated frontmatter show the badge
+
+## Verification Results
+- All 26 routes return 200 (added /api/og/[slug] for 2 articles tested)
+- Lint: 0 errors, 0 warnings
+- Edge routes: 7 (added /api/og/[slug]/route.tsx)
+- Agent-browser QA: OG image generates correctly, reading history tracks + displays, keyboard shortcuts dialog opens with ?, g+h navigates to home
+
+## Priority Recommendations for Next Round
+1. FAQPage JSON-LD with real Q&A content (was pending)
+2. Table of Contents on long static pages (privacy-policy, disclosures)
+3. Share via email option on article pages
+4. More MDX articles to fill out the blog
+5. Styling refinements per VLM feedback
+
+---
+Task ID: 18 (cron round 4)
+Agent: main (webDevReview)
+Task: FAQPage JSON-LD, static page TOCs, share via email, 2 new articles
+
+## Current Project Status Assessment
+- Site stable from round 3: 26 routes, lint clean, 9 posts (after round 3 added OG images, reading history, keyboard shortcuts)
+- No bugs found in QA; proceeded with remaining priority recommendations
+
+## Goals for This Round
+1. FAQPage JSON-LD with real Q&A content (was pending from round 3)
+2. Table of Contents on long static pages (privacy-policy, disclosures)
+3. Share via email button on article pages
+4. Expand blog content with 2 new in-depth articles
+5. Improve styling details
+
+## Completed Modifications
+
+### 1. FAQPage JSON-LD with Real Q&A Extraction
+- Added `extractFaq()` function to scripts/prebuild-content.mjs:
+  - Detects headings containing "FAQ" or "Frequently Asked"
+  - Parses bold-question + answer blocks: **Q: ...?** format
+  - Also handles h3 question format under h2 FAQ heading
+  - Returns [{ question, answer }] array
+- Added `faq` field to PostMeta interface in lib/mdx.ts
+- Updated article page to emit FAQPage JSON-LD with real Question/Answer entities (was empty array before)
+- Added FAQ sections to 4 articles: Boston Whaler review (5 Q&A), Garmin Echomap review (5 Q&A), docking guide (5 Q&A), trailer maintenance guide (5 Q&A)
+- Total: 20 FAQ pairs across 4 articles for rich snippet eligibility
+- Bug fixed: accidentally deleted `posts.push(post)` in prebuild — restored
+
+### 2. Table of Contents on Long Static Pages
+- Created src/components/site/prose-table-of-contents.tsx:
+  - Client component that reads H2/H3 headings from a container at runtime
+  - IntersectionObserver tracks active heading
+  - Reusable for any page with prose content
+- Updated privacy-policy page: two-column layout with sticky TOC sidebar (220px)
+- Updated disclosures page: two-column layout with TOC using `main` as container selector
+- Both pages now have a navigable "On this page" sidebar on desktop (lg+)
+- Verified: privacy-policy shows 12 headings in TOC
+
+### 3. Share via Email Button
+- Added Mail icon import and mailto: link to ShareButtons in article page
+- Link format: mailto:?subject=[title]&body=[prefilled message with title and URL]
+- Appears alongside Twitter, Facebook, LinkedIn share buttons
+- Verified: link generates correct mailto URL with encoded subject and body
+
+### 4. Two New In-Depth Articles
+- "Docking a Boat in Wind: 5 Techniques Every Boater Should Master" (1604 words, 8 min, 5 FAQ)
+  - Covers: spring lines, warping, pivot turn, ferry angle, kamikaze abort
+  - Includes: SpecTable, Callouts (info/tip/warning/danger), code block, FAQ
+  - Author: Captain Marcus Reed
+- "Boat Trailer Maintenance: The Complete Annual Checklist" (1738 words, 9 min, 5 FAQ)
+  - Covers: 12-point annual inspection + 5 pre-trip checks
+  - Includes: SpecTable, Callouts, code block, FAQ
+  - Author: Captain Marcus Reed
+- Created SVG cover images for both articles
+- Blog now has 9 articles total (was 7)
+
+### 5. Styling Improvements
+- Privacy-policy and disclosures pages expanded from max-w-3xl to max-w-6xl for two-column layout
+- Both pages have proper grid structure: [1fr_220px] on desktop, single column on mobile
+- TOC sidebar is sticky (top-24) and hidden on mobile (lg:block)
+
+## Verification Results
+
+### Route check (27 valid routes, all 200)
+- Added: /blog/docking-in-wind-techniques, /blog/boat-trailer-maintenance-guide
+- All 9 articles return 200
+- All static pages, API routes, SEO endpoints return 200
+
+### Lint: 0 errors, 0 warnings
+
+### Edge runtime: 7 routes (unchanged from round 3)
+- api, api/contact, api/newsletter, api/og/[slug], feed.xml, search-index.json, blog/page.tsx
+
+### Content stats
+- 9 posts (was 7)
+- 20 FAQ pairs across 4 articles (was 0)
+- 9 SVG cover images
+
+### JSON-LD coverage
+- Article pages: Article + BreadcrumbList + FAQPage (when FAQ exists)
+- Author pages: Person + BreadcrumbList
+- All other pages: BreadcrumbList
+
+### Agent-browser QA
+- FAQPage JSON-LD verified: Boston Whaler has 5 real Q&A pairs, docking has 5
+- Privacy-policy TOC: 12 headings, sidebar visible on desktop
+- Share via email: mailto link correctly formatted
+- New articles render correctly with all MDX components
+
+## Unresolved Issues / Risks
+1. New articles required touching page.tsx to force generateStaticParams re-evaluation in dev mode (production builds won't have this issue — prebuild runs before build)
+2. Newsletter + contact endpoints still log to console; production needs email service integration
+
+## Priority Recommendations for Next Round
+1. Add a "Table of Contents" to the about page (now that the team section is long)
+2. Add a "related articles" section to the author profile pages (currently only shows their own posts)
+3. Add a "most viewed" or "trending" badge to articles that are in the popular posts list
+4. Add reading-time-based filtering to the search page (e.g., "quick reads" < 5 min)
+5. Add a "print article" option to the blog listing cards (quick print without visiting the article)
+6. Consider adding a dark-mode-specific OG image variant for better dark-mode social sharing
+7. Add a "last reviewed" date to the about page team section
+8. Add more authors to expand the team page
+
+Stage Summary:
+- 4 features added: FAQPage JSON-LD with real Q&A, static page TOCs, share via email, 2 new articles
+- 2 new routes (articles), 1 new component (ProseTableOfContents), 1 new prebuild function (extractFaq)
+- All 27 routes return 200, lint clean, 7 edge routes
+- 9 posts with 20 FAQ pairs for rich snippet eligibility
+- FAQPage JSON-LD now has real Question/Answer entities (was empty array)
+- Static pages (privacy, disclosures) now have navigable TOC sidebars
+- Site ready for next cron round

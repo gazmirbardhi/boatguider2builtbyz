@@ -193,6 +193,11 @@ export function PostCard({
           <span className="font-semibold text-foreground">{authorName}</span>
           <span aria-hidden="true" className="text-foreground/40">·</span>
           <time dateTime={post.date} className="text-muted-foreground">{dateLabel}</time>
+          {post.updated && (
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-400" title={`Updated ${format(new Date(post.updated), "MMM d, yyyy")}`}>
+              upd
+            </span>
+          )}
           <ArrowRight
             className="ml-auto h-4 w-4 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:text-primary group-hover:opacity-100"
             aria-hidden="true"

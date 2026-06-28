@@ -10,6 +10,7 @@ import {
   ChevronRight,
   ArrowLeft,
   Share2,
+  Mail,
 } from "lucide-react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
@@ -28,6 +29,7 @@ import { MobileTableOfContents } from "@/components/site/mobile-table-of-content
 import { PrintButton } from "@/components/site/print-button";
 import { PostCard } from "@/components/site/post-card";
 import { ReadingProgress } from "@/components/site/reading-progress";
+import { ArticleTracker } from "@/components/site/article-tracker";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -83,15 +85,22 @@ export async function generateMetadata({
       modifiedTime: post.updated,
       authors: author ? [author.name] : undefined,
       tags: post.tags,
-      images: post.coverImage
-        ? [{ url: post.coverImage, width: 1200, height: 630, alt: post.coverAlt ?? post.title }]
-        : [{ url: siteConfig.brand.ogImage, width: 1200, height: 630, alt: post.title }],
+      // Dynamic OG image generated at /api/og/[slug] — branded with title, author, category
+      images: [
+        {
+          url: `/api/og/${post.slug}`,
+          width: 1200,
+          height: 630,
+          alt: post.title,
+          type: "image/png",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.description,
-      images: post.coverImage ? [post.coverImage] : [siteConfig.brand.ogImage],
+      images: [`/api/og/${post.slug}`],
     },
     robots: { index: true, follow: true },
   };
@@ -164,14 +173,21 @@ export default async function ArticlePage({ params }: PageProps) {
     ],
   };
 
-  // FAQPage JSON-LD — emitted only when the article contains an FAQ section
-  // (we look for headings containing "FAQ" or "Frequently Asked").
-  const hasFaq = tocItems.some((t) => /faq|frequently asked/i.test(t.text));
-  const faqLd = hasFaq
+  // FAQPage JSON-LD — emitted only when the article has extracted FAQ Q&A pairs
+  // (extracted at prebuild time by scripts/prebuild-content.mjs).
+  const faqItems = post.faq ?? [];
+  const faqLd = faqItems.length > 0
     ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: [] as object[],
+        mainEntity: faqItems.map((qa) => ({
+          "@type": "Question",
+          name: qa.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: qa.answer,
+          },
+        })),
       }
     : null;
 
@@ -400,6 +416,14 @@ export default async function ArticlePage({ params }: PageProps) {
 
       {/* Mobile TOC drawer (only renders if >1 TOC item) */}
       <MobileTableOfContents items={tocItems} />
+
+      {/* Reading history tracker (invisible, records scroll progress to localStorage) */}
+      <ArticleTracker
+        slug={post.slug}
+        title={post.title}
+        category={post.category}
+        readingTime={post.readingTime}
+      />
     </>
   );
 }
@@ -441,6 +465,13 @@ function ShareButtons({ slug, title }: { slug: string; title: string }) {
         aria-label="Share on LinkedIn"
       >
         <Share2 className="h-4 w-4" />
+      </a>
+      <a
+        href={`mailto:?subject=${encodedTitle}&body=I thought you might find this BoatGuider article interesting:%0D%0A%0D%0A${encodedTitle}%0D%0A${encoded}`}
+        className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+        aria-label="Share via email"
+      >
+        <Mail className="h-4 w-4" />
       </a>
     </div>
   );

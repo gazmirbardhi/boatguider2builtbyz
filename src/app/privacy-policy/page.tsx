@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { buildBreadcrumbLd, JsonLd } from "@/components/site/json-ld";
+import { ProseTableOfContents } from "@/components/site/prose-table-of-contents";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -13,7 +14,7 @@ const lastUpdated = "June 1, 2025";
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
       <JsonLd
         data={buildBreadcrumbLd([
           { name: "Home", path: "/" },
@@ -28,7 +29,8 @@ export default function PrivacyPolicyPage() {
         <p className="mt-2 text-sm text-muted-foreground">Last updated: {lastUpdated}</p>
       </header>
 
-      <div className="prose mt-10 max-w-none">
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_220px]">
+        <div className="prose max-w-none">
         <p>
           This Privacy Policy explains how {siteConfig.brand.name} ("we", "us", or "our") collects, uses, and discloses information when you visit {siteConfig.brand.domain} (the "Site"). We are committed to protecting your privacy and complying with the California Consumer Privacy Act (CCPA), the EU General Data Protection Regulation (GDPR), and other applicable privacy laws.
         </p>
@@ -129,6 +131,14 @@ export default function PrivacyPolicyPage() {
           Beaufort, NC 28516<br />
           United States
         </blockquote>
+        </div>
+
+        {/* TOC sidebar (desktop only) */}
+        <aside className="hidden lg:block">
+          <div className="sticky top-24">
+            <ProseTableOfContents />
+          </div>
+        </aside>
       </div>
     </div>
   );

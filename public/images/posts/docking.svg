@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Docking a boat in wind techniques">
+  <rect width="1200" height="675" fill="#0a3540"/>
+  <rect y="430" width="1200" height="245" fill="#072530"/>
+  <!-- Dock -->
+  <rect x="600" y="380" width="600" height="20" fill="#8b6f47"/>
+  <rect x="640" y="395" width="12" height="80" fill="#6b5337"/>
+  <rect x="760" y="395" width="12" height="80" fill="#6b5337"/>
+  <rect x="880" y="395" width="12" height="80" fill="#6b5337"/>
+  <rect x="1000" y="395" width="12" height="80" fill="#6b5337"/>
+  <!-- Boat approaching at angle -->
+  <g transform="translate(200 340) rotate(-15)">
+    <path d="M0 50 L280 50 L250 100 L30 100 Z" fill="#f8f9fa" stroke="#f4a261" stroke-width="2"/>
+    <rect x="100" y="15" width="70" height="35" fill="#e9ecef" stroke="#f4a261" stroke-width="1.5"/>
+    <rect x="250" y="80" width="40" height="35" fill="#1a1a1a"/>
+  </g>
+  <!-- Wind arrows -->
+  <g stroke="#f4a261" stroke-width="3" fill="none" opacity="0.6">
+    <path d="M100 150 L180 150" stroke-linecap="round"/>
+    <path d="M170 140 L180 150 L170 160" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M100 200 L180 200" stroke-linecap="round"/>
+    <path d="M170 190 L180 200 L170 210" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M100 250 L180 250" stroke-linecap="round"/>
+    <path d="M170 240 L180 250 L170 260" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="100" y="120" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#f4a261">WIND</text>
+  <!-- Water ripples -->
+  <path d="M0 460 Q 100 450 200 460 T 400 460 T 600 460 T 800 460 T 1000 460 T 1200 460" stroke="#f4a261" stroke-width="1.5" fill="none" opacity="0.3"/>
+  <!-- Title -->
+  <g transform="translate(60 60)">
+    <rect width="500" height="90" fill="#0f4c5c" rx="8"/>
+    <text x="20" y="40" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#f4a261">BoatGuider Guide</text>
+    <text x="20" y="72" font-family="Georgia, serif" font-size="20" fill="#ffffff">Docking in Wind: 5 Techniques</text>
+  </g>
+</svg>

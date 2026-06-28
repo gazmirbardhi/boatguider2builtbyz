@@ -9,6 +9,7 @@ import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { BackToTop } from "@/components/site/back-to-top";
 import { CommandPalette } from "@/components/site/command-palette";
+import { KeyboardShortcuts } from "@/components/site/keyboard-shortcuts";
 import { Toaster } from "@/components/ui/sonner";
 
 const geistSans = Geist({
@@ -136,6 +137,7 @@ export default function RootLayout({
             </div>
             <BackToTop />
             <CommandPalette />
+            <KeyboardShortcuts />
             <Toaster richColors closeButton position="bottom-right" />
           </CommandPaletteProvider>
         </ThemeProvider>

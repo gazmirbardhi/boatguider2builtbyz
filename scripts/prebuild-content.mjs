@@ -64,6 +64,96 @@ function extractToc(content) {
   return toc;
 }
 
+/**
+ * Extract FAQ Q&A pairs from MDX source. Looks for a heading containing
+ * "FAQ" or "Frequently Asked", then parses subsequent bold-question + answer
+ * blocks until the next same-level heading.
+ *
+ * Supported question formats:
+ *   **Q: What is ...?** or **What is ...?**
+ *   ### What is ...?  (h3 questions under an h2 FAQ heading)
+ *
+ * Returns [{ question, answer }] or [] if no FAQ section found.
+ */
+function extractFaq(content) {
+  const lines = content.split("\n");
+  const faqs = [];
+  let inFence = false;
+  let inFaqSection = false;
+  let faqHeadingLevel = null;
+  let currentQuestion = null;
+  let answerBuffer = [];
+
+  const flushCurrent = () => {
+    if (currentQuestion && answerBuffer.length > 0) {
+      const answer = answerBuffer.join(" ").replace(/\s+/g, " ").trim();
+      if (answer) {
+        faqs.push({ question: currentQuestion, answer });
+      }
+    }
+    currentQuestion = null;
+    answerBuffer = [];
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^\s*```/.test(line) || /^\s*~~~/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence) continue;
+
+    // Detect FAQ section heading
+    const headingMatch = /^(#{1,4})\s+(.*)$/.exec(line);
+    if (headingMatch) {
+      const level = headingMatch[1].length;
+      const text = headingMatch[2].replace(/[`*_~]/g, "").trim();
+      if (/faq|frequently asked/i.test(text)) {
+        inFaqSection = true;
+        faqHeadingLevel = level;
+        flushCurrent();
+        continue;
+      }
+      // Exit FAQ section if we hit a heading at same or higher level
+      if (inFaqSection && level <= faqHeadingLevel) {
+        flushCurrent();
+        inFaqSection = false;
+        faqHeadingLevel = null;
+        continue;
+      }
+      // h3 questions under an h2 FAQ section
+      if (inFaqSection && level === faqHeadingLevel + 1) {
+        flushCurrent();
+        currentQuestion = text;
+        continue;
+      }
+    }
+
+    if (!inFaqSection) continue;
+
+    // Detect bold question: **Q: ...?** or **...?**
+    const boldQ = /^\s*\*\*(?:Q:\s*)?(.+?\?)\*\*\s*$/.exec(line);
+    if (boldQ) {
+      flushCurrent();
+      currentQuestion = boldQ[1].replace(/[`*_~]/g, "").trim();
+      continue;
+    }
+
+    // Accumulate answer text
+    if (currentQuestion) {
+      const cleaned = line
+        .replace(/<[^>]+>/g, "")
+        .replace(/[`*_~]/g, "")
+        .trim();
+      if (cleaned) {
+        answerBuffer.push(cleaned);
+      }
+    }
+  }
+  flushCurrent();
+  return faqs;
+}
+
 async function main() {
   console.log("[prebuild] Scanning", CONTENT_DIR, "for *.mdx files...");
   const files = await glob("**/*.mdx", { cwd: CONTENT_DIR, absolute: true });
@@ -106,10 +196,12 @@ async function main() {
       readingTime: Math.max(1, Math.round(rt.minutes)),
       wordCount: rt.words,
       toc: extractToc(content),
+      faq: extractFaq(content),
       content,
     };
     posts.push(post);
-    console.log(`[prebuild] ✓ ${post.slug} (${post.wordCount} words, ${post.readingTime} min)`);
+    const faqNote = post.faq.length > 0 ? `, ${post.faq.length} FAQ` : "";
+    console.log(`[prebuild] ✓ ${post.slug} (${post.wordCount} words, ${post.readingTime} min${faqNote})`);
   }
 
   // Sort newest first so the runtime helpers can trust ordering.

@@ -80,9 +80,22 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-10 flex flex-col items-start gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {siteConfig.brand.name}. All rights reserved.
-          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <p>
+              © {year} {siteConfig.brand.name}. All rights reserved.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                window.dispatchEvent(new KeyboardEvent("keydown", { key: "?" }));
+              }}
+              className="inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 text-[11px] font-medium text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+              aria-label="Show keyboard shortcuts"
+            >
+              <kbd className="font-mono">?</kbd>
+              Shortcuts
+            </button>
+          </div>
           <p className="max-w-xl sm:text-right">
             As an Amazon Associate and affiliate partner, {siteConfig.brand.name}{" "}
             earns from qualifying purchases. See our{" "}

@@ -39,6 +39,8 @@ export interface PostMeta {
   wordCount: number;
   /** Pre-extracted H2 headings for the table of contents */
   toc?: { id: string; text: string; level: number }[];
+  /** Pre-extracted FAQ Q&A pairs for FAQPage JSON-LD (empty if no FAQ section) */
+  faq?: { question: string; answer: string }[];
 }
 
 export interface Post extends PostMeta {
