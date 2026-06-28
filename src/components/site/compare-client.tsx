@@ -18,6 +18,7 @@ import {
   DollarSign,
   Ruler,
   Weight,
+  Share2,
 } from "lucide-react";
 import {
   boats,
@@ -77,9 +78,26 @@ export function CompareClient() {
   const [typeFilter, setTypeFilter] = React.useState<string>("all");
   const [showPicker, setShowPicker] = React.useState(false);
 
-  // Load persisted selection on mount
+  // Load persisted selection on mount — also reads URL ?boats= for shareable links
   React.useEffect(() => {
     try {
+      // Check URL params first (for shared links)
+      if (typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.search);
+        const urlBoats = params.get("boats");
+        if (urlBoats) {
+          const ids = urlBoats
+            .split(",")
+            .filter(Boolean)
+            .filter((id) => boats.some((b) => b.id === id))
+            .slice(0, MAX_COMPARE);
+          if (ids.length > 0) {
+            setSelectedIds(ids);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+            return;
+          }
+        }
+      }
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const ids: string[] = JSON.parse(saved);
@@ -92,11 +110,21 @@ export function CompareClient() {
     } catch { /* ignore */ }
   }, [allBoats]);
 
-  // Persist selection
+  // Persist selection + update URL
   React.useEffect(() => {
     if (selectedIds.length > 0) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(selectedIds));
+        // Update URL query string for shareable links (replaceState = no history entry)
+        if (typeof window !== "undefined") {
+          const url = new URL(window.location.href);
+          if (selectedIds.length > 0) {
+            url.searchParams.set("boats", selectedIds.join(","));
+          } else {
+            url.searchParams.delete("boats");
+          }
+          window.history.replaceState({}, "", url.toString());
+        }
       } catch { /* ignore */ }
     }
   }, [selectedIds]);
@@ -192,9 +220,12 @@ export function CompareClient() {
       {/* Comparison table */}
       {selectedBoats.length >= 2 ? (
         <div className="mt-10">
-          <h2 className="heading-underline font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            Side-by-side comparison
-          </h2>
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="heading-underline font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              Side-by-side comparison
+            </h2>
+            <ShareComparisonButton selectedIds={selectedIds} />
+          </div>
 
           {/* Desktop table */}
           <div className="mt-6 hidden overflow-hidden rounded-2xl border border-border shadow-sm md:block">
@@ -514,5 +545,44 @@ function BoatSelectionCard({ boat, onRemove }: { boat: BoatSpec; onRemove: () =>
         </div>
       </dl>
     </div>
+  );
+}
+
+/** Share comparison button — copies shareable URL to clipboard */
+function ShareComparisonButton({ selectedIds }: { selectedIds: string[] }) {
+  const [copied, setCopied] = React.useState(false);
+  const handleShare = async () => {
+    if (typeof window === "undefined") return;
+    const url = `${window.location.origin}/compare?boats=${selectedIds.join(",")}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback: select the URL in a prompt
+      window.prompt("Copy this link to share your comparison:", url);
+    }
+  };
+  return (
+    <Button
+      type="button"
+      variant="outline"
+      size="sm"
+      onClick={handleShare}
+      className="gap-1.5 rounded-full"
+      aria-label="Share this comparison"
+    >
+      {copied ? (
+        <>
+          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+          <span className="hidden sm:inline">Link copied!</span>
+        </>
+      ) : (
+        <>
+          <Share2 className="h-4 w-4" />
+          <span className="hidden sm:inline">Share</span>
+        </>
+      )}
+    </Button>
   );
 }

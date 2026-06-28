@@ -1300,3 +1300,126 @@ Stage Summary:
 - 11 posts, 30 FAQ pairs, 114 glossary terms, 20 boats, 3 authors, 9 testimonials
 - VLM rated testimonials section 10/10
 - Site ready for next cron round
+
+---
+Task ID: 25 (cron round 11)
+Agent: main (webDevReview)
+Task: Share comparison, glossary quiz, calculator, Elena's 2nd article
+
+## Current Project Status Assessment
+- Site stable from round 10: 21+ tested routes, lint clean, 11 posts, 20 boats, 114 glossary terms
+- No bugs found; proceeded with priority recommendations from round 10
+
+## Goals for This Round
+1. Save/share comparison feature using localStorage + URL params
+2. Glossary quiz — test your nautical vocabulary
+3. Boat specification calculator (planing speed estimator)
+4. New article by Elena (hull design guide) to balance content
+5. Wire all new routes into sitemap, command palette, footer
+
+## Completed Modifications
+
+### 1. Save/Share Comparison Feature
+- Updated compare-client.tsx with URL param sync:
+  - Reads ?boats=id1,id2,id3 from URL on mount (for shared links)
+  - Updates URL with replaceState on every selection change (no history pollution)
+  - Persists to localStorage alongside URL
+- Added ShareComparisonButton component:
+  - Copies shareable URL to clipboard via navigator.clipboard.writeText
+  - Fallback to window.prompt if clipboard API unavailable
+  - Shows "Link copied!" confirmation for 2 seconds
+  - Uses Share2 and CheckCircle2 icons
+- Verified: loading /compare?boats=boston-whaler-170-montauk,robalo-r160 shows those boats; share button copies URL
+
+### 2. Nautical Vocabulary Quiz (/quiz)
+- Created /quiz page (static, NO edge runtime) with QuizClient component
+- 10 multiple-choice questions per quiz:
+  - Shows a glossary definition, user picks the correct term
+  - 4 options per question (2 same-category distractors + 1 other-category)
+  - Fisher-Yates shuffle for randomization
+  - Immediate feedback: green for correct, red for wrong
+  - Progress bar with score tracking
+- Results screen:
+  - Score summary with percentage
+  - Trophy icon for perfect score, Brain icon otherwise
+  - "New best score!" badge when applicable
+  - Answer review: each question with correct/incorrect indicator + "Learn more" link
+  - Retake quiz + study glossary CTAs
+- Best score saved to localStorage (boatguider:quiz-best)
+- Start screen shows quiz stats (10 questions, 114+ terms, best score)
+- Added to sitemap, command palette, footer
+
+### 3. Boat Performance Calculator (/calculator)
+- Created /calculator page (static, NO edge runtime) with CalculatorClient component
+- Three calculators using naval architecture formulas:
+  1. Hull Speed: 1.34 × √LWL (Froude number) — displacement hull max speed
+  2. Planing Speed: C × √(HP / (Weight/1000)) (Crouch's formula, C=180)
+  3. Required HP: Weight × (Speed/C)² / 1000 — reverse of Crouch's
+- Each calculator has: labeled inputs with icons, formula display, result card with explanation
+- Results show in knots + mph conversion
+- Educational note about formula limitations
+- Verified: 25ft LWL → 6.7 knots (correct: 1.34 × √25 = 6.7)
+- Added to sitemap, command palette, footer
+
+### 4. Elena's 2nd Article: Understanding Boat Hull Design
+- Created content/blog/understanding-boat-hull-design.mdx (1254 words, 6 min, 5 FAQ)
+- Author: dr-elena-voss (her 2nd article — balances content)
+- Covers: displacement vs planing hulls, deadrise angles, chine shapes, strakes/pads, entry shapes
+- Includes: SpecTable, Callouts (info/tip), code block, FAQ
+- Created SVG cover image (3 hull cross-sections + hull speed formula box)
+- Blog now has 12 posts (was 11), 35 FAQ pairs (was 30)
+- Elena's author page now shows 2 articles
+
+### 5. Integration
+- Sitemap: added /quiz (priority 0.7) and /calculator (priority 0.6)
+- Command palette: added "Nautical Vocabulary Quiz" and "Boat Performance Calculator"
+- Footer: added "Vocabulary Quiz" and "Calculator" to Content column
+- All 4 new tools cross-linked: compare → finder → glossary → quiz → calculator
+
+## Verification Results
+
+### Route check (24 tested routes, all 200)
+- New routes: /quiz, /calculator
+- New article: /blog/understanding-boat-hull-design
+- All other routes stable
+
+### Lint: 0 errors, 0 warnings
+
+### Content stats
+- 12 posts (was 11), 35 FAQ pairs (was 30)
+- 114 glossary terms (unchanged)
+- 20 boats in database (unchanged)
+- 3 authors — Elena now has 2 articles (was 1), balancing content
+- 9 testimonials (unchanged)
+
+### Edge runtime: 7 routes (unchanged)
+
+### Agent-browser QA
+- Quiz: start screen shows stats, questions flow with immediate feedback, results show score + review
+- Calculator: hull speed formula correct (25ft → 6.7 knots), all 3 calculator types accessible
+- Compare: URL params load correct boats, share button copies link with "Link copied!" feedback
+- Elena's article: renders with her byline, all MDX components (SpecTable, Callouts, FAQ)
+
+## Unresolved Issues / Risks
+1. New content requires touching page.tsx to force generateStaticParams re-evaluation in dev mode
+2. Newsletter + contact endpoints still log to console; production needs email service integration
+3. Build size with 12 posts + 114 glossary pages + 4 interactive tools should be verified for Cloudflare 25 MiB
+
+## Priority Recommendations for Next Round
+1. Dark-mode OG image variant (detect via query param)
+2. Print comparison + print finder results + print quiz results
+3. Social proof stats on about page (follower counts, article share counts)
+4. Recently updated articles section on blog sidebar
+5. More articles to reach 15+ total
+6. Add a "boat of the month" deeper feature with full specs
+7. Consider adding a forum or comments section
+
+Stage Summary:
+- 4 new features: share comparison, glossary quiz, performance calculator, Elena's 2nd article
+- 2 new routes: /quiz, /calculator
+- 1 new article: /blog/understanding-boat-hull-design
+- All 24 tested routes return 200, lint clean, 7 edge routes
+- 12 posts, 35 FAQ pairs, 114 glossary terms, 20 boats, 3 authors, 9 testimonials
+- 4 interactive tools now: Compare, Finder, Quiz, Calculator (all cross-linked)
+- Elena's content balanced (now 2 articles, was 1)
+- Site ready for next cron round

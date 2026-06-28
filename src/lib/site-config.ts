@@ -40,6 +40,8 @@ export const siteConfig = {
           { title: "Glossary", href: "/glossary" },
           { title: "Compare Boats", href: "/compare" },
           { title: "Boat Finder", href: "/finder" },
+          { title: "Vocabulary Quiz", href: "/quiz" },
+          { title: "Calculator", href: "/calculator" },
         ],
       },
       {

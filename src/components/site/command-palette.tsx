@@ -147,6 +147,18 @@ export function CommandPalette() {
       },
       {
         type: "page",
+        title: "Nautical Vocabulary Quiz",
+        description: "Test your marine knowledge — 10 questions",
+        href: "/quiz",
+      },
+      {
+        type: "page",
+        title: "Boat Performance Calculator",
+        description: "Estimate hull speed, planing speed, and required HP",
+        href: "/calculator",
+      },
+      {
+        type: "page",
         title: "About BoatGuider",
         description: "Our mission and editorial standards",
         href: "/about",
