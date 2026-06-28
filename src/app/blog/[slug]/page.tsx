@@ -24,6 +24,8 @@ import { getAuthor } from "@/lib/authors";
 import { siteConfig } from "@/lib/site-config";
 import { mdxComponents } from "@/components/mdx/components";
 import { TableOfContents } from "@/components/site/table-of-contents";
+import { MobileTableOfContents } from "@/components/site/mobile-table-of-contents";
+import { PrintButton } from "@/components/site/print-button";
 import { PostCard } from "@/components/site/post-card";
 import { ReadingProgress } from "@/components/site/reading-progress";
 import { Badge } from "@/components/ui/badge";
@@ -217,53 +219,62 @@ export default async function ArticlePage({ params }: PageProps) {
         {/* Header */}
         <header className="mx-auto max-w-3xl text-center">
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <Badge variant="secondary" className="gap-1">
+            <Badge variant="secondary" className="gap-1 bg-primary/10 text-primary border-primary/20">
               <Tag className="h-3 w-3" />
               {post.category}
             </Badge>
-            <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground">
               <Clock className="h-3 w-3" />
               {post.readingTime} min read
             </span>
+            {updated && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-400">
+                Updated {format(updated, "MMM yyyy")}
+              </span>
+            )}
           </div>
-          <h1 className="mt-4 font-serif text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mt-4 font-serif text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
             {post.title}
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
+          <p className="mt-4 text-lg leading-relaxed text-foreground/70">
             {post.description}
           </p>
 
           {/* Byline */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground">
             {author && (
-              <div className="flex items-center gap-2">
+              <Link
+                href={`/authors/${author.id}`}
+                className="group flex items-center gap-2 rounded-full p-1 pr-3 transition-colors hover:bg-muted/60"
+              >
                 <Avatar className="h-8 w-8 border border-border">
                   <AvatarFallback className="bg-primary/10 font-serif text-xs font-semibold text-primary">
                     {author.name.split(" ").map((p) => p[0]).join("").slice(0, 2)}
                   </AvatarFallback>
                 </Avatar>
-                <div className="text-left">
-                  <p className="font-medium text-foreground">{author.name}</p>
-                  <p className="text-xs">{author.title}</p>
-                </div>
-              </div>
+                <span className="text-left">
+                  <span className="block font-semibold text-foreground group-hover:text-primary">{author.name}</span>
+                  <span className="block text-xs">{author.title}</span>
+                </span>
+              </Link>
             )}
             <Separator orientation="vertical" className="hidden h-8 sm:block" />
             <div className="flex items-center gap-1.5">
               <Calendar className="h-4 w-4" />
-              <time dateTime={post.date}>{format(published, "MMM d, yyyy")}</time>
-              {updated && (
-                <span className="text-xs">
-                  (updated {format(updated, "MMM d, yyyy")})
-                </span>
-              )}
+              <time dateTime={post.date} className="text-foreground/80">{format(published, "MMM d, yyyy")}</time>
             </div>
+          </div>
+
+          {/* Action bar: share + print */}
+          <div className="mt-6 flex items-center justify-center gap-2" data-print-hide>
+            <ShareButtons slug={post.slug} title={post.title} />
+            <PrintButton />
           </div>
         </header>
 
         {/* Featured image */}
         {post.coverImage && (
-          <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border border-border shadow-md">
+          <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border border-border shadow-lg">
             <Image
               src={post.coverImage}
               alt={post.coverAlt ?? post.title}
@@ -358,7 +369,7 @@ export default async function ArticlePage({ params }: PageProps) {
             )}
           </div>
 
-          {/* TOC sidebar */}
+          {/* TOC sidebar (desktop) */}
           <aside className="hidden lg:block">
             <div className="sticky top-24">
               <TableOfContents items={tocItems} />
@@ -368,13 +379,16 @@ export default async function ArticlePage({ params }: PageProps) {
 
         {/* Related */}
         {related.length > 0 && (
-          <section aria-labelledby="related-heading" className="mx-auto mt-20 max-w-6xl">
+          <section aria-labelledby="related-heading" className="mx-auto mt-20 max-w-6xl" data-print-hide>
             <div className="flex items-center gap-2">
-              <h2 id="related-heading" className="font-serif text-2xl font-bold tracking-tight text-foreground">
-                Related articles
-              </h2>
-              <ChevronRight className="h-5 w-5 text-muted-foreground" />
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+                <span className="h-px w-8 bg-primary" />
+                Keep reading
+              </p>
             </div>
+            <h2 id="related-heading" className="heading-underline mt-2 font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              Related articles
+            </h2>
             <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((p) => (
                 <PostCard key={p.slug} post={p} />
@@ -383,6 +397,9 @@ export default async function ArticlePage({ params }: PageProps) {
           </section>
         )}
       </article>
+
+      {/* Mobile TOC drawer (only renders if >1 TOC item) */}
+      <MobileTableOfContents items={tocItems} />
     </>
   );
 }

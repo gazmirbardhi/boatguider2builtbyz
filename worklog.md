@@ -158,3 +158,173 @@ Stage Summary:
 - Agent-browser QA: all features verified working (theme toggle, command palette, mobile menu, contact form, reading progress, back-to-top, sticky footer on short + long pages)
 - JSON-LD: Article + BreadcrumbList on article pages
 - Mobile responsive: verified with iPhone 14 emulation
+
+---
+Task ID: 15 (cron round 1)
+Agent: main (webDevReview)
+Task: Assess status, QA, improve styling + add new features
+
+## Current Project Status Assessment
+- Site was stable from previous round: 19 routes returning 200, lint clean, all features functional
+- VLM scored homepage 7/10: weaknesses were flat hero, inconsistent card styling, weak text contrast
+- No bugs/errors found in dev log or agent-browser QA
+- Dev server healthy on port 3000
+
+## Goals for This Round
+1. [Mandatory] Improve styling details: hero redesign, card consistency, contrast boost
+2. [Mandatory] Add new features: newsletter, author pages, tags page, print stylesheet, mobile TOC
+
+## Completed Modifications
+
+### Styling Improvements (globals.css)
+- Added `.hero-marine` layered radial+linear gradient with dark-mode variant (sun glints + water depth)
+- Added `.hero-waves` 3-layer SVG wave divider (replaces thin single wave)
+- Added `.hero-grain` subtle noise texture overlay (multiply in light, screen in dark)
+- Added `.post-card-lift` unified hover lift with primary-tinted shadow
+- Added `.post-card-zoom` for image zoom on card hover
+- Added `.cover-overlay` bottom gradient scrim for legible overlaid tags
+- Added `.heading-underline` / `.heading-underline-center` accent under section headings
+- Added `.marquee-track` keyframe animation for trust strip (respects reduced motion)
+- Added `.avatar-ring` double-ring shadow for author avatars
+- Added `.tag-pill` higher-contrast tag style with hover state
+- Added `.prose > p:first-of-type::first-letter` drop cap for article first paragraphs
+- Added full `@media print` stylesheet (hides chrome, expands content, prints URLs after links)
+- Added focus-visible outline ring site-wide
+- Added `.fade-up` keyframe animation (respects reduced motion)
+
+### Hero Redesign (src/app/page.tsx)
+- Replaced flat bg with `.hero-marine` layered gradient
+- Added decorative Compass rose in background (top-right, low opacity)
+- Headline now uses gradient text (primary → accent) for the second line
+- Subtitle uses foreground/75 (was muted-foreground) for better contrast
+- CTAs: primary button larger (px-7, shadow-md → hover:shadow-lg), outline button has border-2
+- Stats row redesigned as bordered cards with icons + backdrop-blur (was plain text)
+- Added "trust strip" section below hero with 4 credentials (USCG, MIT PhD, miles, readers)
+- Section headings now use `.heading-underline` with "Editor's picks" / "Topics" / "Fresh on the water" eyebrow labels
+
+### PostCard Upgrade (src/components/site/post-card.tsx)
+- Category badge moved to bottom-left of cover image with gradient scrim (`.cover-overlay`)
+- Reading-time pill moved to top-right of cover image (backdrop-blur, was inline text)
+- Both pill positions work whether or not cover image exists (gradient fallback)
+- Description text: foreground/70 (was muted-foreground) for better contrast
+- Author name: font-semibold foreground (was font-medium)
+- Default card now shows arrow icon on hover (translate-x + opacity transition)
+- All variants use `.post-card-lift` + `.post-card-zoom` for unified hover behavior
+
+### New Features
+
+#### 1. Newsletter Signup (src/components/site/newsletter-signup.tsx + /api/newsletter)
+- Client component with two variants: `panel` (sidebar CTA) and `inline` (compact row)
+- Honeypot field, email regex validation, toast feedback, success state
+- Edge runtime endpoint at /api/newsletter (POST + GET)
+- Replaced the "Subscribe via contact" placeholder on homepage sidebar with working form
+- Verified end-to-end: fill email → submit → "You're aboard!" success state → backend logs subscription
+
+#### 2. Author Profile Pages (src/app/authors/[id]/page.tsx)
+- Static route with generateStaticParams (NO edge runtime)
+- Banner with wave divider, avatar with `.avatar-ring`, name, title, bio
+- Verified credential links (Wikipedia, Wikidata) with smart labels
+- Stats row: articles count, words published, latest article month
+- Grid of author's posts using upgraded PostCard
+- JSON-LD Person schema (sameAs, worksFor) for E-E-A-T
+- Breadcrumbs: Home > About > [Author]
+- "Have a question for [first name]?" CTA linking to contact
+
+#### 3. Tags Index Page (src/app/tags/page.tsx)
+- Static route (NO edge runtime)
+- Tag cloud: tags sized by post count (xs/sm/md/lg), serif font, # prefix in primary color
+- Alphabetical list with category grouping, post count badges, hover effects
+- Breadcrumbs: Home > Blog > Tags
+
+#### 4. Print Stylesheet (globals.css @media print)
+- Hides navbar, footer, reading progress, back-to-top, command palette, toaster, TOC, share buttons
+- White background, black text, 11pt font
+- Page-break-inside: avoid for pre/table/img; page-break-after: avoid for h2/h3
+- Prints URL after each link (except anchors)
+- Article page has PrintButton component (client) that calls window.print()
+
+#### 5. Mobile TOC Drawer (src/components/site/mobile-table-of-contents.tsx)
+- Client component, only renders on <lg screens (desktop keeps sidebar TOC)
+- Sticky "On this page" button at bottom-center (above back-to-top)
+- Opens slide-up sheet with backdrop, ESC to close, active heading tracking via IntersectionObserver
+- Clicking a TOC item closes the sheet and scrolls to the heading
+
+### Article Page Enhancements (src/app/blog/[slug]/page.tsx)
+- Author byline is now a link to /authors/[id] (was plain text)
+- Added "Updated [Month YYYY]" badge when post.updated exists (amber pill)
+- Added PrintButton to action bar (next to share buttons)
+- Related posts section: added "Keep reading" eyebrow + heading-underline, data-print-hide
+- Mobile TOC drawer rendered at end of article
+- Category badge uses primary/10 bg (was secondary) for stronger visual
+
+### About Page Enhancements (src/app/about/page.tsx)
+- Author cards now link to /authors/[id] (avatar + name + "View profile & articles" button)
+- Avatar uses `.avatar-ring` + hover scale
+- sameAs links now have smart labels (Wikipedia / Wikidata / hostname) instead of generic "Verified credential"
+
+### Command Palette Updates (src/components/site/command-palette.tsx)
+- Added "author" item type with User icon
+- Indexes all authors (name, title, bio as keywords)
+- Added "All Tags" page to static pages list
+- Updated iconFor() to handle author type
+
+### Sitemap Updates (src/app/sitemap.ts)
+- Added /tags (priority 0.7, weekly)
+- Added /authors/[id] for each author (priority 0.5, monthly)
+
+## Verification Results
+
+### Route check (23 routes, all 200)
+- Home, blog (7 articles), authors (2), tags, about, contact, privacy, disclosures
+- feed.xml, search-index.json, sitemap.xml, robots.txt
+- api, api/contact, api/newsletter
+
+### Lint: 0 errors, 0 warnings
+
+### Edge runtime routes (6 total, all correct)
+- src/app/api/route.ts (edge)
+- src/app/api/contact/route.ts (edge)
+- src/app/api/newsletter/route.ts (edge) ← NEW
+- src/app/feed.xml/route.ts (edge)
+- src/app/search-index.json/route.ts (edge)
+- src/app/blog/page.tsx (edge, searchParams)
+- (layout.tsx match is just a comment, not an actual export)
+
+### Agent-browser QA
+- Homepage: redesigned hero with gradient + waves + trust strip renders correctly
+- PostCards: overlay tags on images, hover lift, consistent treatment verified
+- Author page: banner, avatar ring, stats, posts grid, JSON-LD Person all present
+- Tags page: tag cloud with size variation + alphabetical list verified
+- Article page: print button present, mobile TOC drawer opens/closes with ESC
+- Newsletter form: fill → submit → "You're aboard!" success state → backend logs subscription
+- Mobile (iPhone 14): mobile TOC button visible, drawer opens with all H2/H3 headings
+
+### VLM visual quality score: 7/10 → 8/10
+- Remaining feedback: card layout consistency (some SVG covers darker than others — cosmetic), text contrast on teal backgrounds (refers to baked-in SVG text, not card body text which uses foreground/70)
+
+### JSON-LD verification
+- Article pages: Article + BreadcrumbList
+- Author pages: Person (with sameAs, worksFor) ← NEW E-E-A-T signal
+
+## Unresolved Issues / Risks
+1. VLM noted some SVG cover images have varying darkness (Garmin is dark teal, NOAA is light beige) — this is cosmetic and would require regenerating cover images with consistent treatment. Low priority.
+2. Newsletter endpoint currently logs to console; production needs integration with email service (Mailchimp/ConvertKit/Buttondown). Documented in code comments.
+3. Contact form endpoint same as above — needs email service integration for production.
+
+## Priority Recommendations for Next Round
+1. Add a "popular posts" / "trending" section to homepage or blog sidebar (using existing getRecentPosts + view-count proxy via reading time)
+2. Add reading-progress bookmark/estimate (e.g., "5 min left") to the reading progress bar
+3. Add a 404 not-found page with branded styling + search suggestions
+4. Add Open Graph image generation per-article (dynamic OG images with title + author)
+5. Consider adding a "search" page at /search that uses the search-index.json client-side (alternative to command palette for users who prefer a dedicated page)
+6. Add table of contents to long-form static pages (privacy-policy, disclosures)
+7. Add breadcrumb JSON-LD to all pages (currently only on article pages)
+8. Regenerate post cover SVGs with consistent visual treatment (address VLM feedback)
+
+Stage Summary:
+- Visual quality improved 7/10 → 8/10 per VLM
+- 4 new features added: newsletter (component + API), author profile pages (2 routes), tags index page, print stylesheet, mobile TOC drawer
+- 6 new routes total: /authors/captain-marcus-reed, /authors/dr-elena-voss, /tags, /api/newsletter (+ print/mobile-TOC are components, not routes)
+- All 23 routes return 200, lint clean, edge runtime discipline maintained (6 edge routes)
+- JSON-LD: now includes Person schema on author pages (E-E-A-T boost)
+- Site ready for next cron round

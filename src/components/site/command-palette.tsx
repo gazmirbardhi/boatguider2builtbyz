@@ -4,7 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import Fuse from "fuse.js";
-import { Search, FileText, Compass, Tag, Home, Info, Mail } from "lucide-react";
+import { Search, FileText, Compass, Tag, Home, Info, Mail, User } from "lucide-react";
 // (Mail is intentionally used for the contact page icon below)
 import {
   Dialog,
@@ -17,10 +17,10 @@ import { siteConfig } from "@/lib/site-config";
 import { getAllPosts, getCategories, getAllTags } from "@/lib/mdx";
 import { useCommandPalette } from "@/components/site/command-palette-provider";
 import type { PostMeta } from "@/lib/mdx";
-import { getAuthor } from "@/lib/authors";
+import { getAllAuthors, getAuthor } from "@/lib/authors";
 
 interface SearchableItem {
-  type: "post" | "page" | "category" | "tag";
+  type: "post" | "page" | "category" | "tag" | "author";
   title: string;
   description: string;
   href: string;
@@ -78,6 +78,17 @@ export function CommandPalette() {
       }),
     );
 
+    // Authors
+    getAllAuthors().forEach((a) =>
+      items.push({
+        type: "author",
+        title: a.name,
+        description: `${a.title} — view profile & articles`,
+        href: `/authors/${a.id}`,
+        keywords: a.bio,
+      }),
+    );
+
     // Static pages
     const staticPages: SearchableItem[] = [
       {
@@ -91,6 +102,12 @@ export function CommandPalette() {
         title: "Blog",
         description: "All articles, reviews, and guides",
         href: "/blog",
+      },
+      {
+        type: "page",
+        title: "All Tags",
+        description: "Browse every topic we cover",
+        href: "/tags",
       },
       {
         type: "page",
@@ -154,6 +171,7 @@ export function CommandPalette() {
     if (item.type === "post") return <FileText className="h-4 w-4" />;
     if (item.type === "category") return <Compass className="h-4 w-4" />;
     if (item.type === "tag") return <Tag className="h-4 w-4" />;
+    if (item.type === "author") return <User className="h-4 w-4" />;
     // page icons by href
     if (item.href === "/") return <Home className="h-4 w-4" />;
     if (item.href === "/contact") return <Mail className="h-4 w-4" />;

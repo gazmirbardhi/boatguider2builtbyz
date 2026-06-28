@@ -2,6 +2,7 @@
 // Evaluated at build time → produces a static /sitemap.xml.
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/mdx";
+import { getAllAuthors } from "@/lib/authors";
 import { siteConfig } from "@/lib/site-config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -19,6 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "daily",
       priority: 0.9,
+    },
+    {
+      url: `${siteConfig.brand.url}/tags`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.7,
     },
     {
       url: `${siteConfig.brand.url}/about`,
@@ -53,5 +60,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticEntries, ...postEntries];
+  const authorEntries: MetadataRoute.Sitemap = getAllAuthors().map((a) => ({
+    url: `${siteConfig.brand.url}/authors/${a.id}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.5,
+  }));
+
+  return [...staticEntries, ...postEntries, ...authorEntries];
 }

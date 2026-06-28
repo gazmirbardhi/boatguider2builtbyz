@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Award, Compass, Anchor, Mail, ShieldCheck, FileText } from "lucide-react";
+import { Award, Compass, Anchor, Mail, ShieldCheck, FileText, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { getAllAuthors } from "@/lib/authors";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -115,31 +115,53 @@ export default function AboutPage() {
         </p>
         <div className="mt-8 space-y-6">
           {authors.map((a) => (
-            <Card key={a.id} className="overflow-hidden border-border">
+            <Card key={a.id} className="group overflow-hidden border-border transition-shadow hover:shadow-md">
               <CardContent className="p-6">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-                  <Avatar className="h-16 w-16 border border-border">
-                    <AvatarFallback className="bg-primary/10 font-serif text-lg font-semibold text-primary">
-                      {a.name.split(" ").map((p) => p[0]).join("").slice(0, 2)}
-                    </AvatarFallback>
-                  </Avatar>
+                  <Link href={`/authors/${a.id}`} className="shrink-0" aria-label={`View ${a.name}'s profile`}>
+                    <Avatar className="avatar-ring h-16 w-16 border border-border transition-transform group-hover:scale-105">
+                      <AvatarFallback className="bg-primary/10 font-serif text-lg font-semibold text-primary">
+                        {a.name.split(" ").map((p) => p[0]).join("").slice(0, 2)}
+                      </AvatarFallback>
+                    </Avatar>
+                  </Link>
                   <div className="flex-1">
-                    <h3 className="font-serif text-xl font-semibold text-foreground">{a.name}</h3>
+                    <h3 className="font-serif text-xl font-semibold text-foreground">
+                      <Link href={`/authors/${a.id}`} className="transition-colors hover:text-primary">
+                        {a.name}
+                      </Link>
+                    </h3>
                     <p className="text-sm font-medium text-primary">{a.title}</p>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{a.bio}</p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {a.sameAs.map((url) => (
-                        <a
-                          key={url}
-                          href={url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:border-primary hover:text-primary"
-                        >
-                          <Award className="h-3 w-3" />
-                          Verified credential
-                        </a>
-                      ))}
+                    <div className="mt-4 flex flex-wrap items-center gap-2">
+                      <Link
+                        href={`/authors/${a.id}`}
+                        className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                      >
+                        View profile &amp; articles
+                        <ArrowRight className="h-3 w-3" />
+                      </Link>
+                      {a.sameAs.map((url) => {
+                        let label = "Verified credential";
+                        try {
+                          const host = new URL(url).hostname.replace(/^www\./, "");
+                          if (host.includes("wikipedia")) label = "Wikipedia";
+                          else if (host.includes("wikidata")) label = "Wikidata";
+                          else label = host;
+                        } catch { /* ignore */ }
+                        return (
+                          <a
+                            key={url}
+                            href={url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-1 text-xs text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+                          >
+                            <Award className="h-3 w-3" />
+                            {label}
+                          </a>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>

@@ -287,3 +287,232 @@
 .skip-link:focus {
   top: 1rem;
 }
+
+/* ====== Hero marine motif (layered waves + sun glints) ====== */
+.hero-marine {
+  background:
+    radial-gradient(ellipse 800px 400px at 85% 15%, color-mix(in oklch, var(--accent) 35%, transparent) 0%, transparent 60%),
+    radial-gradient(ellipse 600px 300px at 15% 80%, color-mix(in oklch, var(--primary) 25%, transparent) 0%, transparent 55%),
+    linear-gradient(180deg, color-mix(in oklch, var(--primary) 12%, var(--background)) 0%, var(--background) 70%);
+}
+.dark .hero-marine {
+  background:
+    radial-gradient(ellipse 800px 400px at 85% 15%, color-mix(in oklch, var(--accent) 18%, transparent) 0%, transparent 60%),
+    radial-gradient(ellipse 600px 300px at 15% 80%, color-mix(in oklch, var(--primary) 22%, transparent) 0%, transparent 55%),
+    linear-gradient(180deg, color-mix(in oklch, var(--primary) 18%, var(--background)) 0%, var(--background) 80%);
+}
+
+/* Layered wave SVG at hero bottom — fuller, more prominent than the original */
+.hero-waves {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60 Q 150 20 300 50 T 600 50 T 900 50 T 1200 50 L 1200 120 L 0 120 Z' fill='color-mix(in srgb, currentColor 12%25, transparent)'/%3E%3Cpath d='M0 80 Q 200 50 400 80 T 800 80 T 1200 80 L 1200 120 L 0 120 Z' fill='color-mix(in srgb, currentColor 22%25, transparent)'/%3E%3Cpath d='M0 100 Q 150 80 300 100 T 600 100 T 900 100 T 1200 100 L 1200 120 L 0 120 Z' fill='currentColor'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: bottom;
+}
+
+/* Subtle grain overlay for the hero — adds texture without distracting */
+.hero-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.6;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.dark .hero-grain::before {
+  mix-blend-mode: screen;
+  opacity: 0.4;
+}
+
+/* ====== Post card hover lift (unified) ====== */
+.post-card-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.35s ease;
+}
+.post-card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 1px 2px color-mix(in oklch, var(--primary) 8%, transparent),
+    0 12px 32px -8px color-mix(in oklch, var(--primary) 25%, transparent);
+  border-color: color-mix(in oklch, var(--primary) 40%, var(--border));
+}
+
+/* Image zoom on card hover */
+.post-card-zoom {
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.group:hover .post-card-zoom {
+  transform: scale(1.06);
+}
+
+/* Gradient overlay on cover image for legible tag chips */
+.cover-overlay {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 50%,
+    color-mix(in oklch, var(--background) 0%, transparent) 60%,
+    color-mix(in oklch, #000 65%, transparent) 100%
+  );
+}
+
+/* ====== Section heading underline accent ====== */
+.heading-underline {
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+.heading-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3rem;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+.heading-underline-center::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ====== Animated marquee for trust strip ====== */
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: drift 40s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* ====== Author/profile avatar ring ====== */
+.avatar-ring {
+  box-shadow:
+    0 0 0 3px var(--background),
+    0 0 0 5px color-mix(in oklch, var(--primary) 40%, transparent);
+}
+
+/* ====== Tag pill (more contrast) ====== */
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  background: color-mix(in oklch, var(--primary) 12%, var(--background));
+  color: color-mix(in oklch, var(--primary) 85%, var(--foreground));
+  border: 1px solid color-mix(in oklch, var(--primary) 25%, transparent);
+  transition: all 0.2s ease;
+}
+.tag-pill:hover {
+  background: color-mix(in oklch, var(--primary) 18%, var(--background));
+  border-color: color-mix(in oklch, var(--primary) 45%, transparent);
+  color: var(--primary);
+}
+.dark .tag-pill {
+  color: color-mix(in oklch, var(--primary) 80%, white);
+}
+
+/* ====== Article body drop cap (first paragraph) ====== */
+.prose > p:first-of-type::first-letter {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 3.5em;
+  font-weight: 700;
+  float: left;
+  line-height: 0.85;
+  margin: 0.1em 0.12em 0 0;
+  color: var(--primary);
+}
+.dark .prose > p:first-of-type::first-letter {
+  color: color-mix(in oklch, var(--primary) 80%, white);
+}
+
+/* ====== Print stylesheet for articles ====== */
+@media print {
+  .navbar,
+  .footer,
+  .reading-progress,
+  .back-to-top,
+  .command-palette,
+  .toaster,
+  [aria-label="Table of contents"],
+  [data-print-hide],
+  .skip-link {
+    display: none !important;
+  }
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+  .prose {
+    max-width: 100% !important;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+  .prose pre,
+  .prose table,
+  .prose img {
+    page-break-inside: avoid;
+  }
+  .prose h2,
+  .prose h3 {
+    page-break-after: avoid;
+    color: #000 !important;
+  }
+  .prose a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+  .prose a::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: #444;
+  }
+  a[href^="#"]::after,
+  a[href^="javascript"]::after {
+    content: "" !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  article {
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ====== Focus-visible ring for keyboard nav across interactive els ====== */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ====== Subtle fade-in for page sections (respects reduced motion) ====== */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { animation: none; }
+}
