@@ -26,6 +26,7 @@ import { Badge } from "@/components/ui/badge";
 import { NewsletterSignup } from "@/components/site/newsletter-signup";
 import { ReadingHistory } from "@/components/site/reading-history";
 import { ReadingStreakWidget } from "@/components/site/reading-streak";
+import { TermOfTheDay } from "@/components/site/term-of-the-day";
 import { getAllBoats, formatPrice, type BoatSpec } from "@/lib/boats";
 
 export default function HomePage() {
@@ -402,6 +403,7 @@ export default function HomePage() {
             {/* Reading history (only shows if user has visited articles) */}
             <ReadingHistory />
             <ReadingStreakWidget />
+            <TermOfTheDay />
 
             {/* Authors */}
             <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">

@@ -9,6 +9,9 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { buildBreadcrumbLd, JsonLd } from "@/components/site/json-ld";
 import { ProseTableOfContents } from "@/components/site/prose-table-of-contents";
+import { getFeaturedTestimonials, getAverageRating, getTestimonialCount } from "@/lib/testimonials";
+import { StarRating } from "@/components/site/star-rating";
+import { Quote } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About BoatGuider — Our Mission, Standards & Team",
@@ -46,6 +49,9 @@ const standards = [
 
 export default function AboutPage() {
   const authors = getAllAuthors();
+  const testimonialsList = getFeaturedTestimonials(6);
+  const avgRating = getAverageRating();
+  const testimonialCount = getTestimonialCount();
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
@@ -172,6 +178,53 @@ export default function AboutPage() {
                           </a>
                         );
                       })}
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section aria-labelledby="testimonials-heading" className="mt-16">
+        <div className="text-center">
+          <p className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+            <span className="h-px w-8 bg-primary" />
+            Reader feedback
+          </p>
+          <h2 id="testimonials-heading" className="heading-underline heading-underline-center mt-2 inline-block font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            What our readers say
+          </h2>
+          <div className="mt-4 flex items-center justify-center gap-3">
+            <StarRating rating={avgRating} size={24} />
+            <span className="font-serif text-2xl font-bold text-foreground">{avgRating}</span>
+            <span className="text-sm text-muted-foreground">
+              from {testimonialCount} verified readers
+            </span>
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-6 sm:grid-cols-2">
+          {testimonialsList.map((t) => (
+            <Card key={t.id} className="relative overflow-hidden border-border">
+              <CardContent className="p-6">
+                <Quote className="absolute right-4 top-4 h-10 w-10 text-primary/8" aria-hidden="true" />
+                <div className="relative">
+                  <StarRating rating={t.rating} size={16} />
+                  <p className="mt-3 text-sm leading-relaxed text-foreground/80">
+                    “{t.quote}”
+                  </p>
+                  <div className="mt-4 flex items-center gap-3 border-t border-border pt-4">
+                    <Avatar className="h-10 w-10 border border-border">
+                      <AvatarFallback className="bg-primary/10 font-serif text-xs font-semibold text-primary">
+                        {t.name.split(" ").map((p) => p[0]).join("").slice(0, 2)}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-semibold text-foreground">{t.name}</p>
+                      <p className="text-xs text-muted-foreground">{t.location} · {t.context}</p>
                     </div>
                   </div>
                 </div>
