@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="BoatGuider — independent reviews and seamanship for the modern boater">
+  <defs>
+    <linearGradient id="ogsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f4c5c"/>
+      <stop offset="60%" stop-color="#0a3540"/>
+      <stop offset="100%" stop-color="#072530"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ogsky)"/>
+  <circle cx="950" cy="180" r="80" fill="#f4a261" opacity="0.9"/>
+  <!-- Compass rose -->
+  <g transform="translate(160 315)" fill="none" stroke="#f4a261" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 -80 L18 -20 L80 0 L18 20 L0 80 L-18 20 L-80 0 L-18 -20 Z"/>
+    <circle r="40" stroke-opacity="0.5"/>
+    <circle r="6" fill="#f4a261"/>
+  </g>
+  <g transform="translate(420 200)">
+    <text font-family="Georgia, serif" font-size="92" font-weight="700" fill="#ffffff">BoatGuider</text>
+    <text y="80" font-family="Georgia, serif" font-size="32" fill="#f4a261">Independent reviews, buying guides,</text>
+    <text y="125" font-family="Georgia, serif" font-size="32" fill="#f4a261">&amp; seamanship for the modern boater.</text>
+    <text y="200" font-family="Arial, sans-serif" font-size="22" fill="#94a3b8">boatguider.com</text>
+  </g>
+</svg>

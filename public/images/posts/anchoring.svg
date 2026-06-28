@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Anchoring in wind and current">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a3a4a"/>
+      <stop offset="100%" stop-color="#0f4c5c"/>
+    </linearGradient>
+    <linearGradient id="sea2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#072530"/>
+      <stop offset="100%" stop-color="#041218"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky2)"/>
+  <rect y="430" width="1200" height="245" fill="url(#sea2)"/>
+  <!-- Moon -->
+  <circle cx="950" cy="160" r="55" fill="#f4f1e8" opacity="0.9"/>
+  <!-- Boat silhouette -->
+  <g transform="translate(450 380)" fill="#f8f9fa" stroke="#f4a261" stroke-width="2">
+    <path d="M0 50 L300 50 L270 100 L30 100 Z"/>
+    <rect x="110" y="10" width="80" height="40" fill="#e9ecef"/>
+  </g>
+  <!-- Anchor chain (dotted) going down to anchor -->
+  <g stroke="#f4a261" stroke-width="2" fill="none" stroke-dasharray="4 4">
+    <path d="M600 430 Q 580 480 560 530 Q 540 580 520 600"/>
+  </g>
+  <!-- Anchor -->
+  <g transform="translate(495 600)" stroke="#f4a261" stroke-width="3" fill="none">
+    <line x1="25" y1="0" x2="25" y2="30"/>
+    <path d="M5 30 Q 25 50 45 30"/>
+    <line x1="5" y1="20" x2="15" y2="20"/>
+    <line x1="35" y1="20" x2="45" y2="20"/>
+    <line x1="20" y1="5" x2="30" y2="5"/>
+  </g>
+  <g transform="translate(60 60)">
+    <rect width="500" height="90" fill="#0a1828" rx="8"/>
+    <text x="20" y="40" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#f4a261">BoatGuider Guide</text>
+    <text x="20" y="72" font-family="Georgia, serif" font-size="20" fill="#ffffff">Anchoring in Wind &amp; Current</text>
+  </g>
+</svg>

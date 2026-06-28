@@ -1,0 +1,57 @@
+// /sitemap.ts — Static sitemap.xml via Next.js Metadata API.
+// Evaluated at build time → produces a static /sitemap.xml.
+import type { MetadataRoute } from "next";
+import { getAllPosts } from "@/lib/mdx";
+import { siteConfig } from "@/lib/site-config";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date().toISOString();
+
+  const staticEntries: MetadataRoute.Sitemap = [
+    {
+      url: siteConfig.brand.url,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 1.0,
+    },
+    {
+      url: `${siteConfig.brand.url}/blog`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      url: `${siteConfig.brand.url}/about`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
+      url: `${siteConfig.brand.url}/contact`,
+      lastModified: now,
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
+    {
+      url: `${siteConfig.brand.url}/privacy-policy`,
+      lastModified: now,
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
+    {
+      url: `${siteConfig.brand.url}/disclosures`,
+      lastModified: now,
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+  ];
+
+  const postEntries: MetadataRoute.Sitemap = getAllPosts().map((p) => ({
+    url: `${siteConfig.brand.url}/blog/${p.slug}`,
+    lastModified: p.updated ?? p.date,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  return [...staticEntries, ...postEntries];
+}

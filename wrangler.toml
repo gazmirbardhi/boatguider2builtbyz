@@ -1,0 +1,9 @@
+name = "boatguider"
+pages_build_output_dir = ".vercel/output/static"
+compatibility_date = "2025-01-15"
+compatibility_flags = ["nodejs_compat"]
+
+# BoatGuider — Cloudflare Pages configuration
+# Build command (run via GitHub Actions / Cloudflare build):
+#   node scripts/prebuild-content.mjs && npx @cloudflare/next-on-pages
+# Output: .vercel/output/static
