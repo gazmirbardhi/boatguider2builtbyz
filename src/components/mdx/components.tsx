@@ -244,7 +244,10 @@ export function SpecTable({
 }) {
   const safeRows = Array.isArray(rows) ? rows : [];
   return (
-    <div className="my-6 overflow-hidden rounded-2xl border border-border shadow-sm">
+    <section
+      className="my-6 overflow-hidden rounded-2xl border border-border shadow-sm"
+      aria-label="Specifications"
+    >
       <table className="w-full border-collapse">
         <tbody>
           {safeRows.map((row, i) => (
@@ -269,7 +272,7 @@ export function SpecTable({
           ))}
         </tbody>
       </table>
-    </div>
+    </section>
   );
 }
 
