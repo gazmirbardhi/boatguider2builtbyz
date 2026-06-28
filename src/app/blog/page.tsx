@@ -9,6 +9,7 @@ import {
 } from "@/lib/mdx";
 import { POSTS_PER_PAGE, siteConfig } from "@/lib/site-config";
 import { BlogList } from "@/components/site/blog-list";
+import { buildBreadcrumbLd, JsonLd } from "@/components/site/json-ld";
 
 // /blog/page.tsx uses edge runtime because it reads searchParams (category, tag, page).
 // Per the deployment rules: searchParams-driven routes are dynamic and may use edge runtime.
@@ -53,6 +54,12 @@ export default async function BlogPage({ searchParams }: PageProps) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+      <JsonLd
+        data={buildBreadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+        ])}
+      />
       <header className="mb-8 max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-wider text-primary">The BoatGuider Blog</p>
         <h1 className="mt-1 font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl">

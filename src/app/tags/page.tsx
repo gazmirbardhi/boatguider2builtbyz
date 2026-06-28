@@ -12,6 +12,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
+import { buildBreadcrumbLd, JsonLd } from "@/components/site/json-ld";
 
 // Static route — NO edge runtime
 export const metadata: Metadata = {
@@ -68,6 +69,13 @@ export default function TagsPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-16 lg:px-8">
+      <JsonLd
+        data={buildBreadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+          { name: "Tags", path: "/tags" },
+        ])}
+      />
       <Breadcrumb className="mb-6">
         <BreadcrumbList>
           <BreadcrumbItem>

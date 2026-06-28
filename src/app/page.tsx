@@ -13,9 +13,10 @@ import {
   ShieldCheck,
   Waves,
   Sailboat,
+  TrendingUp,
 } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
-import { getFeaturedPosts, getRecentPosts, getCategories, getAllPosts } from "@/lib/mdx";
+import { getFeaturedPosts, getRecentPosts, getPopularPosts, getCategories, getAllPosts } from "@/lib/mdx";
 import { PostCard } from "@/components/site/post-card";
 import { getAllAuthors } from "@/lib/authors";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -25,6 +26,7 @@ import { NewsletterSignup } from "@/components/site/newsletter-signup";
 
 export default function HomePage() {
   const featured = getFeaturedPosts(3);
+  const popular = getPopularPosts(4);
   const recent = getRecentPosts(6);
   const categories = getCategories();
   const authors = getAllAuthors();
@@ -177,6 +179,40 @@ export default function HomePage() {
           <p className="text-muted-foreground">No featured posts yet. Check back soon.</p>
         )}
       </section>
+
+      {/* ===== Popular posts ===== */}
+      {popular.length > 0 && (
+        <section aria-labelledby="popular-heading" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-20 lg:px-8">
+          <div className="mb-8 flex items-end justify-between gap-4">
+            <div>
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+                <TrendingUp className="h-3.5 w-3.5" />
+                Trending
+              </p>
+              <h2 id="popular-heading" className="heading-underline mt-2 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                Popular with readers
+              </h2>
+            </div>
+            <Link
+              href="/search"
+              className="group hidden shrink-0 items-center gap-1 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary sm:flex"
+            >
+              Search all
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {popular.map((post, i) => (
+              <div key={post.slug} className="relative">
+                <span className="absolute -left-2 -top-2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-accent font-serif text-sm font-bold text-accent-foreground shadow-md">
+                  {i + 1}
+                </span>
+                <PostCard post={post} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ===== Category cards ===== */}
       <section aria-labelledby="categories-heading" className="border-y border-border bg-muted/30">

@@ -4,6 +4,7 @@ import { ShieldCheck, AlertTriangle, FileText, ExternalLink } from "lucide-react
 import { siteConfig } from "@/lib/site-config";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { buildBreadcrumbLd, JsonLd } from "@/components/site/json-ld";
 
 export const metadata: Metadata = {
   title: "Affiliate Disclosures",
@@ -26,6 +27,12 @@ const affiliatePartners = [
 export default function DisclosuresPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
+      <JsonLd
+        data={buildBreadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Disclosures", path: "/disclosures" },
+        ])}
+      />
       <header>
         <Badge variant="outline" className="mb-4 border-primary/30 text-primary">
           <ShieldCheck className="mr-1.5 h-3.5 w-3.5" />

@@ -151,26 +151,38 @@ export function Navbar() {
         {/* Right side actions */}
         <div className="ml-auto flex items-center gap-1 md:ml-2">
           <Button
+            asChild
             variant="ghost"
             size="sm"
-            onClick={() => setPaletteOpen(true)}
-            className="hidden items-center gap-2 rounded-full text-muted-foreground sm:flex"
-            aria-label="Open command palette"
+            className="hidden items-center gap-2 rounded-full text-muted-foreground hover:text-foreground sm:flex"
           >
-            <Search className="h-4 w-4" />
-            <span className="text-sm">Search</span>
-            <kbd className="ml-2 rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-mono">
-              ⌘K
-            </kbd>
+            <Link href="/search" aria-label="Search articles">
+              <Search className="h-4 w-4" />
+              <span className="text-sm">Search</span>
+            </Link>
           </Button>
           <Button
             variant="ghost"
             size="icon"
             onClick={() => setPaletteOpen(true)}
-            className="rounded-full sm:hidden"
-            aria-label="Open command palette"
+            className="hidden rounded-full sm:flex"
+            aria-label="Open command palette (Cmd+K)"
+            title="Press ⌘K to search anywhere"
           >
-            <Search className="h-[1.2rem] w-[1.2rem]" />
+            <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-mono">
+              ⌘K
+            </kbd>
+          </Button>
+          <Button
+            asChild
+            variant="ghost"
+            size="icon"
+            className="rounded-full sm:hidden"
+            aria-label="Search articles"
+          >
+            <Link href="/search">
+              <Search className="h-[1.2rem] w-[1.2rem]" />
+            </Link>
           </Button>
           <ThemeToggle />
           {/* Mobile menu toggle */}

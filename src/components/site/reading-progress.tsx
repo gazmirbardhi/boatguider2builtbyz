@@ -7,12 +7,18 @@ import { cn } from "@/lib/utils";
  * ReadingProgress — top-of-viewport progress bar driven by scroll position
  * of the article body. Uses rAF-throttled scroll listener. Hidden when the
  * article is fully scrolled past.
+ *
+ * Also renders a floating "X min left" estimate pill that appears after the
+ * user scrolls 15% into the article and hides near the end.
  */
 export function ReadingProgress({
   targetSelector = "[data-article-body]",
+  readingTime,
   className,
 }: {
   targetSelector?: string;
+  /** Total reading time in minutes (from frontmatter). Drives the "X min left" estimate. */
+  readingTime?: number;
   className?: string;
 }) {
   const [progress, setProgress] = React.useState(0);
@@ -30,7 +36,6 @@ export function ReadingProgress({
         return;
       }
       const rect = target.getBoundingClientRect();
-      const total = rect.height + rect.top; // distance from top of viewport to bottom of article
       const viewportHeight = window.innerHeight;
       const scrolled = viewportHeight - rect.top;
       const max = rect.height; // scrollable distance within article
@@ -58,24 +63,62 @@ export function ReadingProgress({
     };
   }, [targetSelector]);
 
+  // Calculate minutes left
+  const minutesLeft = React.useMemo(() => {
+    if (!readingTime) return null;
+    const remaining = Math.round(readingTime * (1 - progress));
+    if (remaining <= 0) return 0;
+    return remaining;
+  }, [readingTime, progress]);
+
+  // Show the pill only when scrolled between 15% and 92%
+  const showPill = visible && progress > 0.15 && progress < 0.92 && minutesLeft !== null && minutesLeft > 0;
+
   return (
-    <div
-      aria-hidden="true"
-      className={cn(
-        "fixed inset-x-0 top-0 z-[60] h-[3px] pointer-events-none transition-opacity duration-300",
-        visible ? "opacity-100" : "opacity-0",
-        className,
-      )}
-      role="progressbar"
-      aria-valuenow={Math.round(progress * 100)}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-label="Article reading progress"
-    >
+    <>
       <div
-        className="reading-progress-fill h-full origin-left transition-[width] duration-150 ease-out"
-        style={{ width: `${progress * 100}%` }}
-      />
-    </div>
+        aria-hidden="true"
+        className={cn(
+          "fixed inset-x-0 top-0 z-[60] h-[3px] pointer-events-none transition-opacity duration-300",
+          visible ? "opacity-100" : "opacity-0",
+          className,
+        )}
+        role="progressbar"
+        aria-valuenow={Math.round(progress * 100)}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label="Article reading progress"
+      >
+        <div
+          className="reading-progress-fill h-full origin-left transition-[width] duration-150 ease-out"
+          style={{ width: `${progress * 100}%` }}
+        />
+      </div>
+
+      {/* Floating time-estimate pill */}
+      {showPill && (
+        <div
+          className="fixed right-4 top-20 z-50 hidden animate-in fade-in slide-in-from-top-2 duration-300 sm:block"
+          aria-live="polite"
+        >
+          <div className="flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-3 py-1.5 text-xs font-medium text-foreground shadow-lg backdrop-blur">
+            <svg
+              className="h-3.5 w-3.5 text-primary"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            {minutesLeft} min left
+          </div>
+        </div>
+      )}
+    </>
   );
 }

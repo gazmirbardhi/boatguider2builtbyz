@@ -7,6 +7,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { buildBreadcrumbLd, JsonLd } from "@/components/site/json-ld";
 
 export const metadata: Metadata = {
   title: "About BoatGuider — Our Mission, Standards & Team",
@@ -47,6 +48,12 @@ export default function AboutPage() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
+      <JsonLd
+        data={buildBreadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
+      />
       {/* Hero */}
       <header className="text-center">
         <Badge variant="outline" className="mb-4 border-primary/30 text-primary">

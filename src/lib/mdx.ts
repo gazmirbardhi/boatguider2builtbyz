@@ -94,6 +94,27 @@ export function getFeaturedPosts(limit = 3): Post[] {
 }
 
 /**
+ * Popular posts — a depth-weighted ranking used as a view-count proxy.
+ * Score = featured bonus + word count (longer = more in-depth) + recency bias.
+ * Deterministic for stable SSG output.
+ */
+export function getPopularPosts(limit = 4): Post[] {
+  const now = Date.now();
+  const scored = getAllPosts().map((p) => {
+    let score = p.wordCount;
+    if (p.featured) score += 500;
+    // Recency bias: posts from the last 180 days get a boost (log scale)
+    const ageDays = (now - new Date(p.date).getTime()) / 86_400_000;
+    if (ageDays < 180) score += Math.round(300 * (1 - ageDays / 180));
+    return { post: p, score };
+  });
+  return scored
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((s) => s.post);
+}
+
+/**
  * Related posts: same category first, then shared tags, then most recent.
  * Excludes the current post. Deterministic ordering for stable SSG output.
  */

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/lib/site-config";
+import { buildBreadcrumbLd, JsonLd } from "@/components/site/json-ld";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -13,6 +14,12 @@ const lastUpdated = "June 1, 2025";
 export default function PrivacyPolicyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
+      <JsonLd
+        data={buildBreadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy-policy" },
+        ])}
+      />
       <header>
         <p className="text-xs font-semibold uppercase tracking-wider text-primary">Legal</p>
         <h1 className="mt-1 font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl">

@@ -111,6 +111,12 @@ export function CommandPalette() {
       },
       {
         type: "page",
+        title: "Search Articles",
+        description: "Full-page search across all content",
+        href: "/search",
+      },
+      {
+        type: "page",
         title: "About BoatGuider",
         description: "Our mission and editorial standards",
         href: "/about",

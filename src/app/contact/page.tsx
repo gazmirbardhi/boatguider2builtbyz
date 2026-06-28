@@ -3,6 +3,7 @@ import { Mail, MapPin, Clock, Twitter, Rss } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { ContactForm } from "@/components/site/contact-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { buildBreadcrumbLd, JsonLd } from "@/components/site/json-ld";
 
 export const metadata: Metadata = {
   title: "Contact BoatGuider — Questions, Tips, Partnerships",
@@ -18,6 +19,12 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
+      <JsonLd
+        data={buildBreadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
       <header className="text-center">
         <h1 className="font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
           Get in touch

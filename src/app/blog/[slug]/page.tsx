@@ -177,7 +177,7 @@ export default async function ArticlePage({ params }: PageProps) {
 
   return (
     <>
-      <ReadingProgress targetSelector="[data-article-body]" />
+      <ReadingProgress targetSelector="[data-article-body]" readingTime={post.readingTime} />
 
       <script
         type="application/ld+json"
