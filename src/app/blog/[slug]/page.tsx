@@ -149,7 +149,7 @@ export default async function ArticlePage({ params }: PageProps) {
           name: author.name,
           jobTitle: author.title,
           description: author.bio,
-          url: `${siteConfig.brand.url}/about`,
+          url: `${siteConfig.brand.url}/authors/${post.author}`,
           sameAs: author.sameAs,
         }
       : { "@type": "Organization", name: siteConfig.brand.name },

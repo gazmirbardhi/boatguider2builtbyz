@@ -106,6 +106,21 @@ export default async function AuthorPage({ params }: PageProps) {
     },
   };
 
+  // ProfilePage schema — tells Google this is an author profile page
+  const profilePageLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    mainEntity: {
+      "@type": "Person",
+      name: author.name,
+      jobTitle: author.title,
+      description: author.bio,
+      url: `${siteConfig.brand.url}/authors/${author.id}`,
+      image: `${siteConfig.brand.url}${author.avatar}`,
+      sameAs: author.sameAs,
+    },
+  };
+
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -121,6 +136,10 @@ export default async function AuthorPage({ params }: PageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageLd) }}
       />
       <script
         type="application/ld+json"

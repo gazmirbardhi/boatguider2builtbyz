@@ -181,6 +181,37 @@ async function main() {
       throw new Error(`[prebuild] ${file} is missing required "author" frontmatter`);
     }
 
+    // SEO validation — warnings (not errors) for suboptimal lengths
+    const titleLen = String(data.title).length;
+    const descLen = String(data.description ?? "").length;
+    if (titleLen > 65) {
+      console.warn(`[prebuild] ⚠ ${slug}: title is ${titleLen} chars (recommended ≤60). May truncate in SERP.`);
+    }
+    if (descLen > 0 && (descLen < 120 || descLen > 160)) {
+      console.warn(`[prebuild] ⚠ ${slug}: description is ${descLen} chars (recommended 120-160). May truncate or be too short for SERP.`);
+    }
+    if (descLen === 0) {
+      console.warn(`[prebuild] ⚠ ${slug}: missing description — Google will auto-generate one (suboptimal for CTR).`);
+    }
+    if (!data.coverAlt) {
+      console.warn(`[prebuild] ⚠ ${slug}: missing coverAlt — image alt text is important for SEO and accessibility.`);
+    }
+    // Check word count
+    if (rt.words < 1000) {
+      console.warn(`[prebuild] ⚠ ${slug}: only ${rt.words} words (recommended 1,200+ for competitive topics).`);
+    }
+    // Check internal link density
+    const internalLinks = (content.match(/\]\(\/(?:blog|glossary|authors|about|contact|tags|compare|finder|quiz|calculator)/g) || []).length;
+    const expectedLinks = Math.ceil(rt.words / 1000 * 3);
+    if (internalLinks < expectedLinks) {
+      console.warn(`[prebuild] ⚠ ${slug}: ${internalLinks} internal links (recommended ${expectedLinks}+ for ${rt.words} words).`);
+    }
+    // Check external link density
+    const externalLinks = (content.match(/\]\(https?:\/\//g) || []).length;
+    if (externalLinks < 2) {
+      console.warn(`[prebuild] ⚠ ${slug}: ${externalLinks} external links (recommended 2-3 to authoritative sources).`);
+    }
+
     const post = {
       slug,
       title: String(data.title),

@@ -1,6 +1,6 @@
 ---
-title: "Best Marine Batteries 2025: AGM vs. Lithium vs. Flooded for Boats"
-description: "A practical comparison of flooded lead-acid, AGM, and LiFePO4 marine batteries — with real-world cycle life, charge profiles, and total cost of ownership over 5 years."
+title: "Best Marine Batteries 2025: AGM vs Lithium vs Flooded"
+description: "A practical comparison of flooded lead-acid, AGM, and LiFePO4 marine batteries with real-world cycle life, charge profiles, and 5-year cost analysis."
 date: "2025-01-30"
 updated: "2025-02-25"
 category: "Reviews"
@@ -47,7 +47,7 @@ AGM dominated marine house banks from roughly 2005 to 2020. It's still the right
 
 ### Lithium Iron Phosphate (LiFePO4)
 
-The current state of the art. The advantages:
+The current state of the art. For a deep technical primer on the chemistry and safety considerations, see the [Battery University LiFePO4 overview](https://batteryuniversity.com/article/bu-309-lithium-iron-phosphate). The advantages:
 
 - 2,000-5,000 cycles to 80% DoD (4-10x AGM)
 - Usable capacity of 80-90% (vs. 50% for lead-acid) — a 100Ah lithium bank equals a 160-200Ah AGM bank in usable energy
@@ -105,15 +105,15 @@ Over 5 years, lithium is the cheapest option. The math gets even more favorable 
 
 **Use AGM.** Lithium isn't a great starting battery because most starters draw 500-1,000 cold cranking amps for 2-3 seconds, and lithium BMS systems can trip on that surge. AGM delivers it effortlessly.
 
-Recommended: Odyssey PC2150 (~$350) or Optima BlueTop 34M (~$250).
+Recommended: Odyssey PC2150 (~$350) or Optima BlueTop 34M (~$250). Both are AGM [starting batteries](/blog/marine-electrical-systems-guide) suited to marine cranking duty cycles.
 
 ### House Bank (Under 200Ah)
 
 **Use LiFePO4 with internal BMS.** Drop-in replacement, no external BMS wiring, ships with the battery.
 
 Recommended:
-- **Battle Born BB10012** (~$925 each, 100Ah, 10-year warranty) — the gold standard, made in USA
-- **Victron 12.8V/100Ah Smart** (~$800 each, 100Ah, integrated Bluetooth monitoring) — best-in-class monitoring
+- **Battle Born BB10012** (~$925 each, 100Ah, 10-year warranty) — the gold standard, made in USA ([manufacturer page](https://battlebornbatteries.com/))
+- **Victron 12.8V/100Ah Smart** (~$800 each, 100Ah, integrated Bluetooth monitoring) — best-in-class monitoring ([manufacturer page](https://www.victronenergy.com/))
 - **Dakota Lithium 12V 100Ah** (~$700 each, 11-year warranty) — value pick
 
 ### House Bank (Over 400Ah)
@@ -126,7 +126,7 @@ Recommended:
 
 ### Trolling Motor Battery
 
-**Use LiFePO4.** Trolling motors are the perfect lithium application: deep cycle, low discharge rate, weight-sensitive.
+**Use LiFePO4.** [Trolling motors](/glossary/trolling-motor) are the perfect lithium application: deep cycle, low discharge rate, weight-sensitive.
 
 Recommended: Dakota Lithium 12V 100Ah (single 12V for 12V trolling motors) or two in series for 24V systems.
 
@@ -134,7 +134,7 @@ Recommended: Dakota Lithium 12V 100Ah (single 12V for 12V trolling motors) or tw
 
 Lithium is not drop-and-go in every boat. Before you convert, you need to address:
 
-1. **Alternator protection.** A direct alternator-to-lithium connection can burn out the alternator in minutes (lithium accepts charge current at 5x the rate of lead-acid). Install a DC-DC charger (Victron Orion-Tr 12/12-30 is the standard) between the alternator and lithium bank.
+1. **Alternator protection.** A direct alternator-to-lithium connection can burn out the alternator in minutes (lithium accepts charge current at 5x the rate of lead-acid). Install a DC-DC charger (Victron Orion-Tr 12/12-30 is the standard) between the alternator and lithium bank. See our [marine electrical systems guide](/blog/marine-electrical-systems-guide) for wiring details.
 
 2. **Charger profile.** Your existing shore-power charger must have a lithium profile. Most modern chargers (Mastervolt, Victron, ProMariner) do; older ones don't. Setting a lead-acid profile on a lithium battery will undercharge it.
 
@@ -142,7 +142,7 @@ Lithium is not drop-and-go in every boat. Before you convert, you need to addres
 
 4. **BMS compatibility.** Some BMS systems don't play well with shore chargers or alternators — they trip on transient voltage spikes. Read the BMS manual before buying.
 
-5. **Insurance.** Some marine insurers require ABYC E-13 compliance for lithium installations. Check with your underwriter before converting.
+5. **Insurance.** Some marine insurers require ABYC E-13 compliance for lithium installations. Check with your underwriter before converting. The [ABYC standards](https://abycinc.org/) are the relevant reference for lithium battery installations on recreational vessels.
 
 <Callout variant="info" title="The 30-minute install">
 For a simple 12V house bank swap (single battery, internal BMS, no alternator charging): the install is 30 minutes. Pull the old AGM, drop in the lithium, set the charger to lithium profile, done.
@@ -164,4 +164,4 @@ The future of marine house banks is lithium. The transition started in 2018, acc
 
 ---
 
-*For more on marine electrical systems, see our [marine electronics reviews](/blog?category=Reviews) or [electrical guides](/blog?category=Guides).*
+*For more on marine electrical systems, see our [marine electronics reviews](/blog?category=Reviews), [electrical systems guide](/blog/marine-electrical-systems-guide), or our [transducer installation walkthrough](/blog/installing-through-hull-transducer). Read our [affiliate disclosure](/disclosures) for how we make money on product recommendations.*
