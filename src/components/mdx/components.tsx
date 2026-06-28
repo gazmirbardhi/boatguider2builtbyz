@@ -1,5 +1,6 @@
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Info,
   AlertTriangle,
@@ -152,7 +153,7 @@ export function MdxLink({
   );
 }
 
-/* ---------- Image with native lazy-load + decoding hint ---------- */
+/* ---------- Image optimized with next/image — prevents CLS, delivers WebP/AVIF ---------- */
 export function MdxImage({
   src,
   alt,
@@ -164,11 +165,12 @@ export function MdxImage({
 }) {
   return (
     <figure className="my-8">
-      <img
+      <Image
         src={src}
         alt={alt}
-        loading="lazy"
-        decoding="async"
+        width={1200}
+        height={675}
+        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 800px, 1200px"
         className="w-full rounded-xl border border-border shadow-sm"
       />
       {caption ? (
@@ -200,11 +202,17 @@ export function Blockquote({ children }: { children: React.ReactNode }) {
   return <blockquote className="my-6 border-l-4 border-primary/40 bg-muted/40 px-4 py-3 italic">{children}</blockquote>;
 }
 
-/* ---------- Table wrapper for horizontal scroll on small screens ---------- */
+/* ---------- Table wrapper for horizontal scroll on small screens ----------
+ * When MDX compiles `| col1 | col2 |`, it produces <table><thead>...</thead><tbody>...</tbody></table>.
+ * The `table` mapping receives the full <table> element as children.
+ * We wrap it in a scrollable <div> but must NOT create a second <table> —
+ * that would cause invalid double-nesting. We render the children (which already
+ * include the <table>) inside the scrollable wrapper.
+ */
 export function TableWrapper({ children }: { children: React.ReactNode }) {
   return (
     <div className="my-6 overflow-x-auto rounded-xl border border-border scroll-area-styled">
-      <table className="w-full border-collapse text-sm">{children}</table>
+      {children}
     </div>
   );
 }
