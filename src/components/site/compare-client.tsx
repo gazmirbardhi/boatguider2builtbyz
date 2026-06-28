@@ -19,6 +19,7 @@ import {
   Ruler,
   Weight,
   Share2,
+  Info,
 } from "lucide-react";
 import { PrintToolButton } from "@/components/site/print-tool-button";
 import {
@@ -417,6 +418,9 @@ export function CompareClient() {
         </div>
       )}
 
+      {/* Boat specs glossary */}
+      <SpecsGlossary />
+
       {/* Boat picker modal */}
       {showPicker && (
         <div
@@ -593,5 +597,55 @@ function ShareComparisonButton({ selectedIds }: { selectedIds: string[] }) {
         </>
       )}
     </Button>
+  );
+}
+
+/** Specs glossary — expandable section explaining what each spec means */
+const SPECS_GLOSSARY: { term: string; definition: string }[] = [
+  { term: "LOA (Length Overall)", definition: "The maximum length of the boat from bow to stern, including pulpits and platforms. Affects storage and slip fees." },
+  { term: "Beam", definition: "The widest point of the boat. Wider beam = more deck space and stability, but harder to trailer (8.5 ft is the legal max without permits)." },
+  { term: "Draft", definition: "The minimum water depth needed to float without touching bottom. Shallower draft = more places you can go, but less stability." },
+  { term: "Weight (rigged)", definition: "Total weight with engine, fuel, and standard equipment. Affects trailering (tow vehicle capacity) and fuel efficiency." },
+  { term: "Passenger capacity", definition: "Maximum people the boat is rated to carry safely. The coast guard plate number — comfort capacity is usually 60-70% of this." },
+  { term: "Max HP", definition: "Maximum engine horsepower the transom is rated for. Exceeding this is illegal and dangerous." },
+  { term: "Fuel capacity", definition: "Total fuel tank capacity in gallons. Range = capacity ÷ burn rate × cruise speed." },
+  { term: "Top speed", definition: "Maximum speed achieved at full throttle in calm water. Real-world speed is 5-10% less in choppy conditions." },
+  { term: "Cruise speed", definition: "The most efficient speed for distance — typically 60-70% of top speed. This is where NMPG (nautical miles per gallon) peaks." },
+  { term: "Fuel burn at cruise", definition: "Gallons per hour consumed at cruise speed. Lower is better for range; divide cruise speed by this to get NMPG." },
+  { term: "Price (rigged)", definition: "Approximate cost with engine, trailer, and basic safety gear. Doesn't include tax, registration, or dealer prep." },
+  { term: "Saltwater rated", definition: "Whether the boat has corrosion-resistant hardware (stainless steel, bronze) and closed-loop cooling suitable for saltwater use." },
+];
+
+function SpecsGlossary() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <section className="mt-12" data-print-hide>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center justify-between gap-2 rounded-xl border border-border bg-card p-4 text-left transition-colors hover:bg-muted/30"
+        aria-expanded={open}
+      >
+        <span className="flex items-center gap-2">
+          <Info className="h-5 w-5 text-primary" />
+          <span className="font-serif text-sm font-bold text-foreground">
+            What do these specs mean?
+          </span>
+        </span>
+        <span className="text-xs text-muted-foreground">
+          {open ? "Hide" : "Show"} definitions
+        </span>
+      </button>
+      {open && (
+        <dl className="mt-3 grid gap-3 sm:grid-cols-2 fade-up">
+          {SPECS_GLOSSARY.map(({ term, definition }) => (
+            <div key={term} className="rounded-lg border border-border bg-card p-3">
+              <dt className="font-serif text-sm font-bold text-foreground">{term}</dt>
+              <dd className="mt-1 text-xs leading-relaxed text-muted-foreground">{definition}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </section>
   );
 }

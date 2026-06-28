@@ -1,5 +1,321 @@
 [
   {
+    "slug": "boat-fuel-efficiency-guide",
+    "title": "Boat Fuel Efficiency: How to Get 20% More Range from Every Tank",
+    "description": "Fuel is your biggest operating cost. Learn the 8 techniques — from trim optimization to prop selection — that naval architects use to maximize nautical miles per gallon.",
+    "date": "2025-06-30T00:00:00.000Z",
+    "updated": "2025-07-01T00:00:00.000Z",
+    "category": "Guides",
+    "tags": [
+      "fuel-efficiency",
+      "naval-architecture",
+      "maintenance",
+      "diy"
+    ],
+    "author": "dr-elena-voss",
+    "featured": false,
+    "coverImage": "/images/posts/fuel-efficiency.svg",
+    "coverAlt": "Fuel gauge with efficiency tips overlay showing optimal cruise speed",
+    "readingTime": 5,
+    "wordCount": 1080,
+    "toc": [
+      {
+        "id": "why-fuel-efficiency-matters",
+        "text": "Why Fuel Efficiency Matters",
+        "level": 2
+      },
+      {
+        "id": "1-find-your-efficient-cruise-speed",
+        "text": "1. Find Your Efficient Cruise Speed",
+        "level": 2
+      },
+      {
+        "id": "2-master-trim-tabs-and-engine-trim",
+        "text": "2. Master Trim Tabs and Engine Trim",
+        "level": 2
+      },
+      {
+        "id": "3-keep-the-bottom-clean",
+        "text": "3. Keep the Bottom Clean",
+        "level": 2
+      },
+      {
+        "id": "4-choose-the-right-propeller",
+        "text": "4. Choose the Right Propeller",
+        "level": 2
+      },
+      {
+        "id": "5-reduce-weight",
+        "text": "5. Reduce Weight",
+        "level": 2
+      },
+      {
+        "id": "6-optimize-your-route",
+        "text": "6. Optimize Your Route",
+        "level": 2
+      },
+      {
+        "id": "7-maintain-your-engine",
+        "text": "7. Maintain Your Engine",
+        "level": 2
+      },
+      {
+        "id": "8-use-fuel-flow-monitoring",
+        "text": "8. Use Fuel-Flow Monitoring",
+        "level": 2
+      },
+      {
+        "id": "faq",
+        "text": "FAQ",
+        "level": 2
+      }
+    ],
+    "faq": [
+      {
+        "question": "What's the single biggest fuel-wasting mistake boaters make?",
+        "answer": "Running at the wrong speed. Most boaters either idle (too slow to plane, inefficient) or run near full throttle (too fast, inefficient). The efficient cruise is in between — typically 3200-3800 RPM. Find it and stick to it."
+      },
+      {
+        "question": "Does a 4-stroke outboard really save fuel over a 2-stroke?",
+        "answer": "Yes, significantly. 4-stroke outboards burn 30-40% less fuel than equivalent 2-strokes, especially at cruise. They also produce less smoke and are quieter. The fuel savings typically pay for the higher purchase price within 3-5 years of active use."
+      },
+      {
+        "question": "How much does bottom paint affect fuel efficiency?",
+        "answer": "A freshly painted bottom can improve efficiency by 10-15% compared to a fouled bottom. The effect is most noticeable at planing speeds, where drag is dominated by hull friction. Ablative paints maintain efficiency longer than hard paints because they shed growth as the boat moves."
+      },
+      {
+        "question": "Should I install a fuel-flow sensor?",
+        "answer": "If you boat more than 50 hours per year, yes. A $300 sensor typically saves $300-600 per season by helping you find your efficient cruise and trim. It also helps detect engine problems early (sudden increase in fuel burn = something wrong)."
+      },
+      {
+        "question": "Does trim tab use actually save fuel?",
+        "answer": "Yes, 5-15% depending on conditions. Trim tabs reduce wetted surface by lifting the stern, which reduces drag. The key is to use them actively — adjust for load, sea conditions, and speed. Many boaters set them once and forget them, missing the efficiency gains. --- For more on boat performance, try our [boat performance calculator](/calculator) or read our [hull design guide](/blog/understanding-boat-hull-design)."
+      }
+    ],
+    "content": "\n<Tldr>\n\nMost boats burn 30% more fuel than necessary due to poor trim, wrong props, and dirty bottoms. These 8 techniques — grounded in naval architecture — can add 20% to your range and save $500-2,000 per season.\n\n</Tldr>\n\n## Why Fuel Efficiency Matters\n\nAt $5/gallon, a 25-foot cruiser burning 10 GPH at cruise costs $50/hour to run. Over a 100-hour season, that's $5,000 in fuel alone. A 20% improvement saves $1,000 — enough for a new chartplotter or a weekend away.\n\n<Callout variant=\"info\" title=\"The efficiency formula\">\nFuel efficiency in boats is measured in NMPG (nautical miles per gallon) = speed (knots) ÷ fuel burn (GPH). Unlike cars, boats have a non-linear efficiency curve — there's a sweet spot where the hull planes efficiently, and everywhere else is worse.\n</Callout>\n\n## 1. Find Your Efficient Cruise Speed\n\nEvery planing hull has a \"sweet spot\" — the speed where NMPG peaks. This is typically 60-70% of top speed, or the point where the hull is fully planing but not yet pushing excessive water.\n\nTo find it:\n1. Note your speed and fuel burn at 5-knot intervals from planing speed to top speed.\n2. Calculate NMPG at each interval (speed ÷ burn).\n3. The speed with the highest NMPG is your efficient cruise.\n\n<SpecTable\n  rows={[\n    { label: \"Typical efficient cruise\", value: \"60-70% of top speed\" },\n    { label: \"Typical NMPG improvement\", value: \"20-30% over full throttle\" },\n    { label: \"Best cruise RPM\", value: \"3200-3800 RPM (most engines)\" },\n    { label: \"Fuel savings per 100 hours\", value: \"$500-2,000\" },\n  ]}\n/>\n\n## 2. Master Trim Tabs and Engine Trim\n\nTrim is the single biggest factor in fuel efficiency after speed. Proper trim reduces wetted surface, which reduces drag.\n\n- **Bow-down trim**: Good for getting on plane. Once planing, raise the bow to reduce wetted surface.\n- **Level trim**: Most efficient for cruising. The hull should be flat or slightly bow-up.\n- **Too much bow-up**: The hull will porpoise (bounce) and lose efficiency. Ease the tabs.\n\n<Callout variant=\"tip\" title=\"The trim rule\">\nAdjust trim in small increments. A 1-second tap on the trim tab switch changes the hull attitude enough to measure. Wait 5 seconds between adjustments for the hull to settle.\n</Callout>\n\n## 3. Keep the Bottom Clean\n\nA dirty bottom (algae, barnacles, slime) increases drag by 10-30%. A boat that should do 30 knots at 10 GPH might only do 26 knots at 12 GPH with a fouled bottom.\n\n- **In-water boats**: Clean the bottom monthly (diver) or haul every 3-4 months.\n- **Trailer boats**: Pressure-wash after every use. Apply fresh-water rinse to the lower unit.\n- **Bottom paint**: Renew every 2-3 years. Use hard paint for trailered boats, ablative for in-water boats.\n\n## 4. Choose the Right Propeller\n\nThe prop converts engine power into thrust. The wrong prop wastes 10-15% of your fuel.\n\n- **Pitch too high**: Engine can't reach rated RPM. Slow hole shot, poor fuel economy.\n- **Pitch too low**: Engine over-revs. Good acceleration but inefficient at cruise.\n- **Diameter**: Larger diameter = more thrust but more drag. Match to engine torque.\n- **Cup**: A cupped prop blade holds water better, improving efficiency at cruise.\n\nHave your prop checked by a prop shop every 3-5 years. A reconditioned prop ($150-300) can pay for itself in one season.\n\n## 5. Reduce Weight\n\nEvery 100 lbs of extra weight reduces fuel efficiency by 1-2%. Common weight offenders:\n\n- **Water in the bilge**: Pump it out. 10 gallons = 83 lbs.\n- **Unnecessary gear**: Remove anchors, lines, and tools you don't need for the day.\n- **Full water tank**: If you're day-boating, fill to 50%.\n- **Extra fuel**: Don't carry more fuel than you need (plus 20% reserve).\n\n## 6. Optimize Your Route\n\nRoute planning saves fuel:\n\n- **Go with the current**: A 1-knot following current adds 1 knot to your speed for free. A 1-knot head current costs you 1 knot.\n- **Avoid choppy water**: Rough water increases drag by 15-25%. If the wind is on your nose, take a longer route that's off the wind.\n- **Slow down in rough water**: Each 1-knot reduction in speed reduces fuel burn exponentially in chop.\n\n## 7. Maintain Your Engine\n\nA poorly maintained engine burns 10-20% more fuel:\n\n- **Spark plugs**: Replace annually on gasoline engines. Fouled plugs reduce combustion efficiency.\n- **Fuel filters**: Replace every 100 hours or annually. Clogged filters reduce fuel flow.\n- **Air filters**: Clean or replace annually. A restricted air filter is like running at altitude.\n- **Oil**: Change every 100 hours. Old oil increases internal friction.\n\n## 8. Use Fuel-Flow Monitoring\n\nYou can't improve what you don't measure. A fuel-flow sensor (Garmin GFS 10, FloScan, or Maretron) shows real-time GPH and NMPG, allowing you to find your efficient cruise and trim for best economy.\n\nCost: $200-500 installed. Most boaters recoup the cost in one season through improved efficiency.\n\n## FAQ\n\n**Q: What's the single biggest fuel-wasting mistake boaters make?**\n\nRunning at the wrong speed. Most boaters either idle (too slow to plane, inefficient) or run near full throttle (too fast, inefficient). The efficient cruise is in between — typically 3200-3800 RPM. Find it and stick to it.\n\n**Q: Does a 4-stroke outboard really save fuel over a 2-stroke?**\n\nYes, significantly. 4-stroke outboards burn 30-40% less fuel than equivalent 2-strokes, especially at cruise. They also produce less smoke and are quieter. The fuel savings typically pay for the higher purchase price within 3-5 years of active use.\n\n**Q: How much does bottom paint affect fuel efficiency?**\n\nA freshly painted bottom can improve efficiency by 10-15% compared to a fouled bottom. The effect is most noticeable at planing speeds, where drag is dominated by hull friction. Ablative paints maintain efficiency longer than hard paints because they shed growth as the boat moves.\n\n**Q: Should I install a fuel-flow sensor?**\n\nIf you boat more than 50 hours per year, yes. A $300 sensor typically saves $300-600 per season by helping you find your efficient cruise and trim. It also helps detect engine problems early (sudden increase in fuel burn = something wrong).\n\n**Q: Does trim tab use actually save fuel?**\n\nYes, 5-15% depending on conditions. Trim tabs reduce wetted surface by lifting the stern, which reduces drag. The key is to use them actively — adjust for load, sea conditions, and speed. Many boaters set them once and forget them, missing the efficiency gains.\n\n---\n\n*For more on boat performance, try our [boat performance calculator](/calculator) or read our [hull design guide](/blog/understanding-boat-hull-design).*\n"
+  },
+  {
+    "slug": "boat-winterization-checklist",
+    "title": "Winterizing Your Boat: The Complete Checklist for Off-Season Protection",
+    "description": "Proper winterization prevents $5,000+ in freeze damage. Learn the 12-step process — from engine fogging to antifreeze — that keeps your boat safe through the coldest months.",
+    "date": "2025-06-29T00:00:00.000Z",
+    "updated": "2025-06-30T00:00:00.000Z",
+    "category": "Guides",
+    "tags": [
+      "maintenance",
+      "winterization",
+      "beginner",
+      "safety",
+      "diy"
+    ],
+    "author": "captain-sarah-okonkwo",
+    "featured": false,
+    "coverImage": "/images/posts/winterization.svg",
+    "coverAlt": "Boat shrink-wrapped for winter storage with checklist overlay",
+    "readingTime": 6,
+    "wordCount": 1102,
+    "toc": [
+      {
+        "id": "why-winterization-matters",
+        "text": "Why Winterization Matters",
+        "level": 2
+      },
+      {
+        "id": "the-12-step-winterization-checklist",
+        "text": "The 12-Step Winterization Checklist",
+        "level": 2
+      },
+      {
+        "id": "step-1-stabilize-the-fuel-1-hour-before-haul-out",
+        "text": "Step 1: Stabilize the Fuel (1 hour before haul-out)",
+        "level": 3
+      },
+      {
+        "id": "step-2-change-the-engine-oil-and-filter",
+        "text": "Step 2: Change the Engine Oil and Filter",
+        "level": 3
+      },
+      {
+        "id": "step-3-fog-the-engine-gasoline-inboardsoutboards",
+        "text": "Step 3: Fog the Engine (Gasoline Inboards/Outboards)",
+        "level": 3
+      },
+      {
+        "id": "step-4-drain-and-flush-the-cooling-system",
+        "text": "Step 4: Drain and Flush the Cooling System",
+        "level": 3
+      },
+      {
+        "id": "step-5-drain-all-water-systems",
+        "text": "Step 5: Drain All Water Systems",
+        "level": 3
+      },
+      {
+        "id": "step-6-remove-and-store-batteries",
+        "text": "Step 6: Remove and Store Batteries",
+        "level": 3
+      },
+      {
+        "id": "step-7-remove-perishables-and-electronics",
+        "text": "Step 7: Remove Perishables and Electronics",
+        "level": 3
+      },
+      {
+        "id": "step-8-clean-and-protect-the-hull",
+        "text": "Step 8: Clean and Protect the Hull",
+        "level": 3
+      },
+      {
+        "id": "step-9-protect-the-interior",
+        "text": "Step 9: Protect the Interior",
+        "level": 3
+      },
+      {
+        "id": "step-10-cover-or-shrink-wrap",
+        "text": "Step 10: Cover or Shrink-Wrap",
+        "level": 3
+      },
+      {
+        "id": "step-11-block-and-support-the-trailer",
+        "text": "Step 11: Block and Support the Trailer",
+        "level": 3
+      },
+      {
+        "id": "step-12-final-inspection",
+        "text": "Step 12: Final Inspection",
+        "level": 3
+      },
+      {
+        "id": "faq",
+        "text": "FAQ",
+        "level": 2
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can I skip winterization if I live in a warm climate?",
+        "answer": "If temperatures never drop below 32°F, you can skip the freeze protection steps. However, you should still stabilize the fuel, change the oil, and remove perishables. Boats stored in the water year-round need bottom cleaning and zinc replacement regardless of climate."
+      },
+      {
+        "question": "How much does professional winterization cost?",
+        "answer": "Expect $300-600 for a 20-25 foot boat (engine + water systems + battery removal). Shrink-wrapping adds $150-300. DIY costs $100-200 in materials. The savings are real, but mistakes are expensive — if you're unsure, pay a pro."
+      },
+      {
+        "question": "Should I store my boat with the tank full or empty?",
+        "answer": "Full (95%). A full tank reduces condensation, which prevents water contamination. Add stabilizer before filling. An empty tank allows moist air in, which condenses on the walls and drips into the fuel."
+      },
+      {
+        "question": "Do I need to winterize a 4-stroke outboard?",
+        "answer": "Yes. 4-stroke outboards have oil in the crankcase that needs changing, and the cooling passages need draining. The process is simpler than an inboard (no antifreeze needed if stored vertically), but fogging is still required."
+      },
+      {
+        "question": "What happens if I forget to winterize and it freezes?",
+        "answer": "You'll likely find cracked engine blocks, split water pumps, damaged heads, and burst hoses in the spring. Repairs typically start at $3,000 for minor damage and can exceed $15,000 for a cracked engine block. Insurance may not cover it if negligence is determined. --- For more maintenance guides, read our [trailer maintenance checklist](/blog/boat-trailer-maintenance-guide) or our [marine electrical systems guide](/blog/marine-electrical-systems-guide)."
+      }
+    ],
+    "content": "\n<Tldr>\n\nWinterizing is the most important maintenance task you'll do all year. A single freeze can crack an engine block ($5,000+), split a water pump ($400), or destroy a head ($800). This 12-step checklist covers everything from engine fogging to battery storage.\n\n</Tldr>\n\n## Why Winterization Matters\n\nWater expands when it freezes. Every component on your boat that holds water — the engine block, cooling passages, water pump, head, water heater, bilge pump — is at risk. A single hard freeze can cause thousands of dollars in damage.\n\n<Callout variant=\"danger\" title=\"The freeze risk\">\nEven in \"warm\" climates, a single cold snap can cause freeze damage. If temperatures drop below 28°F for more than 4 hours, unprotected engines and water systems are at risk. When in doubt, winterize.\n</Callout>\n\n## The 12-Step Winterization Checklist\n\n### Step 1: Stabilize the Fuel (1 hour before haul-out)\n\n1. Add fuel stabilizer (Sta-Bil, Star Tron, or Sea Foam) to the tank.\n2. Run the engine for 15-20 minutes to circulate stabilized fuel through the system.\n3. Fill the tank to 95% to reduce condensation (air space = moisture).\n\n### Step 2: Change the Engine Oil and Filter\n\nOld oil contains acids and moisture that corrode bearings over winter. Change it now so the engine sits in clean oil.\n\n1. Run the engine to operating temperature (warm oil flows better).\n2. Drain the old oil.\n3. Replace the oil filter.\n4. Fill with fresh oil to the manufacturer's spec.\n\n### Step 3: Fog the Engine (Gasoline Inboards/Outboards)\n\nFogging coats the internal engine components with a protective oil film to prevent rust during storage.\n\n1. With the engine running at idle, spray fogging oil into the air intake (carburetor or throttle body).\n2. Continue spraying until the engine smokes heavily, then stall it out with a final heavy spray.\n3. Remove spark plugs and spray fogging oil into each cylinder. Turn the engine over once to distribute.\n\n<Callout variant=\"warning\" title=\"Diesel engines\">\nDiesel engines don't need fogging. Instead, change the fuel filters and add biocide to the fuel to prevent algae growth during storage.\n</Callout>\n\n### Step 4: Drain and Flush the Cooling System\n\n1. Drain the raw-water cooling system completely.\n2. Flush with fresh water to remove salt and debris.\n3. For inboards: circulate marine antifreeze (propylene glycol, NOT automotive ethylene glycol) through the system until it exits the exhaust.\n\n### Step 5: Drain All Water Systems\n\n1. **Freshwater tank**: Drain completely. Leave the cap off to allow air circulation.\n2. **Water heater**: Drain and bypass. Leave the drain plug out.\n3. **Heads**: Pump out the holding tank. Add marine antifreeze to the bowl and pump it through.\n4. **Sinks and showers**: Pour marine antifreeze down each drain to protect the P-traps.\n5. **Bilge**: Ensure the bilge is dry. Add a small amount of antifreeze to the bilge pump's intake.\n\n### Step 6: Remove and Store Batteries\n\n1. Disconnect the negative terminal first, then the positive.\n2. Clean the terminals with a wire brush and baking soda solution.\n3. Store batteries in a cool, dry place (not on concrete — it can discharge them).\n4. Connect to a battery maintainer (float charger) for the winter.\n\n### Step 7: Remove Perishables and Electronics\n\n1. Remove all food, drinks, and toiletries.\n2. Remove portable electronics (VHF handhelds, GPS units, chartplotter cards).\n3. Remove cushions and store them in a dry, ventilated area to prevent mold.\n\n### Step 8: Clean and Protect the Hull\n\n1. Wash the hull with soap and water.\n2. Remove any growth (barnacles, algae) with a plastic scraper.\n3. Inspect the bottom paint — if thin, plan to repaint in the spring.\n4. Apply a coat of hull wax to the topsides.\n\n### Step 9: Protect the Interior\n\n1. Open all lockers and hatches for ventilation.\n2. Place moisture absorbers (DampRid or similar) throughout the cabin.\n3. Remove carpets and fabric items.\n4. Consider a dehumidifier if the boat is stored indoors.\n\n### Step 10: Cover or Shrink-Wrap\n\n1. **Shrink wrap**: Best for outdoor storage. Provides a tight, waterproof seal. Cost: $8-15/foot.\n2. **Canvas cover**: Good for indoor or mild climates. Ensure it's tight and ventilated.\n3. **Tarp**: Budget option. Must be well-secured and allow ventilation.\n\n### Step 11: Block and Support the Trailer\n\n1. Place blocks under the axle (not the frame) to take weight off the tires.\n2. Inflate tires to max sidewall pressure.\n3. Cover tires to protect from UV.\n4. grease the wheel bearings one final time.\n\n### Step 12: Final Inspection\n\n1. Check that all drains are open and clear.\n2. Verify the cover is secure and sheds water.\n3. Take photos of the stored boat for insurance records.\n4. Note any repairs needed in the spring.\n\n<SpecTable\n  rows={[\n    { label: \"Fuel stabilizer\", value: \"Sta-Bil, Star Tron, or Sea Foam\" },\n    { label: \"Engine antifreeze\", value: \"Marine propylene glycol (-100°F)\" },\n    { label: \"Fogging oil\", value: \"CRC or Mercury fogging oil\" },\n    { label: \"Moisture absorber\", value: \"DampRid or similar calcium chloride\" },\n    { label: \"Shrink wrap cost\", value: \"$8-15 per foot LOA\" },\n  ]}\n/>\n\n## FAQ\n\n**Q: Can I skip winterization if I live in a warm climate?**\n\nIf temperatures never drop below 32°F, you can skip the freeze protection steps. However, you should still stabilize the fuel, change the oil, and remove perishables. Boats stored in the water year-round need bottom cleaning and zinc replacement regardless of climate.\n\n**Q: How much does professional winterization cost?**\n\nExpect $300-600 for a 20-25 foot boat (engine + water systems + battery removal). Shrink-wrapping adds $150-300. DIY costs $100-200 in materials. The savings are real, but mistakes are expensive — if you're unsure, pay a pro.\n\n**Q: Should I store my boat with the tank full or empty?**\n\nFull (95%). A full tank reduces condensation, which prevents water contamination. Add stabilizer before filling. An empty tank allows moist air in, which condenses on the walls and drips into the fuel.\n\n**Q: Do I need to winterize a 4-stroke outboard?**\n\nYes. 4-stroke outboards have oil in the crankcase that needs changing, and the cooling passages need draining. The process is simpler than an inboard (no antifreeze needed if stored vertically), but fogging is still required.\n\n**Q: What happens if I forget to winterize and it freezes?**\n\nYou'll likely find cracked engine blocks, split water pumps, damaged heads, and burst hoses in the spring. Repairs typically start at $3,000 for minor damage and can exceed $15,000 for a cracked engine block. Insurance may not cover it if negligence is determined.\n\n---\n\n*For more maintenance guides, read our [trailer maintenance checklist](/blog/boat-trailer-maintenance-guide) or our [marine electrical systems guide](/blog/marine-electrical-systems-guide).*\n"
+  },
+  {
+    "slug": "sail-trim-basics-guide",
+    "title": "Sail Trim Basics: How to Get More Speed and Balance from Your Rig",
+    "description": "Sail trim is the art of adjusting your sails for the wind. Learn the 5 telltale signs, the slot effect, and how to trim for pointing vs. reaching in this practical guide.",
+    "date": "2025-06-28T00:00:00.000Z",
+    "updated": "2025-06-30T00:00:00.000Z",
+    "category": "Guides",
+    "tags": [
+      "seamanship",
+      "sailing",
+      "sail-trim",
+      "beginner"
+    ],
+    "author": "captain-marcus-reed",
+    "featured": false,
+    "coverImage": "/images/posts/sail-trim.svg",
+    "coverAlt": "Sailboat with properly trimmed sails showing telltales flowing",
+    "readingTime": 5,
+    "wordCount": 1087,
+    "toc": [
+      {
+        "id": "why-trim-matters",
+        "text": "Why Trim Matters",
+        "level": 2
+      },
+      {
+        "id": "reading-telltales-your-wind-eyes",
+        "text": "Reading Telltales: Your Wind Eyes",
+        "level": 2
+      },
+      {
+        "id": "on-the-jib-headsail",
+        "text": "On the Jib (Headsail)",
+        "level": 3
+      },
+      {
+        "id": "on-the-mainsail",
+        "text": "On the Mainsail",
+        "level": 3
+      },
+      {
+        "id": "the-slot-effect",
+        "text": "The Slot Effect",
+        "level": 2
+      },
+      {
+        "id": "trimming-for-point-of-sail",
+        "text": "Trimming for Point of Sail",
+        "level": 2
+      },
+      {
+        "id": "close-hauled-pointing",
+        "text": "Close-Hauled (Pointing)",
+        "level": 3
+      },
+      {
+        "id": "reaching-across-the-wind",
+        "text": "Reaching (Across the Wind)",
+        "level": 3
+      },
+      {
+        "id": "running-downwind",
+        "text": "Running (Downwind)",
+        "level": 3
+      },
+      {
+        "id": "the-5-most-common-trim-mistakes",
+        "text": "The 5 Most Common Trim Mistakes",
+        "level": 2
+      },
+      {
+        "id": "faq",
+        "text": "FAQ",
+        "level": 2
+      }
+    ],
+    "faq": [
+      {
+        "question": "How do I know if my sails are too old to trim properly?",
+        "answer": "If your sails are baggy (excessive draft), the cloth is soft (you can see light through them when held up), or the shape doesn't change when you adjust the controls, they're past their useful life. Sails typically last 5-10 years of active use; racing sails 2-3 seasons."
+      },
+      {
+        "question": "What's the difference between twist and draft?",
+        "answer": "Twist is how much the top of the sail opens relative to the bottom (controlled by mainsheet tension and vang). Draft is how deep the sail curves (controlled by outhaul, backstay, and mast bend). You adjust both depending on wind speed and point of sail."
+      },
+      {
+        "question": "Should I use the traveler or the mainsheet for fine-tuning?",
+        "answer": "The mainsheet controls twist (how open the leech is). The traveler controls the angle of the boom. For fine-tuning on a close-hauled course, use the traveler — it changes the boom angle without changing sail shape. Use the mainsheet when you need to change twist."
+      },
+      {
+        "question": "How do I trim for gusty wind?",
+        "answer": "In gusty conditions, set up for the average wind speed, then use the traveler (or ease the mainsheet) to depower in gusts. Don't try to trim for the gusts — you'll be under-powered in the lulls. Active trim management is the key to gusty conditions."
+      },
+      {
+        "question": "What's the best way to learn sail trim?",
+        "answer": "Sail with an experienced trimmer, or hire a sailing instructor for a day. Failing that, sail alone in 8-12 knots of wind and practice trimming by feel. The boat will tell you when it's happy — it'll accelerate, heel less, and steer more easily. --- For more sailing skills, read our [anchoring guide](/blog/anchoring-in-wind-and-current) or our [NOAA chart reading guide](/blog/how-to-read-noaa-chart)."
+      }
+    ],
+    "content": "\n<Tldr>\n\nGood sail trim is the difference between a boat that sails itself and one that fights you every tack. Learn to read telltales, understand the slot effect, and trim for the point of sail you're on — and you'll add 10-20% to your speed.\n\n</Tldr>\n\n## Why Trim Matters\n\nSail trim is the single biggest factor in sailing performance after hull design. A well-trimmed boat points higher, sails faster, and heels less. A poorly trimmed boat is slow, unbalanced, and exhausting to steer.\n\n<Callout variant=\"info\" title=\"The golden rule\">\nSails are wings. They generate lift through the same Bernoulli principle. Your job as a trimmer is to shape the sail so the wind flows smoothly across both sides — and to adjust that shape as the wind changes.\n</Callout>\n\n## Reading Telltales: Your Wind Eyes\n\nTelltales are small strands of yarn or ribbon attached to the sail. They show you whether the wind is flowing smoothly (both telltales streaming) or stalling (one telltale fluttering).\n\n### On the Jib (Headsail)\n\nMost jibs have telltales at three heights: top, middle, bottom. Here's how to read them:\n\n- **Both streaming aft**: Perfect trim. The sail is at the optimal angle.\n- **Windward (inner) telltale fluttering**: Sail is too tight. Ease the sheet until both stream.\n- **Leeward (outer) telltale fluttering**: Sail is too loose. Trim the sheet in.\n- **Both fluttering**: You're too close to the wind (pinching). Bear off slightly.\n\n<Callout variant=\"tip\" title=\"The 5-second rule\">\nAfter every trim adjustment, wait 5 seconds before reading the telltales. The wind and sail need time to settle into the new shape.\n</Callout>\n\n### On the Mainsail\n\nMain telltales are usually on the leech (trailing edge). When the top telltale streams 50-70% of the time, the sail is well-trimmed. If it's always fluttering, the main is too tight — ease the mainsheet or traveler.\n\n## The Slot Effect\n\nThe \"slot\" is the gap between the jib and the mainsail. Wind accelerates through this gap (like air over an airplane wing), creating a low-pressure zone on the leeward side of the main that increases lift.\n\nA good slot is:\n- **10-15% of jib foot length** wide at the deck\n- **Tapered** — narrower at the top, wider at the bottom\n- **Smooth** — no turbulence or backwind\n\nIf the slot is too narrow, the jib chokes the main and you lose power. If too wide, you lose the acceleration effect.\n\n## Trimming for Point of Sail\n\n### Close-Hauled (Pointing)\n\nWhen sailing as close to the wind as possible (about 45° off the wind):\n\n1. **Jib**: Trim until the leeward telltale just starts to lift, then ease 1 inch.\n2. **Main**: Trim until the boom is over the centerline. Use the traveler to fine-tune.\n3. **Backstay**: Tension to flatten the main and bend the mast (reduces draft).\n4. **Outhaul**: Tension to flatten the lower third of the main.\n5. **Goal**: A flat, blade-like sail for maximum pointing ability.\n\n### Reaching (Across the Wind)\n\n1. **Jib**: Ease until the leeward telltale streams. Move the jib lead forward to keep the top telltale flowing.\n2. **Main**: Ease the mainsheet and raise the traveler. The boom should be 30-45° off centerline.\n3. **Backstay**: Ease to add draft (fuller sail = more power).\n4. **Outhaul**: Ease slightly for more lower-sail power.\n5. **Goal**: A fuller sail for maximum power across the wind.\n\n### Running (Downwind)\n\n1. **Jib**: Pole out the jib (wing-and-wing) if dead downwind. Otherwise, let it fly.\n2. **Main**: Ease fully. Prevent accidental jibes with a preventer line.\n3. **Backstay**: Fully eased.\n4. **Outhaul**: Eased for maximum fullness.\n5. **Goal**: Maximum sail area presented to the wind.\n\n## The 5 Most Common Trim Mistakes\n\n1. **Over-trimming the jib**: The #1 mistake. Most sailors trim too tight, which stalls the sail and kills speed. When in doubt, ease.\n2. **Ignoring the traveler**: The traveler is for fine-tuning, not the mainsheet. Use it to keep the boom centered while adjusting twist.\n3. **Sailing with a twisted main**: If the top of the main is twisted off too much, you lose pointing ability. Check the leech telltales.\n4. **Forgetting to adjust for wind speed**: In light air, you want fuller sails. In heavy air, flatter sails. Most sailors set once and forget.\n5. **Not using the vang downwind**: The boom vang prevents the main from lifting and twisting excessively off the wind. Essential for control.\n\n<SpecTable\n  rows={[\n    { label: \"Close-hauled jib trim\", value: \"Sheet tensioned until leeward telltale just lifts\" },\n    { label: \"Reaching jib lead\", value: \"Forward 1-2 holes from close-hauled\" },\n    { label: \"Main traveler (close-hauled)\", value: \"Centerline to 2 inches above\" },\n    { label: \"Backstay tension (light air)\", value: \"Eased (0-20%)\" },\n    { label: \"Backstay tension (heavy air)\", value: \"Full (80-100%)\" },\n  ]}\n/>\n\n## FAQ\n\n**Q: How do I know if my sails are too old to trim properly?**\n\nIf your sails are baggy (excessive draft), the cloth is soft (you can see light through them when held up), or the shape doesn't change when you adjust the controls, they're past their useful life. Sails typically last 5-10 years of active use; racing sails 2-3 seasons.\n\n**Q: What's the difference between twist and draft?**\n\nTwist is how much the top of the sail opens relative to the bottom (controlled by mainsheet tension and vang). Draft is how deep the sail curves (controlled by outhaul, backstay, and mast bend). You adjust both depending on wind speed and point of sail.\n\n**Q: Should I use the traveler or the mainsheet for fine-tuning?**\n\nThe mainsheet controls twist (how open the leech is). The traveler controls the angle of the boom. For fine-tuning on a close-hauled course, use the traveler — it changes the boom angle without changing sail shape. Use the mainsheet when you need to change twist.\n\n**Q: How do I trim for gusty wind?**\n\nIn gusty conditions, set up for the average wind speed, then use the traveler (or ease the mainsheet) to depower in gusts. Don't try to trim for the gusts — you'll be under-powered in the lulls. Active trim management is the key to gusty conditions.\n\n**Q: What's the best way to learn sail trim?**\n\nSail with an experienced trimmer, or hire a sailing instructor for a day. Failing that, sail alone in 8-12 knots of wind and practice trimming by feel. The boat will tell you when it's happy — it'll accelerate, heel less, and steer more easily.\n\n---\n\n*For more sailing skills, read our [anchoring guide](/blog/anchoring-in-wind-and-current) or our [NOAA chart reading guide](/blog/how-to-read-noaa-chart).*\n"
+  },
+  {
     "slug": "understanding-boat-hull-design",
     "title": "Understanding Boat Hull Design: A Naval Architect's Guide",
     "description": "Planing vs displacement, deadrise angles, chine shapes — learn how hull design affects ride quality, speed, and fuel efficiency from a naval architect's perspective.",

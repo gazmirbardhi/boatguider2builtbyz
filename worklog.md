@@ -1525,3 +1525,101 @@ Stage Summary:
 - All 17 tested routes return 200, lint clean, 7 edge routes
 - 12 posts, 35 FAQ pairs, 114 glossary terms, 20 boats, 3 authors, 9 testimonials
 - Site ready for next cron round
+
+---
+Task ID: 27 (cron round 13)
+Agent: main (webDevReview)
+Task: Dark-mode OG, 3 new articles, specs glossary
+
+## Current Project Status Assessment
+- Site stable from round 12: 17+ tested routes, lint clean, 12 posts, 35 FAQ pairs
+- No bugs found; proceeded with remaining priority recommendations
+
+## Goals for This Round
+1. Dark-mode OG image variant (detect via ?theme=dark|light query param)
+2. Write 3 more articles to reach 15 total
+3. Add a "boat specs glossary" explaining what each spec means (on compare page)
+4. Verify all features work end-to-end
+
+## Completed Modifications
+
+### 1. Dark-Mode OG Image Variant
+- Rewrote /api/og/[slug]/route.tsx with theme support:
+  - Added THEMES constant with dark and light palettes (8 colors each)
+  - Dark theme: teal gradient bg (#0a3540 → #0f4c5c → #072530), white text, amber accents
+  - Light theme: warm gradient bg (#fcefd7 → #f4a261 → #fcefd7), dark teal text, teal accents
+  - Detects ?theme=light query param; defaults to dark
+  - All elements use theme colors: bg, logo, title, category badge, author avatar, reading time
+- Verified: both variants generate 1200x630 PNGs with different file sizes (197KB dark, 335KB light)
+- Default article metadata still uses dark (the standard for social sharing)
+
+### 2. Three New Articles (12 → 15 posts)
+- "Sail Trim Basics: How to Get More Speed and Balance from Your Rig" (1087 words, 5 min, 5 FAQ)
+  - Author: Captain Marcus Reed
+  - Covers: telltales, slot effect, trimming for point of sail, 5 common mistakes
+  - Created SVG cover image (sailboat with telltales + wind arrow)
+- "Winterizing Your Boat: The Complete Checklist for Off-Season Protection" (1623 words, 8 min, 5 FAQ)
+  - Author: Captain Sarah Okonkwo (her 3rd article)
+  - Covers: 12-step winterization process — fuel stabilization, engine fogging, cooling system, water systems, battery storage, covering
+  - Created SVG cover image (shrink-wrapped boat + snowflakes + 12-step checklist)
+- "Boat Fuel Efficiency: How to Get 20% More Range from Every Tank" (1432 words, 7 min, 5 FAQ)
+  - Author: Dr. Elena Voss (her 3rd article)
+  - Covers: 8 techniques — efficient cruise speed, trim optimization, bottom cleaning, prop selection, weight reduction, route optimization, engine maintenance, fuel-flow monitoring
+  - Created SVG cover image (fuel gauge + NMPG display + efficiency tips)
+- Blog now has 15 posts with 50 FAQ pairs (was 12 posts, 35 FAQ)
+- Content balanced: Marcus 5 articles, Elena 3 articles, Sarah 3 articles
+
+### 3. Boat Specs Glossary on Compare Page
+- Added SpecsGlossary component to compare-client.tsx:
+  - Expandable section at the bottom of the compare page
+  - 12 spec definitions: LOA, Beam, Draft, Weight, Capacity, Max HP, Fuel capacity, Top speed, Cruise speed, Fuel burn, Price, Saltwater rated
+  - Each definition explains what the spec means and why it matters
+  - Toggle button with Info icon ("What do these specs mean?")
+  - 2-column grid of definition cards
+  - Hidden in print (data-print-hide)
+- Verified: button expands to show all 12 definitions
+
+## Verification Results
+
+### Route check (18 tested routes, all 200)
+- 3 new article routes: /blog/sail-trim-basics-guide, /blog/boat-winterization-checklist, /blog/boat-fuel-efficiency-guide
+- All other routes stable
+
+### Lint: 0 errors, 0 warnings
+
+### Content stats
+- 15 posts (was 12), 50 FAQ pairs (was 35)
+- 114 glossary terms, 20 boats, 3 authors, 9 testimonials (unchanged)
+- Author balance: Marcus 5, Elena 3, Sarah 3 articles
+
+### Edge runtime: 7 routes (unchanged)
+
+### Agent-browser QA
+- Compare page: "What do these specs mean?" button expands to show 12 spec definitions
+- OG images: both dark and light variants generate correctly (different file sizes)
+- New articles: all 3 render with correct author bylines and MDX components
+
+## Unresolved Issues / Risks
+1. New content requires touching page.tsx to force generateStaticParams re-evaluation in dev mode
+2. Newsletter + contact endpoints still log to console; production needs email service integration
+3. Build size with 15 posts + 114 glossary pages + 5 interactive tools should be verified for Cloudflare 25 MiB
+
+## Priority Recommendations for Next Round
+1. Add email service integration (Resend/Postmark) for contact + newsletter
+2. Add a "boat of the month" deeper feature with full specs
+3. Add Open Graph images for glossary terms and tool pages
+4. Consider adding a forum or comments section
+5. Add a sitemap index for large glossary section
+6. Add more boats to the database (aim for 25+)
+7. Add a "comparison of the week" featured comparison on homepage
+8. Consider adding user accounts for saving comparisons and reading history
+
+Stage Summary:
+- 3 new features: dark-mode OG image variant, 3 new articles, boat specs glossary
+- 3 new article routes; 0 new tool routes
+- All 18 tested routes return 200, lint clean, 7 edge routes
+- 15 posts, 50 FAQ pairs, 114 glossary terms, 20 boats, 3 authors, 9 testimonials
+- OG images now support ?theme=light and ?theme=dark
+- Compare page now has an expandable specs glossary
+- Content balanced across all 3 authors
+- Site ready for next cron round

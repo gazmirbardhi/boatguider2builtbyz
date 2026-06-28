@@ -1,6 +1,7 @@
-// /api/og/[slug]/route.ts — Dynamic OG image generation via next/og ImageResponse.
+// /api/og/[slug]/route.tsx — Dynamic OG image generation via next/og ImageResponse.
 // Edge runtime. Generates a 1200x630 branded OG image per article with the
 // title, category, author, and BoatGuider branding.
+// Supports ?theme=dark (default) and ?theme=light query param for theme variant.
 import { ImageResponse } from "next/og";
 import { getPost } from "@/lib/mdx";
 import { getAuthor } from "@/lib/authors";
@@ -15,13 +16,53 @@ interface RouteContext {
   params: Promise<{ slug: string }>;
 }
 
-export async function GET(_request: Request, { params }: RouteContext) {
+// Theme palettes for the OG image
+const THEMES = {
+  dark: {
+    bg: "linear-gradient(135deg, #0a3540 0%, #0f4c5c 50%, #072530 100%)",
+    logoBg: "#0f4c5c",
+    titleColor: "#ffffff",
+    textColor: "#ffffff",
+    subtextColor: "rgba(255,255,255,0.6)",
+    borderColor: "rgba(244, 162, 97, 0.25)",
+    accent: "#f4a261",
+    accentBg: "rgba(244, 162, 97, 0.15)",
+    accentBorder: "rgba(244, 162, 97, 0.4)",
+    ringBorder: "rgba(244, 162, 97, 0.12)",
+    ringBorderInner: "rgba(244, 162, 97, 0.08)",
+    authorBg: "rgba(244, 162, 97, 0.2)",
+  },
+  light: {
+    bg: "linear-gradient(135deg, #fcefd7 0%, #f4a261 40%, #fcefd7 100%)",
+    logoBg: "#0f4c5c",
+    titleColor: "#0a3540",
+    textColor: "#0a3540",
+    subtextColor: "rgba(10, 53, 64, 0.65)",
+    borderColor: "rgba(15, 76, 92, 0.2)",
+    accent: "#0f4c5c",
+    accentBg: "rgba(15, 76, 92, 0.1)",
+    accentBorder: "rgba(15, 76, 92, 0.3)",
+    ringBorder: "rgba(15, 76, 92, 0.1)",
+    ringBorderInner: "rgba(15, 76, 92, 0.06)",
+    authorBg: "rgba(15, 76, 92, 0.15)",
+  },
+} as const;
+
+type Theme = keyof typeof THEMES;
+
+export async function GET(request: Request, { params }: RouteContext) {
   const { slug } = await params;
   const post = getPost(slug);
 
   if (!post) {
     return new Response("Not found", { status: 404 });
   }
+
+  // Detect theme from query param (?theme=light or ?theme=dark)
+  const url = new URL(request.url);
+  const themeParam = url.searchParams.get("theme");
+  const theme: Theme = themeParam === "light" ? "light" : "dark";
+  const t = THEMES[theme];
 
   let authorName = post.author;
   try {
@@ -40,7 +81,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          background: "linear-gradient(135deg, #0a3540 0%, #0f4c5c 50%, #072530 100%)",
+          background: t.bg,
           padding: "60px",
           position: "relative",
           fontFamily: "Georgia, serif",
@@ -55,7 +96,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
             width: "300px",
             height: "300px",
             borderRadius: "50%",
-            border: "3px solid rgba(244, 162, 97, 0.12)",
+            border: `3px solid ${t.ringBorder}`,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -66,7 +107,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
               width: "200px",
               height: "200px",
               borderRadius: "50%",
-              border: "2px solid rgba(244, 162, 97, 0.08)",
+              border: `2px solid ${t.ringBorderInner}`,
             }}
           />
         </div>
@@ -87,19 +128,19 @@ export async function GET(_request: Request, { params }: RouteContext) {
                 width: "56px",
                 height: "56px",
                 borderRadius: "50%",
-                background: "#0f4c5c",
-                border: "2px solid #f4a261",
+                background: t.logoBg,
+                border: `2px solid ${t.accent}`,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 fontSize: "24px",
-                color: "#f4a261",
+                color: t.accent,
                 fontWeight: 700,
               }}
             >
               BG
             </div>
-            <div style={{ fontSize: "28px", fontWeight: 700, color: "#ffffff" }}>
+            <div style={{ fontSize: "28px", fontWeight: 700, color: t.textColor }}>
               {siteConfig.brand.name}
             </div>
           </div>
@@ -109,11 +150,11 @@ export async function GET(_request: Request, { params }: RouteContext) {
               alignItems: "center",
               padding: "8px 20px",
               borderRadius: "999px",
-              background: "rgba(244, 162, 97, 0.15)",
-              border: "1px solid rgba(244, 162, 97, 0.4)",
+              background: t.accentBg,
+              border: `1px solid ${t.accentBorder}`,
               fontSize: "18px",
               fontWeight: 600,
-              color: "#f4a261",
+              color: t.accent,
             }}
           >
             {post.category}
@@ -134,7 +175,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
               fontSize: "60px",
               fontWeight: 700,
               lineHeight: 1.1,
-              color: "#ffffff",
+              color: t.titleColor,
               maxWidth: "1000px",
             }}
           >
@@ -148,7 +189,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(244, 162, 97, 0.25)",
+            borderTop: `1px solid ${t.borderColor}`,
             paddingTop: "30px",
           }}
         >
@@ -158,23 +199,23 @@ export async function GET(_request: Request, { params }: RouteContext) {
                 width: "44px",
                 height: "44px",
                 borderRadius: "50%",
-                background: "rgba(244, 162, 97, 0.2)",
-                border: "2px solid #f4a261",
+                background: t.authorBg,
+                border: `2px solid ${t.accent}`,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 fontSize: "16px",
                 fontWeight: 700,
-                color: "#f4a261",
+                color: t.accent,
               }}
             >
               {authorName.split(" ").map((p) => p[0]).join("").slice(0, 2)}
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <div style={{ fontSize: "20px", fontWeight: 600, color: "#ffffff" }}>
+              <div style={{ fontSize: "20px", fontWeight: 600, color: t.textColor }}>
                 {authorName}
               </div>
-              <div style={{ fontSize: "16px", color: "rgba(255,255,255,0.6)" }}>
+              <div style={{ fontSize: "16px", color: t.subtextColor }}>
                 {siteConfig.brand.url.replace("https://", "")}
               </div>
             </div>
@@ -185,7 +226,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
               alignItems: "center",
               gap: "8px",
               fontSize: "18px",
-              color: "rgba(255,255,255,0.7)",
+              color: t.subtextColor,
             }}
           >
             <span>{post.readingTime} min read</span>
