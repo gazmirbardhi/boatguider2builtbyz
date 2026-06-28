@@ -20,6 +20,7 @@ import {
   Weight,
   Share2,
 } from "lucide-react";
+import { PrintToolButton } from "@/components/site/print-tool-button";
 import {
   boats,
   getAllBoats,
@@ -224,7 +225,15 @@ export function CompareClient() {
             <h2 className="heading-underline font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               Side-by-side comparison
             </h2>
-            <ShareComparisonButton selectedIds={selectedIds} />
+            <div className="flex items-center gap-2">
+              <PrintToolButton label="Print" />
+              <ShareComparisonButton selectedIds={selectedIds} />
+            </div>
+          </div>
+          {/* Print-only header */}
+          <div className="compare-print-header">
+            <h1>BoatGuider — Boat Comparison</h1>
+            <p>{selectedBoats.map((b) => `${b.brand} ${b.model}`).join(" vs ")}</p>
           </div>
 
           {/* Desktop table */}

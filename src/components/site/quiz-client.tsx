@@ -15,6 +15,7 @@ import {
 import { glossaryTerms, termToSlug, type GlossaryTerm } from "@/lib/glossary";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { PrintToolButton } from "@/components/site/print-tool-button";
 import { cn } from "@/lib/utils";
 
 const QUESTIONS_PER_QUIZ = 10;
@@ -241,11 +242,12 @@ export function QuizClient() {
         </div>
 
         {/* Actions */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3" data-quiz-hide>
           <Button onClick={startQuiz} size="lg" className="gap-2 rounded-full">
             <RotateCcw className="h-4 w-4" />
             Try again
           </Button>
+          <PrintToolButton label="Print score card" />
           <Button asChild variant="outline" size="lg" className="gap-2 rounded-full">
             <Link href="/glossary">
               <BookOpen className="h-4 w-4" />

@@ -88,6 +88,17 @@ export function getRecentPosts(limit = 5): Post[] {
   return getAllPosts().slice(0, limit);
 }
 
+/** N most recently UPDATED posts (sorted by updated date, falling back to publish date). */
+export function getRecentlyUpdatedPosts(limit = 5): Post[] {
+  return [...getAllPosts()]
+    .sort((a, b) => {
+      const aDate = new Date(a.updated ?? a.date).getTime();
+      const bDate = new Date(b.updated ?? b.date).getTime();
+      return bDate - aDate;
+    })
+    .slice(0, limit);
+}
+
 /** Featured posts (fall back to most recent if none flagged). */
 export function getFeaturedPosts(limit = 3): Post[] {
   const featured = getAllPosts().filter((p) => p.featured);

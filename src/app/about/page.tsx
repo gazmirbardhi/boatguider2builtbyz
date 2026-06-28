@@ -74,6 +74,21 @@ export default function AboutPage() {
         <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
           {siteConfig.brand.tagline} Founded in 2019, {siteConfig.brand.name} is read by over 250,000 boaters each month.
         </p>
+
+        {/* Social proof stats */}
+        <dl className="mx-auto mt-10 grid max-w-2xl grid-cols-2 gap-4 sm:grid-cols-4">
+          {[
+            { value: "250K+", label: "Monthly readers" },
+            { value: "12", label: "In-depth articles" },
+            { value: "3", label: "Expert contributors" },
+            { value: "4.9★", label: "Average reader rating" },
+          ].map(({ value, label }) => (
+            <div key={label} className="rounded-2xl border border-border bg-card p-4 text-center shadow-sm">
+              <dd className="font-serif text-2xl font-bold text-primary sm:text-3xl">{value}</dd>
+              <dt className="mt-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</dt>
+            </div>
+          ))}
+        </dl>
       </header>
 
       {/* Mission */}

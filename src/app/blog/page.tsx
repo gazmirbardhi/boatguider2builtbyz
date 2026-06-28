@@ -6,6 +6,7 @@ import {
   getPostsByCategory,
   getPostsByTag,
   getTotalPages,
+  getRecentlyUpdatedPosts,
 } from "@/lib/mdx";
 import { POSTS_PER_PAGE, siteConfig } from "@/lib/site-config";
 import { BlogList } from "@/components/site/blog-list";
@@ -69,6 +70,37 @@ export default async function BlogPage({ searchParams }: PageProps) {
           Independent reviews, expert buying guides, and practical seamanship — written by USCG-licensed captains and naval architects.
         </p>
       </header>
+
+      {/* Recently updated (only on page 1 with no filters) */}
+      {!category && !tag && page === 1 && (() => {
+        const updated = getRecentlyUpdatedPosts(3).filter((p) => p.updated);
+        if (updated.length === 0) return null;
+        return (
+          <section aria-labelledby="updated-heading" className="mb-10 rounded-2xl border border-border bg-muted/30 p-5">
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+              <span className="h-px w-8 bg-primary" />
+              Recently updated
+            </p>
+            <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+              {updated.map((post) => (
+                <li key={post.slug}>
+                  <a
+                    href={`/blog/${post.slug}`}
+                    className="group block rounded-lg border border-border bg-card p-3 transition-colors hover:border-primary/30"
+                  >
+                    <p className="font-serif text-sm font-bold text-foreground group-hover:text-primary">
+                      {post.title}
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Updated {new Date(post.updated!).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                    </p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })()}
 
       <BlogList
         posts={paged}

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { boats, getAllBoats, formatPrice, type BoatSpec } from "@/lib/boats";
 import { Button } from "@/components/ui/button";
+import { PrintToolButton } from "@/components/site/print-tool-button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -466,11 +467,12 @@ export function FinderClient() {
               ))}
 
               {/* Actions */}
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-4" data-finder-hide>
                 <Button onClick={restart} variant="outline" className="gap-2 rounded-full">
                   <RotateCcw className="h-4 w-4" />
                   Retake quiz
                 </Button>
+                <PrintToolButton label="Print results" />
                 <Button asChild className="gap-2 rounded-full">
                   <Link href="/compare">
                     <Ship className="h-4 w-4" />

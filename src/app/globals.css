@@ -496,6 +496,107 @@
   }
 }
 
+/* ====== Print stylesheet for compare page ====== */
+@media print {
+  /* Compare-specific: hide interactive UI, show comparison table */
+  [data-compare-picker],
+  [data-compare-actions],
+  [data-compare-filters],
+  .compare-selection-grid button,
+  .add-boat-button {
+    display: none !important;
+  }
+  /* Show only the comparison table for printing */
+  .compare-table {
+    font-size: 9pt !important;
+  }
+  .compare-table th,
+  .compare-table td {
+    border: 1px solid #ccc !important;
+    padding: 4pt 6pt !important;
+  }
+  .compare-table .trophy-icon {
+    display: none !important; /* Trophy icons don't print well */
+  }
+  /* Print header for compare page */
+  .compare-print-header {
+    display: block !important;
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: Georgia, serif;
+  }
+  .compare-print-header h1 {
+    font-size: 18pt;
+    margin: 0;
+  }
+  .compare-print-header p {
+    font-size: 10pt;
+    color: #666;
+    margin: 4px 0 0;
+  }
+}
+.compare-print-header {
+  display: none;
+}
+
+/* ====== Print stylesheet for finder results ====== */
+@media print {
+  .finder-progress,
+  .finder-actions,
+  [data-finder-hide] {
+    display: none !important;
+  }
+  .finder-results {
+    max-width: 100% !important;
+  }
+  .finder-result-card {
+    page-break-inside: avoid;
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+  }
+  .finder-print-header {
+    display: block !important;
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: Georgia, serif;
+  }
+  .finder-print-header h1 {
+    font-size: 18pt;
+    margin: 0;
+  }
+}
+.finder-print-header {
+  display: none;
+}
+
+/* ====== Print stylesheet for quiz results ====== */
+@media print {
+  .quiz-actions,
+  [data-quiz-hide] {
+    display: none !important;
+  }
+  .quiz-review-item {
+    page-break-inside: avoid;
+  }
+  .quiz-print-header {
+    display: block !important;
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: Georgia, serif;
+  }
+  .quiz-print-header h1 {
+    font-size: 18pt;
+    margin: 0;
+  }
+  .quiz-print-header .score {
+    font-size: 36pt;
+    font-weight: bold;
+  }
+}
+.quiz-print-header {
+  display: none;
+}
+
 /* ====== Focus-visible ring for keyboard nav across interactive els ====== */
 a:focus-visible,
 button:focus-visible,
