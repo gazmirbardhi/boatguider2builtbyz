@@ -3,11 +3,39 @@
  * Single source of truth for brand, navigation, footer, and feature flags.
  */
 
+/**
+ * Resolve the site URL dynamically based on the execution context.
+ * Priority:
+ *   1. NEXT_PUBLIC_SITE_URL (explicit override — production, staging)
+ *   2. VERCEL_URL (Vercel preview deployments — auto-injected)
+ *   3. http://localhost:3000 (local development fallback)
+ *
+ * This prevents hardcoded production URLs from contaminating tracking data
+ * during staging, preview, or local testing environments.
+ */
+function resolveSiteUrl(): string {
+  // Explicit override (highest priority)
+  const envUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  if (envUrl) {
+    return envUrl.replace(/\/$/, ""); // strip trailing slash
+  }
+
+  // Vercel preview deployments (auto-injected by Vercel)
+  // VERCEL_URL does NOT include a protocol — we add https://
+  const vercelUrl = process.env.VERCEL_URL;
+  if (vercelUrl) {
+    return `https://${vercelUrl}`;
+  }
+
+  // Local development fallback
+  return "http://localhost:3000";
+}
+
 export const siteConfig = {
   brand: {
     name: "BoatGuider",
     domain: "boatguider.com",
-    url: "https://boatguider.com",
+    url: resolveSiteUrl(),
     tagline: "Independent reviews, buying guides, and seamanship for the modern boater.",
     description:
       "BoatGuider publishes in-depth, expert-reviewed guides on boats, marine electronics, and seamanship.",
