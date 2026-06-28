@@ -203,16 +203,15 @@ export function Blockquote({ children }: { children: React.ReactNode }) {
 }
 
 /* ---------- Table wrapper for horizontal scroll on small screens ----------
- * When MDX compiles `| col1 | col2 |`, it produces <table><thead>...</thead><tbody>...</tbody></table>.
- * The `table` mapping receives the full <table> element as children.
- * We wrap it in a scrollable <div> but must NOT create a second <table> —
- * that would cause invalid double-nesting. We render the children (which already
- * include the <table>) inside the scrollable wrapper.
+ * When MDX compiles `| col1 | col2 |`, the `table` component mapping receives
+ * the children of <table> — i.e., <thead> and <tbody> directly.
+ * We must wrap them in a <table> inside a scrollable <div> to produce valid HTML:
+ *   <div class="scroll-container"><table><thead>...</thead><tbody>...</tbody></table></div>
  */
 export function TableWrapper({ children }: { children: React.ReactNode }) {
   return (
     <div className="my-6 overflow-x-auto rounded-xl border border-border scroll-area-styled">
-      {children}
+      <table className="w-full border-collapse">{children}</table>
     </div>
   );
 }
