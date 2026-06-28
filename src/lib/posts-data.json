@@ -1,5 +1,126 @@
 [
   {
+    "slug": "marine-electrical-systems-guide",
+    "title": "Marine Electrical Systems: A Boater's Guide to Safe Power On The Water",
+    "description": "Your boat's electrical system is the difference between a great day and a tow home. Learn the basics of marine wiring, battery management, shore power, and the 5 most common electrical failures.",
+    "date": "2025-06-20T00:00:00.000Z",
+    "updated": "2025-06-25T00:00:00.000Z",
+    "category": "Guides",
+    "tags": [
+      "marine-electronics",
+      "electrical",
+      "batteries",
+      "safety",
+      "diy"
+    ],
+    "author": "captain-sarah-okonkwo",
+    "featured": false,
+    "coverImage": "/images/posts/electrical-systems.svg",
+    "coverAlt": "Marine electrical panel with battery switches and circuit breakers",
+    "readingTime": 6,
+    "wordCount": 1206,
+    "toc": [
+      {
+        "id": "why-marine-electrical-is-different",
+        "text": "Why Marine Electrical Is Different",
+        "level": 2
+      },
+      {
+        "id": "the-12v-dc-system-your-boats-heartbeat",
+        "text": "The 12V DC System: Your Boat's Heartbeat",
+        "level": 2
+      },
+      {
+        "id": "battery-banks",
+        "text": "Battery Banks",
+        "level": 3
+      },
+      {
+        "id": "wire-sizing-bigger-is-better",
+        "text": "Wire Sizing: Bigger Is Better",
+        "level": 3
+      },
+      {
+        "id": "fuses-and-circuit-breakers",
+        "text": "Fuses and Circuit Breakers",
+        "level": 3
+      },
+      {
+        "id": "bonding-and-grounding",
+        "text": "Bonding and Grounding",
+        "level": 3
+      },
+      {
+        "id": "shore-power-120v-ac",
+        "text": "Shore Power: 120V AC",
+        "level": 2
+      },
+      {
+        "id": "the-shore-power-checklist",
+        "text": "The Shore Power Checklist",
+        "level": 3
+      },
+      {
+        "id": "the-5-most-common-electrical-failures",
+        "text": "The 5 Most Common Electrical Failures",
+        "level": 2
+      },
+      {
+        "id": "1-corroded-battery-terminals-40-of-calls",
+        "text": "1. Corroded Battery Terminals (40% of calls)",
+        "level": 3
+      },
+      {
+        "id": "2-blown-fuse-hidden-behind-the-panel-25",
+        "text": "2. Blown Fuse Hidden Behind the Panel (25%)",
+        "level": 3
+      },
+      {
+        "id": "3-loose-ground-connection-15",
+        "text": "3. Loose Ground Connection (15%)",
+        "level": 3
+      },
+      {
+        "id": "4-failed-battery-switch-10",
+        "text": "4. Failed Battery Switch (10%)",
+        "level": 3
+      },
+      {
+        "id": "5-water-in-a-junction-box-10",
+        "text": "5. Water in a Junction Box (10%)",
+        "level": 3
+      },
+      {
+        "id": "faq",
+        "text": "FAQ",
+        "level": 2
+      }
+    ],
+    "faq": [
+      {
+        "question": "How often should I replace my boat's batteries?",
+        "answer": "AGM batteries last 4-7 years with proper care; lithium (LiFePO4) lasts 8-15 years. The best indicator is a load test — if your batteries can't maintain 10.5V under a 15-second load at their rated amp-hour draw, they're done. Don't wait for a failure; replace proactively."
+      },
+      {
+        "question": "Can I use regular automotive wire on my boat?",
+        "answer": "No. Automotive wire is bare copper, which corrodes rapidly in a marine environment. Marine wire is tinned copper with oil-resistant insulation. The cost difference is minimal; the reliability difference is enormous."
+      },
+      {
+        "question": "Should I leave my battery charger on all the time at the dock?",
+        "answer": "Yes, if you have a smart charger (3-stage: bulk/absorption/float). Smart chargers maintain batteries without overcharging. If you have an older ferro-resonant charger, turn it off after 24 hours to avoid boiling the batteries."
+      },
+      {
+        "question": "What size battery do I need for my trolling motor?",
+        "answer": "For a 12V trolling motor: one Group 27 or 31 deep-cycle battery (80-100Ah). For 24V: two 12V batteries in series. For 36V: three in series. Lithium (LiFePO4) is the best choice for trolling motors — lighter, more usable capacity, and no voltage sag."
+      },
+      {
+        "question": "How do I know if my shore power is safe?",
+        "answer": "Use a plug-in polarity tester (about $10) at every dock before connecting. It will show correct wiring, open ground, reverse polarity, or other faults. If it shows a fault, do NOT connect your boat — tell the marina. --- For more on marine electrical systems, read our [marine batteries review](/blog/best-marine-batteries-2025) and our [transducer installation guide](/blog/installing-through-hull-transducer)."
+      }
+    ],
+    "content": "\n<Tldr>\n\nMarine electrical systems fail more often than any other boat system — but 90% of failures are preventable. This guide covers the basics of 12V DC systems, battery management, shore power, and the 5 most common electrical problems I see as a marine electronics installer.\n\n</Tldr>\n\n## Why Marine Electrical Is Different\n\nYour boat's electrical system isn't like your house. It's wet, it vibrates, it's exposed to salt, and it's powered by batteries that can catch fire if mistreated. Every connection is a potential failure point, and a single loose wire can leave you adrift.\n\n<Callout variant=\"info\" title=\"The two systems\">\nEvery boat with overnight capability has two electrical systems:\n- **12V DC** — battery-powered, runs lights, pumps, electronics, stereo\n- **120V AC** — shore power, runs outlets, water heater, AC battery chargers\n\nThey must be kept completely separate. Mixing them can cause corrosion, fire, or electrocution.\n</Callout>\n\n## The 12V DC System: Your Boat's Heartbeat\n\n### Battery Banks\n\nMost recreational boats have two battery banks:\n\n1. **Starting battery** — cranks the engine, recharged by the alternator\n2. **House battery** — powers everything else (lights, pumps, electronics)\n\nThe critical rule: never let your house bank drain your starting battery. Use a battery switch (OFF/1/BOTH/2) to isolate them. Run on the house battery at anchor; switch to BOTH only when charging.\n\n<SpecTable\n  rows={[\n    { label: \"Starting battery type\", value: \"AGM (high cranking amps)\" },\n    { label: \"House battery type\", value: \"AGM or LiFePO4 (deep cycle)\" },\n    { label: \"Typical starting bank\", value: \"Group 24 or 27 (70-100Ah)\" },\n    { label: \"Typical house bank\", value: \"2x Group 31 (200-400Ah)\" },\n    { label: \"Battery switch positions\", value: \"OFF / 1 / 2 / BOTH\" },\n  ]}\n/>\n\n### Wire Sizing: Bigger Is Better\n\nMarine wire must be sized for both current-carrying capacity and voltage drop. On a boat, voltage drop is the killer — a wire that's too small will work, but it'll waste power as heat and starve your electronics of voltage.\n\n```text\nWire sizing rules of thumb (12V DC, 3% voltage drop):\n  Load (amps)   10ft run    20ft run    30ft run\n  5A            14 AWG      12 AWG      10 AWG\n  10A           12 AWG      10 AWG      8 AWG\n  20A           10 AWG      8 AWG       6 AWG\n  30A           8 AWG       6 AWG       4 AWG\n  50A           6 AWG       4 AWG       2 AWG\n```\n\n<Callout variant=\"warning\" title=\"Always use marine-grade wire\">\nMarine wire is tinned copper (prevents corrosion) with oil-resistant insulation. Automotive wire is bare copper in PVC — it will corrode and fail on a boat. Look for the BC-5W2 or BC-7W labeling.\n</Callout>\n\n### Fuses and Circuit Breakers\n\nEvery positive wire must be protected by a fuse or breaker sized to the wire's ampacity (not the load). The rule: protect the wire, not the device.\n\n- Main battery → main breaker (typically 100-200A)\n- Distribution panel → individual breakers (5-30A per circuit)\n- Electronics → inline fuses per manufacturer spec\n\n### Bonding and Grounding\n\nYour boat's DC negative bus must be bonded to the engine's negative terminal, which is bonded to the sea (via the prop shaft or a grounding plate). This creates a common ground reference and prevents galvanic corrosion.\n\n## Shore Power: 120V AC\n\nShore power connects your boat to dockside electricity. It runs:\n- Battery charger\n- Water heater\n- AC outlets\n- Air conditioning (if equipped)\n\n### The Shore Power Checklist\n\n1. **Inspect the cord** before every connection. Cracked insulation = replace immediately. A bad cord can energize the water around your boat.\n2. **Use a marine-rated cord** (30A or 50A twist-lock). Household extension cords are NOT safe for shore power.\n3. **Connect in order**: dock first, then boat. Disconnect in reverse: boat first, then dock.\n4. **Test the polarity** with a plug-in tester before turning on the breaker. Reverse polarity can energize the hull.\n5. **Use an isolation transformer** if you spend significant time at docks. It prevents galvanic corrosion from neighboring boats.\n\n<Callout variant=\"danger\" title=\"The silent killer: stray current\">\nStray current corrosion can eat through an underwater metal fitting in days. If you notice rapid zinc anode consumption, pitting on your propeller, or a \"tingly\" feeling in the water, you have a stray current problem. Haul the boat and find the source immediately.\n</Callout>\n\n## The 5 Most Common Electrical Failures\n\nAfter 12 years of marine electronics installation, these are the problems I see most often:\n\n### 1. Corroded Battery Terminals (40% of calls)\n\n**Symptoms**: Engine won't crank, or cranks slowly. Electronics flicker.\n\n**Fix**: Remove terminals, clean with a wire brush until bright metal shows, coat with dielectric grease, re-tighten. Do this annually.\n\n### 2. Blown Fuse Hidden Behind the Panel (25%)\n\n**Symptoms**: A single device stops working. Everything else is fine.\n\n**Fix**: Check the inline fuse first — it's usually within 12 inches of the device. Most are blade-type fuses; keep a spare kit on board.\n\n### 3. Loose Ground Connection (15%)\n\n**Symptoms**: Multiple devices fail intermittently. Voltage readings are erratic.\n\n**Fix**: The DC negative bus is the usual culprit. Tighten every screw on the negative bus, then check continuity from each device to the bus with a multimeter.\n\n### 4. Failed Battery Switch (10%)\n\n**Symptoms**: No power at all, or power on BOTH but not 1 or 2.\n\n**Fix**: Battery switches corrode internally. If you hear crackling when turning the switch, it's failing. Replace it — they're $40-80 and 30 minutes of work.\n\n### 5. Water in a Junction Box (10%)\n\n**Symptoms**: Works in dry weather, fails in rain or after washing the boat.\n\n**Fix**: Find the wet junction box (usually under the deck or in the bilge), dry it out, replace any corroded connectors, and seal the box with marine silicone.\n\n## FAQ\n\n**Q: How often should I replace my boat's batteries?**\n\nAGM batteries last 4-7 years with proper care; lithium (LiFePO4) lasts 8-15 years. The best indicator is a load test — if your batteries can't maintain 10.5V under a 15-second load at their rated amp-hour draw, they're done. Don't wait for a failure; replace proactively.\n\n**Q: Can I use regular automotive wire on my boat?**\n\nNo. Automotive wire is bare copper, which corrodes rapidly in a marine environment. Marine wire is tinned copper with oil-resistant insulation. The cost difference is minimal; the reliability difference is enormous.\n\n**Q: Should I leave my battery charger on all the time at the dock?**\n\nYes, if you have a smart charger (3-stage: bulk/absorption/float). Smart chargers maintain batteries without overcharging. If you have an older ferro-resonant charger, turn it off after 24 hours to avoid boiling the batteries.\n\n**Q: What size battery do I need for my trolling motor?**\n\nFor a 12V trolling motor: one Group 27 or 31 deep-cycle battery (80-100Ah). For 24V: two 12V batteries in series. For 36V: three in series. Lithium (LiFePO4) is the best choice for trolling motors — lighter, more usable capacity, and no voltage sag.\n\n**Q: How do I know if my shore power is safe?**\n\nUse a plug-in polarity tester (about $10) at every dock before connecting. It will show correct wiring, open ground, reverse polarity, or other faults. If it shows a fault, do NOT connect your boat — tell the marina.\n\n---\n\n*For more on marine electrical systems, read our [marine batteries review](/blog/best-marine-batteries-2025) and our [transducer installation guide](/blog/installing-through-hull-transducer).*\n"
+  },
+  {
     "slug": "installing-through-hull-transducer",
     "title": "Installing a Through-Hull Transducer: A Step-by-Step Guide",
     "description": "A properly installed transducer is the difference between clear sonar and useless noise. Learn the 8 steps to a professional through-hull installation — from location selection to fairing block bedding.",

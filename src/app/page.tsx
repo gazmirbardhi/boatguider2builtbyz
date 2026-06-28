@@ -14,6 +14,7 @@ import {
   Waves,
   Sailboat,
   TrendingUp,
+  Ship,
 } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { getFeaturedPosts, getRecentPosts, getPopularPosts, getCategories, getAllPosts } from "@/lib/mdx";
@@ -25,6 +26,7 @@ import { Badge } from "@/components/ui/badge";
 import { NewsletterSignup } from "@/components/site/newsletter-signup";
 import { ReadingHistory } from "@/components/site/reading-history";
 import { ReadingStreakWidget } from "@/components/site/reading-streak";
+import { getAllBoats, formatPrice, type BoatSpec } from "@/lib/boats";
 
 export default function HomePage() {
   const featured = getFeaturedPosts(3);
@@ -33,6 +35,11 @@ export default function HomePage() {
   const categories = getCategories();
   const authors = getAllAuthors();
   const totalPosts = getAllPosts().length;
+
+  // Boat of the week — deterministic pick based on week number
+  const allBoats = getAllBoats();
+  const weekNum = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000));
+  const boatOfWeek = allBoats[weekNum % allBoats.length];
 
   // Build a slug → trending rank map so recent posts that are also popular
   // get a "Trending #N" flame badge on their card.
@@ -217,6 +224,107 @@ export default function HomePage() {
                 <PostCard post={post} />
               </div>
             ))}
+          </div>
+        </section>
+      )}
+
+      {/* ===== Boat of the Week ===== */}
+      {boatOfWeek && (
+        <section aria-labelledby="bow-heading" className="border-y border-border bg-muted/30">
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-20 lg:px-8">
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent-foreground">
+              <Ship className="h-3.5 w-3.5 text-accent" />
+              Boat of the Week
+            </p>
+            <div className="mt-4 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_320px]">
+              {/* Content */}
+              <div>
+                <h2 id="bow-heading" className="heading-underline font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                  {boatOfWeek.brand} {boatOfWeek.model}
+                </h2>
+                <p className="mt-4 text-lg leading-relaxed text-foreground/70">
+                  {boatOfWeek.verdict}
+                </p>
+                {/* Quick specs */}
+                <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {[
+                    { label: "LOA", value: `${boatOfWeek.loa} ft` },
+                    { label: "Capacity", value: `${boatOfWeek.capacity} pax` },
+                    { label: "Top speed", value: `${boatOfWeek.topSpeed} kts` },
+                    { label: "Price", value: formatPrice(boatOfWeek.price) },
+                  ].map(({ label, value }) => (
+                    <div key={label} className="rounded-xl border border-border bg-card p-3 text-center">
+                      <dt className="text-[10px] uppercase tracking-wide text-muted-foreground">{label}</dt>
+                      <dd className="mt-1 font-serif text-lg font-bold text-foreground">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {/* Best for tags */}
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {boatOfWeek.bestFor.map((use) => (
+                    <span key={use} className="tag-pill">{use}</span>
+                  ))}
+                </div>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Button asChild size="sm" className="gap-2 rounded-full">
+                    <Link href="/compare">
+                      <Ship className="h-4 w-4" />
+                      Compare this boat
+                    </Link>
+                  </Button>
+                  <Button asChild size="sm" variant="outline" className="gap-2 rounded-full">
+                    <Link href="/finder">
+                      Find your perfect boat
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </Button>
+                  {boatOfWeek.reviewSlug && (
+                    <Button asChild size="sm" variant="ghost" className="gap-2 rounded-full">
+                      <Link href={`/blog/${boatOfWeek.reviewSlug}`}>
+                        Read full review
+                      </Link>
+                    </Button>
+                  )}
+                </div>
+              </div>
+              {/* Visual card */}
+              <div className="relative">
+                <div className="sticky top-24 rounded-2xl border-2 border-accent/30 bg-gradient-to-br from-accent/8 via-primary/5 to-transparent p-6 shadow-lg">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+                      <Ship className="h-7 w-7" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-accent-foreground">Featured</p>
+                      <p className="font-serif text-lg font-bold text-foreground">{boatOfWeek.brand}</p>
+                      <p className="text-sm text-muted-foreground">{boatOfWeek.model}</p>
+                    </div>
+                  </div>
+                  <dl className="mt-5 space-y-2 text-sm">
+                    <div className="flex justify-between border-b border-border/50 py-1.5">
+                      <dt className="text-muted-foreground">Type</dt>
+                      <dd className="font-medium text-foreground capitalize">{boatOfWeek.type.replace("-", " ")}</dd>
+                    </div>
+                    <div className="flex justify-between border-b border-border/50 py-1.5">
+                      <dt className="text-muted-foreground">Material</dt>
+                      <dd className="font-medium text-foreground capitalize">{boatOfWeek.material}</dd>
+                    </div>
+                    <div className="flex justify-between border-b border-border/50 py-1.5">
+                      <dt className="text-muted-foreground">Saltwater</dt>
+                      <dd className="font-medium text-foreground">{boatOfWeek.saltwater ? "Yes" : "No"}</dd>
+                    </div>
+                    <div className="flex justify-between border-b border-border/50 py-1.5">
+                      <dt className="text-muted-foreground">Max HP</dt>
+                      <dd className="font-medium text-foreground">{boatOfWeek.maxHp} hp</dd>
+                    </div>
+                    <div className="flex justify-between py-1.5">
+                      <dt className="text-muted-foreground">Year</dt>
+                      <dd className="font-medium text-foreground">{boatOfWeek.year}</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       )}

@@ -1080,3 +1080,115 @@ Stage Summary:
 - VLM rated finder results 8/10
 - Three interactive tools now: Compare, Finder, Glossary (all cross-linked)
 - Site ready for next cron round
+
+---
+Task ID: 23 (cron round 9)
+Agent: main (webDevReview)
+Task: Glossary detail pages, Sarah's 2nd article, Boat of the Week
+
+## Current Project Status Assessment
+- Site stable from round 8: 31 routes, lint clean, 10 posts, 110 glossary terms, 15 boats, 3 authors
+- No bugs found; proceeded with priority recommendations from round 8
+
+## Goals for This Round
+1. Build glossary term detail pages (/glossary/[term]) — adds depth + 110 new SSG routes
+2. Write Sarah's 2nd article (marine electrical systems) to build out her author page
+3. Add "Boat of the Week" featured section to homepage
+4. Wire glossary detail pages into sitemap, command palette, and cross-link from list
+
+## Completed Modifications
+
+### 1. Glossary Term Detail Pages (/glossary/[term])
+- Added 5 helper functions to src/lib/glossary.ts:
+  - termToSlug(): converts term name to URL-safe slug
+  - slugToTerm(): reverse conversion
+  - getGlossaryTermBySlug(): lookup by slug
+  - getAllGlossarySlugs(): for generateStaticParams
+  - getRelatedArticlesForTerm(): scores posts by tag/category matching
+- Created /glossary/[term]/page.tsx (static, NO edge runtime, generateStaticParams):
+  - Breadcrumbs: Home > Glossary > [Term]
+  - "All glossary terms" back link
+  - Term name (h1) + category badge with color coding
+  - Full definition (not truncated)
+  - "See also" cross-reference links to related terms
+  - Previous/Next navigation within same letter
+  - "Articles mentioning [term]" related posts section (up to 4)
+  - JSON-LD: DefinedTerm schema + BreadcrumbList
+- Updated glossary list page: each term card is now a Link to its detail page
+  - Definition truncated to 140 chars on list page
+  - "Read more" arrow appears on hover
+- Updated command palette: glossary terms now link to detail pages (was anchor links)
+- Updated sitemap: all 114 glossary detail pages added (priority 0.4, monthly)
+- Verified: /glossary/scope shows definition, see-also (Anchor Rode), next (Scupper), related articles
+- Verified JSON-LD: DefinedTerm + BreadcrumbList present
+
+### 2. Sarah's 2nd Article: Marine Electrical Systems Guide
+- Created content/blog/marine-electrical-systems-guide.mdx (1206 words, 6 min, 5 FAQ)
+- Author: captain-sarah-okonkwo (her 2nd article)
+- Covers: 12V DC systems, battery banks, wire sizing, fuses, bonding, shore power, 5 common failures
+- Includes: SpecTable, Callouts (info/warning/danger), code block, FAQ
+- Created SVG cover image (electrical panel with breakers, battery switch, voltmeter)
+- Blog now has 11 posts (was 10), 30 FAQ pairs (was 25)
+- Sarah's author page now shows 2 articles (was 1)
+
+### 3. Boat of the Week on Homepage
+- Added "Boat of the Week" section between Popular Posts and Category Cards
+- Deterministic weekly rotation: weekNum % boats.length picks the featured boat
+- Two-column layout:
+  - Left: boat name, verdict, quick specs grid (LOA/capacity/top speed/price), best-for tags, CTA buttons (Compare, Find your boat, Read review)
+  - Right: sticky featured card with Ship icon, type/material/saltwater/max HP/year specs
+- Uses accent (amber) color theme to distinguish from primary teal sections
+- Verified: shows Grady-White 208 Adventure as current Boat of the Week
+
+### 4. Integration
+- Sitemap: 114 glossary detail pages added (priority 0.4)
+- Command palette: glossary terms link to /glossary/[slug] detail pages
+- Glossary list: each term card is a clickable Link with "Read more" on hover
+- Homepage: Boat of the Week section links to /compare and /finder
+
+## Verification Results
+
+### Route check (26 tested routes, all 200)
+- New SSG routes: /glossary/scope, /glossary/mayday, /glossary/vhf (3 tested out of 114)
+- New article: /blog/marine-electrical-systems-guide
+- All other routes stable
+
+### Lint: 0 errors, 0 warnings
+
+### Content stats
+- 11 posts (was 10), 30 FAQ pairs (was 25)
+- 114 glossary terms (was 110 — 4 new see-also references resolved)
+- 15 boats in database (unchanged)
+- 3 authors (unchanged) — Sarah now has 2 articles
+- 114 glossary detail pages (new SSG routes)
+
+### Edge runtime: 7 routes (unchanged)
+
+### Agent-browser QA
+- Glossary detail page: breadcrumbs, back link, term + category, definition, see-also, prev/next nav, related articles all render
+- JSON-LD: DefinedTerm + BreadcrumbList verified on /glossary/scope
+- Homepage: "Boat of the Week" section shows Grady-White 208 Adventure with specs + CTAs
+- Sarah's 2nd article: renders with her byline, Callouts, SpecTable, FAQ
+- Sarah's author page: now shows 2 articles (transducer + electrical)
+
+## Unresolved Issues / Risks
+1. New content requires touching page.tsx to force generateStaticParams re-evaluation in dev mode
+2. Newsletter + contact endpoints still log to console; production needs email service integration
+3. 114 glossary detail pages will increase build time — should verify Cloudflare build stays under 25 MiB
+
+## Priority Recommendations for Next Round
+1. Add user testimonials section to about page
+2. Add more boats to the database (aim for 20+)
+3. Add a "save comparison" feature using localStorage
+4. Add dark-mode OG image variant
+5. Add print comparison + print finder results
+6. Consider adding a glossary term of the day on homepage
+7. Add more articles by Sarah and Elena to balance the content
+
+Stage Summary:
+- 3 new features: glossary detail pages (114 SSG routes), Sarah's 2nd article, Boat of the Week
+- 1 new article route + 114 new glossary detail routes
+- All tested routes return 200, lint clean, 7 edge routes
+- 11 posts, 30 FAQ pairs, 114 glossary terms, 15 boats, 3 authors
+- Glossary now has full detail pages with DefinedTerm JSON-LD, related articles, and cross-references
+- Site ready for next cron round

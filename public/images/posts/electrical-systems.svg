@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Marine electrical systems guide">
+  <rect width="1200" height="675" fill="#0b1120"/>
+  <!-- Electrical panel -->
+  <g transform="translate(350 120)">
+    <rect width="500" height="400" rx="12" fill="#1a2332" stroke="#f4a261" stroke-width="2"/>
+    <!-- Breakers row -->
+    <g transform="translate(30 30)">
+      <rect width="60" height="80" rx="4" fill="#0b1120" stroke="#f4a261" stroke-width="1"/>
+      <rect x="10" y="10" width="40" height="30" rx="2" fill="#f4a261"/>
+      <rect x="10" y="50" width="40" height="20" rx="2" fill="#2d4a5a"/>
+    </g>
+    <g transform="translate(100 30)">
+      <rect width="60" height="80" rx="4" fill="#0b1120" stroke="#f4a261" stroke-width="1"/>
+      <rect x="10" y="10" width="40" height="30" rx="2" fill="#5fd99b"/>
+      <rect x="10" y="50" width="40" height="20" rx="2" fill="#2d4a5a"/>
+    </g>
+    <g transform="translate(170 30)">
+      <rect width="60" height="80" rx="4" fill="#0b1120" stroke="#f4a261" stroke-width="1"/>
+      <rect x="10" y="10" width="40" height="30" rx="2" fill="#f4a261"/>
+      <rect x="10" y="50" width="40" height="20" rx="2" fill="#2d4a5a"/>
+    </g>
+    <g transform="translate(240 30)">
+      <rect width="60" height="80" rx="4" fill="#0b1120" stroke="#f4a261" stroke-width="1"/>
+      <rect x="10" y="10" width="40" height="30" rx="2" fill="#5fd99b"/>
+      <rect x="10" y="50" width="40" height="20" rx="2" fill="#2d4a5a"/>
+    </g>
+    <g transform="translate(310 30)">
+      <rect width="60" height="80" rx="4" fill="#0b1120" stroke="#f4a261" stroke-width="1"/>
+      <rect x="10" y="10" width="40" height="30" rx="2" fill="#5fd99b"/>
+      <rect x="10" y="50" width="40" height="20" rx="2" fill="#2d4a5a"/>
+    </g>
+    <!-- Battery switch -->
+    <g transform="translate(150 150)">
+      <circle cx="50" cy="50" r="40" fill="#0b1120" stroke="#f4a261" stroke-width="2"/>
+      <circle cx="50" cy="50" r="30" fill="#1a2332"/>
+      <text x="50" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#f4a261">BOTH</text>
+      <text x="50" y="10" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#94a3b8">1</text>
+      <text x="90" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#94a3b8">2</text>
+      <text x="50" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#94a3b8">OFF</text>
+    </g>
+    <!-- Voltmeter -->
+    <g transform="translate(280 150)">
+      <rect width="120" height="80" rx="6" fill="#0b1120" stroke="#f4a261" stroke-width="1"/>
+      <text x="60" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#94a3b8">VOLTS</text>
+      <text x="60" y="60" text-anchor="middle" font-family="Courier, monospace" font-size="24" font-weight="700" fill="#5fd99b">12.4</text>
+    </g>
+    <!-- Wire -->
+    <path d="M30 300 Q 250 280 470 300" stroke="#f4a261" stroke-width="3" fill="none" opacity="0.5"/>
+  </g>
+  <!-- Lightning bolt accent -->
+  <g transform="translate(100 200)" opacity="0.3">
+    <path d="M40 0 L0 60 L25 60 L10 120 L50 50 L25 50 Z" fill="#f4a261"/>
+  </g>
+  <!-- Title -->
+  <g transform="translate(60 60)">
+    <rect width="520" height="90" fill="#0f4c5c" rx="8"/>
+    <text x="20" y="40" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#f4a261">BoatGuider Guide</text>
+    <text x="20" y="72" font-family="Georgia, serif" font-size="18" fill="#ffffff">Marine Electrical Systems</text>
+  </g>
+</svg>

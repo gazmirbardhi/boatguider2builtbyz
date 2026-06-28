@@ -3,6 +3,7 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/mdx";
 import { getAllAuthors } from "@/lib/authors";
+import { getAllGlossarySlugs } from "@/lib/glossary";
 import { siteConfig } from "@/lib/site-config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -91,5 +92,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  return [...staticEntries, ...postEntries, ...authorEntries];
+  const glossaryEntries: MetadataRoute.Sitemap = getAllGlossarySlugs().map(({ slug }) => ({
+    url: `${siteConfig.brand.url}/glossary/${slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.4,
+  }));
+
+  return [...staticEntries, ...postEntries, ...authorEntries, ...glossaryEntries];
 }

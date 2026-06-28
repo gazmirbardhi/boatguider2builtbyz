@@ -745,3 +745,74 @@ export function getGlossaryCategories(): string[] {
   glossaryTerms.forEach((t) => set.add(t.category));
   return Array.from(set).sort();
 }
+
+/** Generate a URL-safe slug from a term name. */
+export function termToSlug(term: string): string {
+  return term
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/[\s_]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/** Reverse: slug back to term name (best effort). */
+export function slugToTerm(slug: string): string {
+  return slug
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+/** Get a glossary term by its slug. Returns null if not found. */
+export function getGlossaryTermBySlug(slug: string): GlossaryTerm | null {
+  return glossaryTerms.find((t) => termToSlug(t.term) === slug) ?? null;
+}
+
+/** Get all glossary terms with their slugs, for generateStaticParams. */
+export function getAllGlossarySlugs(): { slug: string; term: GlossaryTerm }[] {
+  return glossaryTerms.map((t) => ({ slug: termToSlug(t.term), term: t }));
+}
+
+/** Find related articles for a glossary term (by tag/category matching). */
+export function getRelatedArticlesForTerm(
+  term: GlossaryTerm,
+  posts: { slug: string; title: string; description: string; category: string; tags: string[]; date: string }[],
+): { slug: string; title: string; description: string; category: string; tags: string[]; date: string }[] {
+  const termLower = term.term.toLowerCase();
+  const categoryMap: Record<string, string[]> = {
+    navigation: ["navigation", "charts", "noaa"],
+    seamanship: ["seamanship", "docking", "anchoring", "safety"],
+    equipment: ["marine-electronics", "garmin", "batteries", "electrical", "transducer"],
+    safety: ["safety", "vhf", "communication", "seamanship"],
+    construction: ["hull", "construction"],
+  };
+  const relatedTags = categoryMap[term.category] ?? [];
+
+  return posts
+    .map((p) => {
+      let score = 0;
+      // Check if the term appears in the post's tags
+      if (p.tags.some((t) => t.toLowerCase().includes(termLower) || termLower.includes(t.toLowerCase()))) {
+        score += 20;
+      }
+      // Check if the term's category maps to any of the post's tags
+      if (p.tags.some((t) => relatedTags.includes(t.toLowerCase()))) {
+        score += 10;
+      }
+      // Check if the term appears in the post's category
+      if (p.category.toLowerCase().includes(termLower)) {
+        score += 15;
+      }
+      // Check if the term's category matches the post's category
+      if (relatedTags.includes(p.category.toLowerCase())) {
+        score += 5;
+      }
+      return { post: p, score };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map((x) => x.post);
+}

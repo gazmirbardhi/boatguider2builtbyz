@@ -2,12 +2,13 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Search, X, BookOpen } from "lucide-react";
+import { Search, X, BookOpen, ArrowRight } from "lucide-react";
 import {
   glossaryTerms,
   getGlossaryLetters,
   getGlossaryByLetter,
   getGlossaryCategories,
+  termToSlug,
   type GlossaryTerm,
 } from "@/lib/glossary";
 import { Input } from "@/components/ui/input";
@@ -227,12 +228,13 @@ export function GlossaryClient() {
               </div>
               <dl className="grid gap-4 sm:grid-cols-2">
                 {terms.map((term) => (
-                  <div
+                  <Link
                     key={term.term}
-                    className="group rounded-xl border border-border bg-card p-4 shadow-sm transition-all hover:border-primary/30 hover:shadow-md"
+                    href={`/glossary/${termToSlug(term.term)}`}
+                    className="group block rounded-xl border border-border bg-card p-4 shadow-sm transition-all hover:border-primary/30 hover:shadow-md"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <dt className="font-serif text-lg font-bold text-foreground">
+                      <dt className="font-serif text-lg font-bold text-foreground transition-colors group-hover:text-primary">
                         {term.term}
                       </dt>
                       <Badge
@@ -246,22 +248,15 @@ export function GlossaryClient() {
                       </Badge>
                     </div>
                     <dd className="mt-2 text-sm leading-relaxed text-foreground/70">
-                      {term.definition}
+                      {term.definition.length > 140
+                        ? term.definition.slice(0, 137) + "…"
+                        : term.definition}
                     </dd>
-                    {term.seeAlso && term.seeAlso.length > 0 && (
-                      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                        <span className="text-[11px] font-medium text-muted-foreground">See also:</span>
-                        {term.seeAlso.map((ref) => (
-                          <span
-                            key={ref}
-                            className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground"
-                          >
-                            {ref}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                    <p className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
+                      Read more
+                      <ArrowRight className="h-3 w-3" />
+                    </p>
+                  </Link>
                 ))}
               </dl>
             </section>

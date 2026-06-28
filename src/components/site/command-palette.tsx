@@ -18,7 +18,7 @@ import { getAllPosts, getCategories, getAllTags } from "@/lib/mdx";
 import { useCommandPalette } from "@/components/site/command-palette-provider";
 import type { PostMeta } from "@/lib/mdx";
 import { getAllAuthors, getAuthor } from "@/lib/authors";
-import { glossaryTerms } from "@/lib/glossary";
+import { glossaryTerms, termToSlug } from "@/lib/glossary";
 
 interface SearchableItem {
   type: "post" | "page" | "category" | "tag" | "author" | "glossary";
@@ -96,7 +96,7 @@ export function CommandPalette() {
         type: "glossary",
         title: t.term,
         description: t.definition.length > 100 ? t.definition.slice(0, 97) + "…" : t.definition,
-        href: `/glossary#letter-${t.letter}`,
+        href: `/glossary/${termToSlug(t.term)}`,
         keywords: t.category + " " + (t.seeAlso?.join(" ") ?? ""),
       }),
     );
