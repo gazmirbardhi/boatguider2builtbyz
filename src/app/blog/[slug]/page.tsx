@@ -252,12 +252,45 @@ export default async function ArticlePage({ params }: PageProps) {
           <h1 className="mt-4 font-serif text-3xl font-bold leading-[1.15] tracking-tight text-foreground sm:text-4xl md:text-5xl md:leading-[1.1]">
             {post.title}
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-foreground/70 md:text-xl">
-            {post.description}
-          </p>
 
-          {/* Byline */}
-          <div className="mt-6 flex flex-wrap items-center gap-4 border-y border-border py-4 text-sm text-muted-foreground">
+          {/* Quick Answer — featured-snippet-optimized summary visible above the fold */}
+          <div className="mt-4 rounded-2xl border-2 border-primary/20 bg-primary/5 p-4 md:p-5">
+            <p className="text-base font-medium leading-relaxed text-foreground/90 md:text-lg">
+              {post.description}
+            </p>
+            <div className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
+              <Clock className="h-3 w-3" />
+              <span>{post.readingTime} min read</span>
+              {author && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>By {author.name}</span>
+                </>
+              )}
+              <span aria-hidden="true">·</span>
+              <time dateTime={post.date}>{format(published, "MMM d, yyyy")}</time>
+            </div>
+          </div>
+        </header>
+
+        {/* Featured image */}
+        {post.coverImage && (
+          <div className="mx-auto mt-6 max-w-4xl overflow-hidden rounded-2xl border border-border shadow-lg">
+            <Image
+              src={post.coverImage}
+              alt={post.coverAlt ?? post.title}
+              width={1200}
+              height={675}
+              sizes="(max-width: 1024px) 100vw, 1024px"
+              className="h-auto w-full object-cover"
+              priority
+            />
+          </div>
+        )}
+
+        {/* Byline + share — after image so TL;DR is above the fold */}
+        <div className="mx-auto mt-6 max-w-3xl">
+          <div className="flex flex-wrap items-center gap-4 border-y border-border py-4 text-sm text-muted-foreground">
             {author && (
               <Link
                 href={`/authors/${author.id}`}
@@ -279,29 +312,12 @@ export default async function ArticlePage({ params }: PageProps) {
               <Calendar className="h-4 w-4" />
               <time dateTime={post.date} className="text-foreground/80">{format(published, "MMM d, yyyy")}</time>
             </div>
+            <div className="ml-auto flex items-center gap-2" data-print-hide>
+              <ShareButtons slug={post.slug} title={post.title} />
+              <PrintButton />
+            </div>
           </div>
-
-          {/* Action bar: share + print */}
-          <div className="mt-6 flex items-center justify-center gap-2" data-print-hide>
-            <ShareButtons slug={post.slug} title={post.title} />
-            <PrintButton />
-          </div>
-        </header>
-
-        {/* Featured image */}
-        {post.coverImage && (
-          <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border border-border shadow-lg">
-            <Image
-              src={post.coverImage}
-              alt={post.coverAlt ?? post.title}
-              width={1200}
-              height={675}
-              sizes="(max-width: 1024px) 100vw, 1024px"
-              className="h-auto w-full object-cover"
-              priority
-            />
-          </div>
-        )}
+        </div>
 
         {/* Body + TOC */}
         <div className="mx-auto mt-10 grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-[1fr_240px]">

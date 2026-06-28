@@ -1891,3 +1891,74 @@ Stage Summary:
 - ProfilePage schema added to author pages, Article schema author URL fixed
 - SEO validation built into prebuild script for ongoing compliance
 - Site ready for Google Search ranking
+
+---
+Task ID: 30 (Google Page Experience audit + fixes)
+Agent: main
+Task: User frustration audit and article page layout restructure
+
+## AUDIT FINDINGS (as Google Search Quality Rater)
+
+### 1. Time-to-Answer Friction — was MEDIUM, now LOW
+**Before**: TL;DR was the 8th element in the article — user had to scroll past breadcrumbs, category badge, title, description, byline, share buttons, and featured image to reach the answer. On mobile (390px viewport), the TL;DR was below the fold.
+**VLM rating before**: 6/10
+
+**The Fix**: Added a "Quick Answer" box immediately after the H1 title — a bordered, highlighted summary containing the article description + compact metadata (reading time, author, date). Moved the byline + share buttons to AFTER the featured image, so the above-the-fold content is now: breadcrumbs → category/title → Quick Answer box. The TL;DR (first content element) now appears within the first 2 screens.
+
+**After**: Quick Answer box visible above the fold on mobile. VLM rating: **10/10** ("instant answer visible")
+
+### 2. Reading Fatigue — LOW (no change needed)
+- Paragraphs are 2-4 sentences, no dense walls of text (0 long paragraphs detected)
+- 8 H2s and 7 H3s provide clear hierarchy for scannability
+- Custom bullet points and numbered lists with circle counters
+- 18px base font, 1.8 line-height — comfortable for older readers
+- VLM rating: **8/10**
+
+### 3. Layout Instability — LOW (no change needed)
+- 0 images without dimensions (all use explicit width/height)
+- 0 iframes or late-loading embeds
+- SVG cover images (tiny file size, no LCP impact)
+- 3 callout boxes spread across 12,000px of content (not excessive)
+- No dynamic elements that shift layout
+
+### 4. Navigation & Orientation — LOW (minor fix)
+- Breadcrumbs present on all articles (Home > Blog > Article)
+- Table of Contents: desktop sidebar (13 items) + mobile slide-up drawer
+- Internal links: 13 contextual links (not forced — they reference related guides, glossary terms, and tools)
+**Minor issue**: Breadcrumbs positioned at top of article content (below navbar) — not a navigation problem, just visual
+
+### 5. Design Trust & Professional Finish — LOW (enhanced)
+- Author byline with credentials (USCG Master 100-Ton, PhD Naval Architecture, MIT)
+- Last updated date visible (amber badge)
+- ProfilePage schema on author pages
+- Article schema author URL points to author profile page
+- External citation links to NOAA, USCG, ABYC, Garmin, etc.
+- Share buttons + Print button in byline bar (not floating above content)
+
+## LAYOUT RESTRUCTURE SUMMARY
+
+**Before (mobile)**:
+1. Breadcrumbs
+2. Category + reading time + updated badge
+3. H1 Title
+4. Description paragraph (plain text)
+5. Byline (avatar + author + date) — bordered bar
+6. Share buttons + Print (centered, standalone row)
+7. Featured image
+8. ↓ BELOW THE FOLD ↓
+9. TL;DR box
+
+**After (mobile)**:
+1. Breadcrumbs
+2. Category + reading time + updated badge
+3. H1 Title
+4. **Quick Answer box** (bordered, highlighted, with description + compact metadata)
+5. Featured image
+6. Byline (avatar + author + date + share + print) — combined in one bar
+7. TL;DR box (first content element, visible within 1-2 scrolls)
+
+## Verification
+- VLM Time-to-Answer: 6/10 → **10/10**
+- VLM Reading Fatigue: **8/10** (no change, already good)
+- All 5 tested routes return 200
+- Lint: 0 errors, 0 warnings
