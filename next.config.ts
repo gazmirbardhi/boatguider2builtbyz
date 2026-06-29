@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
   },
+  // Explicitly set the workspace root to avoid the multiple-lockfiles warning.
+  turbopack: {
+    root: __dirname,
+  },
   // Allow the preview origin (sandbox gateway) to fetch _next assets in dev.
   allowedDevOrigins: ["*.space-z.ai", "*.z.ai"],
   images: {
