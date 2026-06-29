@@ -38,7 +38,7 @@ const SHORTCUTS: Shortcut[] = [
 export function KeyboardShortcuts() {
   const [open, setOpen] = React.useState(false);
   const gPressed = React.useRef(false);
-  const gTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>();
+  const gTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

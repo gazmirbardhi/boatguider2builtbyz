@@ -4,6 +4,8 @@
  * Terms are sorted alphabetically and tagged by category for filtering.
  */
 
+import type { PostMeta } from "@/lib/mdx";
+
 export interface GlossaryTerm {
   term: string;
   /** Lowercase first letter, used for A-Z grouping */
@@ -778,8 +780,8 @@ export function getAllGlossarySlugs(): { slug: string; term: GlossaryTerm }[] {
 /** Find related articles for a glossary term (by tag/category matching). */
 export function getRelatedArticlesForTerm(
   term: GlossaryTerm,
-  posts: { slug: string; title: string; description: string; category: string; tags: string[]; date: string }[],
-): { slug: string; title: string; description: string; category: string; tags: string[]; date: string }[] {
+  posts: PostMeta[],
+): PostMeta[] {
   const termLower = term.term.toLowerCase();
   const categoryMap: Record<string, string[]> = {
     navigation: ["navigation", "charts", "noaa"],

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import {
   getAllPosts,
   getCategories,
@@ -69,14 +70,16 @@ export default async function BlogPaginatedPage({ params }: PageProps) {
         </p>
       </header>
 
-      <BlogList
-        posts={posts}
-        totalPages={total}
-        currentPage={page}
-        categories={getCategories()}
-        tags={getAllTags()}
-        staticPagination
-      />
+      <Suspense fallback={<div className="text-center py-8 text-muted-foreground">Loading articles...</div>}>
+        <BlogList
+          posts={posts}
+          totalPages={total}
+          currentPage={page}
+          categories={getCategories()}
+          tags={getAllTags()}
+          staticPagination
+        />
+      </Suspense>
     </div>
   );
 }

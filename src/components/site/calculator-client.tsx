@@ -273,7 +273,7 @@ export function CalculatorClient() {
             </p>
             {requiredHp !== null && (
               <ResultCard
-                value={Math.ceil(requiredHp / 10) * 10}
+                value={String(Math.ceil(requiredHp / 10) * 10)}
                 unit="HP (recommended)"
                 formula="HP = Weight × (Speed / C)² / 1000"
                 explanation={`To reach ${targetSpeed} knots in a ${reqWeight} lb boat, you need approximately ${Math.ceil(requiredHp)} HP. We recommend rounding up to ${Math.ceil(requiredHp / 10) * 10} HP for a safety margin. Add 20% more if running in saltwater with growth.`}

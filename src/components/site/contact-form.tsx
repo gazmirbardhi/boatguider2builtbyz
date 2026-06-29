@@ -26,7 +26,13 @@ const subjects = [
 
 export function ContactForm() {
   const [status, setStatus] = React.useState<"idle" | "submitting" | "success">("idle");
-  const [form, setForm] = React.useState({
+  const [form, setForm] = React.useState<{
+    name: string;
+    email: string;
+    subject: (typeof subjects)[number];
+    message: string;
+    website: string;
+  }>({
     name: "",
     email: "",
     subject: subjects[0],
