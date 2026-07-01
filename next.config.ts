@@ -19,6 +19,18 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "cdn.boatguider.com" },
     ],
   },
+  // Inline critical CSS to reduce render-blocking requests
+  // Requires critters package to be installed
+  experimental: {
+    optimizeCss: true,
+    // Tree-shake and optimize commonly-used icon/library imports
+    optimizePackageImports: [
+      "lucide-react",
+      "date-fns",
+      "recharts",
+      "@radix-ui/react-icons",
+    ],
+  },
   // Cloudflare Pages / next-on-pages compatibility
   // (no special flags needed beyond output: "standalone")
 };

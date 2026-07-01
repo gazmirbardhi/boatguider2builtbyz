@@ -8,8 +8,7 @@ import { CommandPaletteProvider } from "@/components/site/command-palette-provid
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { BackToTop } from "@/components/site/back-to-top";
-import { CommandPalette } from "@/components/site/command-palette";
-import { KeyboardShortcuts } from "@/components/site/keyboard-shortcuts";
+import { DynamicClientComponents } from "@/components/site/dynamic-client-components";
 import { Toaster } from "@/components/ui/sonner";
 
 const geistSans = Geist({
@@ -136,8 +135,7 @@ export default function RootLayout({
               <Footer />
             </div>
             <BackToTop />
-            <CommandPalette />
-            <KeyboardShortcuts />
+            <DynamicClientComponents />
             <Toaster richColors closeButton position="bottom-right" />
           </CommandPaletteProvider>
         </ThemeProvider>

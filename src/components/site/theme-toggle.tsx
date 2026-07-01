@@ -25,12 +25,11 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+      <DropdownMenuTrigger asChild aria-label="Toggle color theme">
         <Button
           variant="ghost"
           size="icon"
           className={cn("relative rounded-full", className)}
-          aria-label="Toggle color theme"
         >
           {/* Sun icon visible on light, hidden on dark; opposite for Moon */}
           <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
