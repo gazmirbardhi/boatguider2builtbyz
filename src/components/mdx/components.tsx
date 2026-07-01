@@ -23,7 +23,7 @@ import { relForExternalLink } from "@/lib/mdx";
 export function Tldr({ children }: { children: React.ReactNode }) {
   return (
     <aside
-      className="my-8 rounded-2xl border-2 border-primary/30 bg-gradient-to-br from-primary/5 to-primary/10 p-5 shadow-sm md:p-6"
+      className="my-8 rounded-2xl border-2 border-primary/30 bg-linear-to-br from-primary/5 to-primary/10 p-5 shadow-sm md:p-6"
       aria-label="TL;DR summary"
     >
       <div className="mb-3 flex items-center gap-2">
@@ -188,7 +188,7 @@ export function PreBlock(props: React.HTMLAttributes<HTMLPreElement>) {
     <pre
       {...props}
       className={cn(
-        "my-6 overflow-x-auto rounded-xl border border-border bg-[#0b1120] p-4 text-sm leading-relaxed text-[#e2e8f0]",
+        "my-6 overflow-x-auto rounded-xl border border-border bg-[#0d1117] p-4 text-sm leading-relaxed text-[#e6edf3] dark:bg-[#0d1117]",
         props.className,
       )}
     >
@@ -280,7 +280,7 @@ export function KeyTakeaways({ items }: { items: string[] }) {
   const safeItems = Array.isArray(items) ? items : [];
   return (
     <aside
-      className="my-8 rounded-2xl border-2 border-accent/30 bg-gradient-to-br from-accent/5 to-accent/10 p-5 shadow-sm md:p-6"
+      className="my-8 rounded-2xl border-2 border-accent/30 bg-linear-to-br from-accent/5 to-accent/10 p-5 shadow-sm md:p-6"
       aria-label="Key takeaways"
     >
       <div className="mb-3 flex items-center gap-2">

@@ -336,7 +336,7 @@ export default async function ArticlePage({ params }: PageProps) {
                     [
                       rehypePrettyCode,
                       {
-                        theme: { dark: "github-dark-dimmed", light: "github-light" },
+                        theme: { dark: "github-dark", light: "github-light" },
                         keepBackground: false,
                         onVisitLine(node: any) {
                           if (node.children.length === 0) {

@@ -13,6 +13,7 @@ export function PrintButton() {
       variant="outline"
       size="sm"
       className="gap-1.5 rounded-full"
+      aria-label="Print article"
       onClick={() => {
         if (typeof window !== "undefined") window.print();
       }}
