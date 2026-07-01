@@ -101,7 +101,7 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full border-b border-border/70 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70 transition-transform duration-300",
+        "sticky top-0 z-50 w-full border-b border-border/70 bg-background/85 backdrop-blur-md supports-backdrop-filter:bg-background/70 transition-transform duration-300",
         hidden ? "-translate-y-full" : "translate-y-0",
       )}
     >
@@ -109,7 +109,7 @@ export function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2 rounded-md px-1 py-1 font-serif text-lg font-bold tracking-tight text-foreground hover:text-primary transition-colors"
+          className="flex items-center gap-2 rounded-md px-1 py-1 font-serif text-xl font-bold tracking-tight text-foreground hover:text-primary transition-colors"
           aria-label={`${siteConfig.brand.name} home`}
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm">
@@ -129,7 +129,7 @@ export function Navbar() {
               key={`${item.title}-${item.href}`}
               href={item.href}
               className={cn(
-                "rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                "rounded-md px-3 py-2 text-base font-medium transition-colors",
                 isActive(item.href)
                   ? "text-primary bg-secondary"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted",
@@ -151,7 +151,7 @@ export function Navbar() {
           >
             <Link href="/search" aria-label="Search articles">
               <Search className="h-4 w-4" />
-              <span className="text-sm">Search</span>
+              <span className="text-base">Search</span>
             </Link>
           </Button>
           <Button
@@ -217,7 +217,7 @@ export function Navbar() {
                 <Link
                   href={item.href}
                   className={cn(
-                    "block rounded-md px-3 py-3 text-base font-medium transition-colors",
+                    "block rounded-md px-3 py-3 text-lg font-medium transition-colors",
                     isActive(item.href)
                       ? "bg-secondary text-primary"
                       : "text-foreground hover:bg-muted",

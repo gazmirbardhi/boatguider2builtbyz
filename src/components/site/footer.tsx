@@ -26,14 +26,14 @@ export function Footer() {
           <div className="md:col-span-2">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 font-serif text-xl font-bold text-foreground hover:text-primary transition-colors"
+              className="inline-flex items-center gap-2 font-serif text-2xl font-bold text-foreground hover:text-primary transition-colors"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
                 <Compass className="h-5 w-5" aria-hidden="true" />
               </span>
               {siteConfig.brand.name}
             </Link>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
               {siteConfig.brand.tagline}
             </p>
             <div className="mt-5 flex items-center gap-3">
@@ -59,7 +59,7 @@ export function Footer() {
           {/* Footer link columns from site config */}
           {siteConfig.footer.columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
                 {col.title}
               </h3>
               <ul className="mt-4 space-y-2.5">
@@ -67,7 +67,7 @@ export function Footer() {
                   <li key={`${col.title}-${link.title}-${link.href}`}>
                     <Link
                       href={link.href}
-                      className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                      className="text-base text-muted-foreground transition-colors hover:text-primary"
                     >
                       {link.title}
                     </Link>
@@ -79,7 +79,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 flex flex-col items-start gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col items-start gap-3 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-3">
             <p>
               © {year} {siteConfig.brand.name}. All rights reserved.

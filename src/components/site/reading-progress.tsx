@@ -79,7 +79,7 @@ export function ReadingProgress({
       <div
         aria-hidden="true"
         className={cn(
-          "fixed inset-x-0 top-0 z-[60] h-[3px] pointer-events-none transition-opacity duration-300",
+          "fixed inset-x-0 top-0 z-60 h-1.25 pointer-events-none transition-opacity duration-300",
           visible ? "opacity-100" : "opacity-0",
           className,
         )}
@@ -90,7 +90,7 @@ export function ReadingProgress({
         aria-label="Article reading progress"
       >
         <div
-          className="reading-progress-fill h-full origin-left transition-[width] duration-150 ease-out"
+          className="reading-progress-fill h-full origin-left transition-[width] duration-300 ease-out"
           style={{ width: `${progress * 100}%` }}
         />
       </div>
