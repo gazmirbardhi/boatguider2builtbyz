@@ -21,8 +21,10 @@ export function ReadingProgress({
   readingTime?: number;
   className?: string;
 }) {
-  const [progress, setProgress] = React.useState(0);
   const [visible, setVisible] = React.useState(false);
+  const [minutesLeft, setMinutesLeft] = React.useState<number | null>(null);
+  const barRef = React.useRef<HTMLDivElement>(null);
+  const pillVisible = React.useRef(false);
 
   React.useEffect(() => {
     let rafId = 0;
@@ -38,11 +40,32 @@ export function ReadingProgress({
       const rect = target.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
       const scrolled = viewportHeight - rect.top;
-      const max = rect.height; // scrollable distance within article
+      const max = rect.height;
       const pct = Math.min(1, Math.max(0, scrolled / max));
-      setProgress(pct);
-      // Visible while any part of the article is in the viewport
-      setVisible(rect.bottom > 0 && rect.top < viewportHeight);
+
+      // Direct DOM write — no React re-render overhead on mobile scroll
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${pct})`;
+        // Update aria on the parent
+        const parent = barRef.current.parentElement;
+        if (parent) {
+          parent.setAttribute("aria-valuenow", String(Math.round(pct * 100)));
+        }
+      }
+
+      // Only trigger React state changes when crossing thresholds
+      const isVisible = rect.bottom > 0 && rect.top < viewportHeight;
+      setVisible((prev) => (prev !== isVisible ? isVisible : prev));
+
+      if (readingTime) {
+        const remaining = Math.round(readingTime * (1 - pct));
+        const nextMinutes = remaining <= 0 ? 0 : remaining;
+        const shouldShow = isVisible && pct > 0.15 && pct < 0.92 && nextMinutes > 0;
+        if (shouldShow !== pillVisible.current) {
+          pillVisible.current = shouldShow;
+          setMinutesLeft(shouldShow ? nextMinutes : null);
+        }
+      }
     };
 
     const onScroll = () => {
@@ -52,7 +75,6 @@ export function ReadingProgress({
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
-    // Re-measure after fonts/images settle
     const t = window.setTimeout(update, 800);
 
     return () => {
@@ -61,18 +83,7 @@ export function ReadingProgress({
       window.clearTimeout(t);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [targetSelector]);
-
-  // Calculate minutes left
-  const minutesLeft = React.useMemo(() => {
-    if (!readingTime) return null;
-    const remaining = Math.round(readingTime * (1 - progress));
-    if (remaining <= 0) return 0;
-    return remaining;
-  }, [readingTime, progress]);
-
-  // Show the pill only when scrolled between 15% and 92%
-  const showPill = visible && progress > 0.15 && progress < 0.92 && minutesLeft !== null && minutesLeft > 0;
+  }, [targetSelector, readingTime]);
 
   return (
     <>
@@ -84,19 +95,19 @@ export function ReadingProgress({
           className,
         )}
         role="progressbar"
-        aria-valuenow={Math.round(progress * 100)}
+        aria-valuenow={0}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label="Article reading progress"
       >
         <div
-          className="reading-progress-fill h-full origin-left transition-[width] duration-300 ease-out"
-          style={{ width: `${progress * 100}%` }}
+          ref={barRef}
+          className="reading-progress-fill h-full origin-left will-change-transform"
         />
       </div>
 
       {/* Floating time-estimate pill */}
-      {showPill && (
+      {minutesLeft !== null && minutesLeft > 0 && visible && (
         <div
           className="fixed right-4 top-20 z-50 hidden animate-in fade-in slide-in-from-top-2 duration-300 sm:block"
           aria-live="polite"

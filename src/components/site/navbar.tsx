@@ -101,7 +101,7 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full border-b border-border/70 bg-background/85 backdrop-blur-md supports-backdrop-filter:bg-background/70 transition-transform duration-300",
+        "sticky top-0 z-50 w-full border-b border-border/70 bg-background/85 backdrop-blur-md roswer console errorsransition-transform duration-300",
         hidden ? "-translate-y-full" : "translate-y-0",
       )}
     >
@@ -170,11 +170,11 @@ export function Navbar() {
             asChild
             variant="ghost"
             size="icon"
-            className="rounded-full sm:hidden"
+            className="size-11 rounded-full sm:hidden"
             aria-label="Search articles"
           >
             <Link href="/search">
-              <Search className="h-[1.2rem] w-[1.2rem]" />
+              <Search className="h-5 w-5" />
             </Link>
           </Button>
           <ThemeToggle />
@@ -183,16 +183,16 @@ export function Navbar() {
             ref={openBtnRef}
             variant="ghost"
             size="icon"
-            className="rounded-full md:hidden"
+            className="size-11 rounded-full md:hidden"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             onClick={() => setMobileOpen((v) => !v)}
           >
             {mobileOpen ? (
-              <X className="h-[1.2rem] w-[1.2rem]" />
+              <X className="h-5 w-5" />
             ) : (
-              <Menu className="h-[1.2rem] w-[1.2rem]" />
+              <Menu className="h-5 w-5" />
             )}
           </Button>
         </div>
