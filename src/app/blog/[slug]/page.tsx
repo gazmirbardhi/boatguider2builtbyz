@@ -7,7 +7,6 @@ import {
   Clock,
   Calendar,
   Tag,
-  ChevronRight,
   ArrowLeft,
   Share2,
   Mail,
@@ -325,6 +324,7 @@ export default async function ArticlePage({ params }: PageProps) {
             data-article-body
             className="prose min-w-0 max-w-none"
           >
+            <MobileTableOfContents items={tocItems} />
             <MDXRemote
               source={post.content}
               components={mdxComponents}
@@ -429,9 +429,6 @@ export default async function ArticlePage({ params }: PageProps) {
           </section>
         )}
       </article>
-
-      {/* Mobile TOC drawer (only renders if >1 TOC item) */}
-      <MobileTableOfContents items={tocItems} />
 
       {/* Reading history tracker (invisible, records scroll progress to localStorage) */}
       <ArticleTracker
